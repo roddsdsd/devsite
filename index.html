@@ -118,10 +118,16 @@ code{font-family:var(--mono);font-size:.86em;color:#c9d6ff;background:rgba(127,1
 .hero h1{font-weight:400;font-size:clamp(48px,6.8vw,84px);line-height:1;letter-spacing:-.035em;margin-bottom:16px}
 .role-line{display:flex;align-items:center;gap:14px;font-size:clamp(18px,2vw,23px);font-weight:300;color:#cfd7e5;margin-bottom:20px;min-height:1.5em}
 .role-line .bar{width:32px;height:1px;background:var(--accent-line);flex-shrink:0}
-.rotator{position:relative;display:inline-block;height:1.4em;overflow:hidden;vertical-align:bottom;transition:width 1.1s var(--ease-io)}
-.rotator span{position:absolute;left:0;top:0;white-space:nowrap;line-height:1.4em;font-weight:400;color:var(--text);transform:translateY(105%);opacity:0;filter:blur(8px);transition:transform 1.3s var(--ease),opacity 1.3s var(--ease),filter 1.3s var(--ease)}
-.rotator span.is-active{transform:none;opacity:1;filter:none}
-.rotator span.is-leaving{transform:translateY(-105%);opacity:0;filter:blur(8px)}
+/* Todas las palabras ocupan la misma celda: el ancho es el de la más larga y nunca cambia.
+   Sin overflow:hidden, así el desenfoque se disuelve en lugar de cortarse en un rectángulo. */
+.rotator{display:inline-grid;vertical-align:bottom;line-height:1.4em}
+.rotator > span{grid-area:1/1;white-space:nowrap;font-weight:400;color:var(--text);pointer-events:none}
+.rotator .ch{display:inline-block;white-space:pre;opacity:0;transform:translateY(.36em);filter:blur(4px);
+  transition:opacity .7s var(--ease),transform .9s var(--ease),filter .8s var(--ease);transition-delay:calc(380ms + var(--i) * 22ms)}
+.rotator .is-active .ch{opacity:1;transform:none;filter:blur(0)}
+.rotator .is-leaving .ch{opacity:0;transform:translateY(-.36em);filter:blur(4px);
+  transition-duration:.34s,.38s,.36s;transition-timing-function:cubic-bezier(.4,0,1,1);transition-delay:calc(var(--i) * 12ms)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .hero p.lead{color:var(--muted);font-size:15.5px;font-weight:300;max-width:570px;margin-bottom:24px}
 .hero p.lead strong{color:inherit;font-weight:500}
 .hero-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
@@ -154,6 +160,7 @@ code{font-family:var(--mono);font-size:.86em;color:#c9d6ff;background:rgba(127,1
 
 /* ---------- Método ---------- */
 .method-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.method-grid > *,.feat-grid > *,.path-grid > *,.proj-grid > *,.about > *,.contact-grid > *,.deck-wrap > *{min-width:0}
 .phase-list{display:grid;gap:0;counter-reset:ph}
 .phase{display:grid;grid-template-columns:34px 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
 .phase:first-child{border-top:0;padding-top:0}
@@ -218,10 +225,10 @@ code{font-family:var(--mono);font-size:.86em;color:#c9d6ff;background:rgba(127,1
 .deck-index button.active span{color:var(--accent)}
 .deck-ctrl{display:flex;align-items:center;gap:8px;margin-top:14px}
 .deck-ctrl .count{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums;min-width:44px;text-align:center}
-.deck{--ox:11px;--oy:9px;position:relative;outline:none;touch-action:pan-y}
+.deck{--ox:11px;--oy:9px;position:relative;outline:none;touch-action:pan-y;transition:height .9s var(--ease)}
 .deck-card{position:absolute;left:0;top:calc(var(--oy) * 8);width:calc(100% - var(--ox) * 8);background:#0d1424;border:1px solid var(--line2);border-radius:var(--radius);padding:22px 24px;
   transform:translate(calc(var(--d) * var(--ox)),calc(var(--d) * var(--oy) * -1)) scale(calc(1 - var(--d) * .022));transform-origin:top left;
-  opacity:calc(1 - var(--d) * .1);z-index:calc(20 - var(--d));transition:transform 1.1s var(--ease),opacity 1.1s var(--ease),border-color .8s var(--ease),box-shadow 1.1s var(--ease)}
+  opacity:calc(1 - var(--d) * .1);z-index:calc(20 - var(--d));overflow:hidden;transition:transform 1.1s var(--ease),opacity 1.1s var(--ease),border-color .8s var(--ease),box-shadow 1.1s var(--ease),height .9s var(--ease)}
 .deck-card.front{box-shadow:0 30px 60px -30px rgba(0,0,0,.8);border-color:var(--accent-line)}
 .deck-card > *{transition:opacity .7s var(--ease)}
 .deck-card:not(.front) > *{opacity:0}
@@ -427,7 +434,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   .pipe span + span::before{display:none}
   .deck{--ox:6px;--oy:6px}
   .deck-card{padding:18px}
-  .rup-head,.rup-row{grid-template-columns:96px 1fr;gap:8px}
+  .rup-head,.rup-row{grid-template-columns:minmax(0,1fr);gap:3px}
+  .rup-head > span:first-child{display:none}
+  .rup-row{padding:4px 0}
   .rup-row .lbl,.rup-phases-bar{font-size:11px}
   .lang-grid{grid-template-columns:repeat(4,1fr);gap:4px}
   .row{grid-template-columns:40px 1fr}
@@ -468,7 +477,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <h1>Rodolfo Martínez</h1>
       <div class="role-line">
         <span class="bar"></span>
-        <span class="rotator" id="rotator" aria-live="polite">
+        <span class="sr-only">Desarrollador de Software, Full Stack, Web, Móvil y de IA; Modelador 3D e Ingeniero de Backend</span>
+        <span class="rotator" id="rotator" aria-hidden="true">
           <span class="is-active">Desarrollador de Software</span>
           <span>Desarrollador Full Stack</span>
           <span>Desarrollador Web</span>
@@ -1092,22 +1102,30 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------- Título rotativo ---------- */
+  /* ---------- Título rotativo ----------
+     Cada palabra se divide en letras que entran y salen escalonadas. Todas las palabras comparten
+     una celda de la cuadrícula, así que el renglón no cambia de tamaño entre una y otra. */
   const rot = $('#rotator');
-  const words = $$('span', rot);
+  const words = $$(':scope > span', rot);
+  words.forEach(w => {
+    const text = w.textContent;
+    w.textContent = '';
+    [...text].forEach((c, i) => {
+      const ch = document.createElement('span');
+      ch.className = 'ch'; ch.textContent = c; ch.style.setProperty('--i', i);
+      w.appendChild(ch);
+    });
+  });
   let wi = 0;
-  const fit = () => { rot.style.width = words[wi].offsetWidth + 'px'; };
-  document.fonts && document.fonts.ready.then(fit);
-  fit();
-  addEventListener('resize', fit);
-  setInterval(() => {
+  const nextWord = () => {
     const cur = words[wi];
     cur.classList.remove('is-active'); cur.classList.add('is-leaving');
-    setTimeout(() => cur.classList.remove('is-leaving'), 1400);
+    setTimeout(() => cur.classList.remove('is-leaving'), 1200);
     wi = (wi + 1) % words.length;
     words[wi].classList.add('is-active');
-    fit();
-  }, 3400);
+  };
+  // con la pestaña oculta no se acumulan cambios pendientes
+  setInterval(() => { if (!document.hidden) nextWord(); }, 3600);
 
   /* ---------- Navegación ---------- */
   const nav = $('#nav');
@@ -1149,19 +1167,33 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     addLayer(el, 0.04 + (sec % 3) * 0.018);   // misma profundidad dentro de cada sección: las filas no se desalinean
   });
   const auras = $$('.bg .aura').map((el, i) => ({ el, depth: i ? -0.08 : -0.14, cur: 0 }));
-  const MAX = 38;
+  /* En pantallas angostas las tarjetas son muy altas: con su centro como referencia y profundidades
+     distintas, el encabezado y la tarjeta se movían en sentidos opuestos y se encimaban. Ahí todas las
+     capas usan la misma profundidad y como referencia la parte superior visible de cada elemento,
+     así se mueven casi juntas y la separación entre ellas cambia solo unos píxeles. */
+  const narrow = matchMedia('(max-width:600px)');
+  let MAX = narrow.matches ? 14 : 38;
   let running = false;
   // Posición de layout (offsetTop), independiente de transformaciones y del propio parallax.
   const layoutTop = el => { let y = 0; for (let n = el; n; n = n.offsetParent) y += n.offsetTop; return y; };
-  const measure = () => layers.forEach(L => { L.mid = layoutTop(L.el) + L.el.offsetHeight / 2; });
+  const measure = () => {
+    MAX = narrow.matches ? 14 : 38;
+    layers.forEach(L => {
+      const top = layoutTop(L.el), h = L.el.offsetHeight;
+      const flat = narrow.matches && !L.el.closest('.hero');
+      L.own = top + h / 2;                                         // para decidir si está cerca de la pantalla
+      L.mid = flat ? top + Math.min(h, innerHeight * 0.6) / 2 : L.own;
+      L.k = flat ? 0.022 / L.depth : 1;
+    });
+  };
   measure();
   const tick = () => {
     const vh = innerHeight, mid = vh / 2;
     let moving = false;
     for (const L of layers) {
-      const center = L.mid - scrollY;
-      if (center < -vh || center > vh * 2) continue;          // fuera de alcance: no se calcula
-      const target = Math.max(-MAX, Math.min(MAX, (center - mid) * L.depth));
+      const own = L.own - scrollY, center = L.mid - scrollY;
+      if (own < -vh || own > vh * 2) continue;                // fuera de alcance: no se calcula
+      const target = Math.max(-MAX, Math.min(MAX, (center - mid) * L.depth * L.k));
       L.cur += (target - L.cur) * 0.075;
       if (Math.abs(target - L.cur) > 0.05) moving = true;
       L.el.style.translate = `0 ${L.cur.toFixed(2)}px`;
@@ -1211,14 +1243,24 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     dIndex.forEach((b, k) => b.classList.toggle('active', k === di));
     $('#deck-count').textContent = `${di + 1} / ${dn}`;
   };
-  const deckSize = () => {
+  /* En escritorio todas miden lo que la más alta. En una columna (teléfono) la diferencia es grande,
+     así que la pila toma la altura de la tarjeta del frente y la ajusta con una transición. */
+  const oneCol = matchMedia('(max-width:900px)');
+  let natural = [];
+  const deckFit = () => {
     const oy = parseFloat(getComputedStyle(deck).getPropertyValue('--oy')) || 9;
-    dcards.forEach(c => { c.style.height = 'auto'; });
-    const h = Math.max(...dcards.map(c => c.offsetHeight));
+    const h = oneCol.matches ? natural[di] : Math.max(...natural);
     dcards.forEach(c => { c.style.height = h + 'px'; });
     deck.style.height = (h + oy * 8) + 'px';
   };
-  const deckGo = i => { di = (i + dn) % dn; deckLayout(); };
+  const deckSize = () => {
+    dcards.forEach(c => { c.style.transition = 'none'; c.style.height = 'auto'; });
+    natural = dcards.map(c => c.offsetHeight);
+    deckFit();
+    deck.offsetHeight;                                   // aplica sin animar antes de restaurar la transición
+    dcards.forEach(c => { c.style.transition = ''; });
+  };
+  const deckGo = i => { di = (i + dn) % dn; deckLayout(); deckFit(); };
   $('#deck-prev').addEventListener('click', () => deckGo(di - 1));
   $('#deck-next').addEventListener('click', () => deckGo(di + 1));
   dIndex.forEach((b, k) => b.addEventListener('click', () => deckGo(k)));

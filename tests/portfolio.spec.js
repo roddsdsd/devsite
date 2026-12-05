@@ -163,7 +163,15 @@ test.describe('Portafolio', () => {
     await scrollTo(top - vh * 0.85);           // subiendo de regreso
     const back = await ty();
     expect(below).toBeGreaterThan(2);
-    expect(above).toBeLessThan(-2);
+    if (info.project.name === 'mobile') {
+      // en teléfono la sección se mueve en bloque: el encabezado sube al bajar, sin separarse de su tarjeta
+      expect(above).toBeLessThan(below - 2);
+      const card = page.locator('#destacados .feat').first();
+      const cy = await card.evaluate(e => parseFloat((getComputedStyle(e).translate.split(' ')[1]) || '0'));
+      expect(Math.abs(cy - (await ty()))).toBeLessThan(10);
+    } else {
+      expect(above).toBeLessThan(-2);
+    }
     expect(Math.abs(back - below)).toBeLessThan(1.5);
     // las auras del fondo también se desplazan
     const aura = await page.locator('.bg .a1').evaluate(e => getComputedStyle(e).translate);
