@@ -1,0 +1,104 @@
+# Procedimientos
+
+Comandos para repetir a mano cada acción que hace el agente en este proyecto.
+Todos se ejecutan en una terminal (PowerShell o Git Bash) **dentro de la carpeta del proyecto**:
+
+```bash
+cd C:\Users\Denso\OneDrive\Desktop\devsite
+```
+
+> Convención: lo que va después de `#` es un comentario; no hace falta escribirlo.
+
+---
+
+## 1. Subir el proyecto a GitHub por primera vez
+
+Convierte la carpeta en un repositorio de git y la envía al repositorio vacío de GitHub.
+
+```bash
+git init -b main                                   # crea el repositorio local con la rama "main"
+git add .                                          # prepara todos los archivos (respeta .gitignore)
+git commit -m "Portafolio inicial"                 # guarda una "foto" del proyecto
+git remote add origin https://github.com/roddsdsd/devsite.git   # enlaza con GitHub
+git push -u origin main                            # sube la rama y la deja enlazada
+```
+
+- `.gitignore` evita subir `node_modules/`, `screenshots/`, `test-results/` y `playwright-report/` (se regeneran solos).
+- La primera vez, Windows puede abrir el navegador para iniciar sesión en GitHub. Después queda guardado.
+- Si `git push` responde *rejected* porque el repositorio remoto ya tiene archivos (por ejemplo, un README), antes de reintentar ejecuta `git pull origin main --allow-unrelated-histories`.
+
+## 2. Subir cambios posteriores
+
+Úsalo después de cada mejora que quieras publicar.
+
+```bash
+git status                       # muestra qué archivos cambiaron
+git add .                        # prepara todos los cambios
+git commit -m "Describe el cambio en una línea"
+git push                         # envía a GitHub (ya no hace falta "-u origin main")
+```
+
+Para deshacer cambios **no guardados** en un archivo: `git restore index.html`.
+Para ver el historial: `git log --oneline`.
+
+## 3. Instalar las herramientas (una vez por computadora)
+
+Instala Playwright, el navegador automatizado que revisa el sitio después de cada iteración.
+
+```bash
+npm ci                                   # instala las dependencias exactas de package-lock.json
+npx playwright install chromium          # descarga el navegador que usan las pruebas
+```
+
+- Requiere Node.js 20 o superior (`node --version`).
+- `npm ci` sustituye a lo que el agente hizo originalmente (`npm init -y` + `npm install -D @playwright/test`).
+
+## 4. Ver el sitio en tu navegador
+
+```bash
+npm run serve            # levanta un servidor local
+```
+
+Abre <http://localhost:4173>. Para detenerlo, presiona `Ctrl + C` en la terminal.
+
+> Las carpetas `imgs/`, `pdfss/`, `invernadero/` y `nx/` (logos, PDFs y fotos) **no están en este repositorio**. Cópialas a la raíz del proyecto para que aparezcan imágenes y documentos. Mientras falten, el sitio funciona, pero esas imágenes no se muestran.
+
+## 5. Verificar el sitio con Playwright
+
+Es lo que el agente ejecuta después de cada cambio. Levanta el servidor solo y revisa escritorio y móvil.
+
+```bash
+npm test                                   # corre todas las pruebas
+npx playwright test -g "parallax"          # solo las pruebas cuyo nombre contiene "parallax"
+npx playwright test --project=mobile       # solo la vista móvil (o --project=desktop)
+npm run report                             # abre el reporte HTML del último intento
+```
+
+Qué revisa: errores de JavaScript, recursos de CDN rotos, el contenido solicitado, que no se mencionen los proyectos privados, solo Roboto, oficios con clic, el modal de PDFs, el parallax y el desbordamiento en móvil.
+Las capturas quedan en `screenshots/` (`desktop-full.png`, `mobile-full.png`…).
+
+Si una prueba falla, la terminal indica cuál y por qué. El detalle paso a paso se abre con:
+
+```bash
+npx playwright show-trace test-results/<carpeta-de-la-prueba>/trace.zip
+```
+
+## 6. Verificación automática en GitHub (CI)
+
+No requiere comandos: cada `git push` a `main` ejecuta las mismas pruebas en GitHub
+(`.github/workflows/playwright.yml`).
+
+- Resultado: pestaña **Actions** del repositorio (✓ verde = todo pasó).
+- Reporte y capturas: dentro de la ejecución, en **Artifacts → reporte-y-capturas**.
+- Para lanzarlo a mano: **Actions → Verificación del portafolio → Run workflow**.
+
+## 7. Comprobar que un logo de CDN existe antes de usarlo
+
+El agente verifica cada URL de logo antes de agregarla. A mano:
+
+```bash
+curl -I https://cdn.simpleicons.org/docker
+```
+
+`HTTP/2 200` significa que existe; `404` significa que no existe y hay que usar otro logo o un ícono de Font Awesome.
+Catálogos: [Devicon](https://devicon.dev) · [Simple Icons](https://simpleicons.org).

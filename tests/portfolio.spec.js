@@ -1,0 +1,251 @@
+// @ts-check
+const { test, expect } = require('@playwright/test');
+
+// Carpetas de recursos que viven en el servidor de despliegue (no en este repo).
+const DEPLOY_ASSETS = /\/(imgs|pdfss|invernadero|nx)\//;
+
+/** Recorre la página para disparar las animaciones de aparición. */
+async function scrollThrough(page) {
+  await page.evaluate(async () => {
+    for (let y = 0; y < document.body.scrollHeight; y += 400) {
+      window.scrollTo({ top: y, behavior: 'instant' });
+      await new Promise(r => setTimeout(r, 80));
+    }
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  });
+  await page.waitForTimeout(2600); // las transiciones duran ~1.4–2.4 s
+}
+
+test.describe('Portafolio', () => {
+  /** @type {string[]} */ let jsErrors;
+  /** @type {string[]} */ let brokenExternal;
+  /** @type {string[]} */ let missingLocal;
+
+  test.beforeEach(async ({ page }) => {
+    jsErrors = []; brokenExternal = []; missingLocal = [];
+    page.on('pageerror', e => jsErrors.push(e.message));
+    page.on('console', m => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) jsErrors.push(m.text()); });
+    page.on('response', r => {
+      if (r.status() < 400) return;
+      const u = r.url();
+      if (u.startsWith('http://localhost')) {
+        if (DEPLOY_ASSETS.test(u)) missingLocal.push(decodeURIComponent(new URL(u).pathname));
+        else brokenExternal.push(`${r.status()} ${u}`);
+      } else if (!/google\.com\/maps|gstatic|googleapis\.com\/maps/.test(u)) {
+        brokenExternal.push(`${r.status()} ${u}`);
+      }
+    });
+    page.on('requestfailed', r => {
+      const u = r.url();
+      if (!u.startsWith('http://localhost') && !/google\.com\/maps|gstatic|doubleclick|googleapis\.com\/maps/.test(u)) brokenExternal.push(`FAILED ${u}`);
+    });
+    await page.goto('/', { waitUntil: 'networkidle' });
+  });
+
+  test('carga sin errores de JS y con todos los recursos externos', async ({ page }, info) => {
+    await scrollThrough(page);
+    expect(jsErrors, 'errores de JavaScript').toEqual([]);
+    expect(brokenExternal, 'CDN / fuentes / íconos rotos').toEqual([]);
+    const unique = [...new Set(missingLocal)];
+    if (unique.length) info.annotations.push({ type: 'recursos de despliegue ausentes en local', description: unique.join(', ') });
+  });
+
+  test('contenido solicitado', async ({ page }) => {
+    const body = page.locator('body');
+    await expect(page.locator('h1')).toHaveText(/Rodolfo\s+Martínez/);
+    await expect(page.locator('img[src*="imgg4"]')).toHaveCount(0); // sin foto de perfil
+    const gone = ['Flutter', 'Android Studio', 'Bluetooth', 'MongoDB', 'Firebase',
+      // habilidades blandas retiradas
+      'Liderazgo', 'Trabajo en equipo', 'Comunicación efectiva', 'Gestión del tiempo', 'Habilidades blandas'];
+    for (const g of gone) await expect(body, `no debe aparecer "${g}"`).not.toContainText(g);
+    for (const present of ['Google Cloud Platform', 'App Store Connect', 'ChromaDB', 'pgvector', 'Alembic', 'GitHub Actions']) {
+      await expect(body).toContainText(present);
+    }
+    const pct = async name => page.locator('.skill-top', { hasText: name }).locator('.pct').first().textContent();
+    expect(await pct('PostgreSQL')).toBe('40%');
+    expect(await pct('MySQL')).toBe('30%');
+  });
+
+  test('no se mencionan proyectos privados', async ({ page }) => {
+    const html = (await page.content()).toLowerCase();
+    for (const secret of ['clipbot', 'sgg', 'valzem', 'sport club', 'sportsworld', 'gimnasio', 'getsomeflowbro', 'shorts']) {
+      expect(html, `no debe contener "${secret}"`).not.toContain(secret);
+    }
+  });
+
+  test('tipografía única Roboto y sin rótulos en mayúsculas', async ({ page }) => {
+    const report = await page.evaluate(() => {
+      const fonts = new Set(), upper = [];
+      for (const el of document.querySelectorAll('body *')) {
+        if (!el.childNodes.length || !el.textContent.trim()) continue;
+        const cs = getComputedStyle(el);
+        if (el.closest('code,.steps,.trigger,.info,.fa,.fas,.fab,iframe')) continue;
+        fonts.add(cs.fontFamily.split(',')[0].replace(/["']/g, '').trim());
+        if (cs.textTransform === 'uppercase') upper.push(el.className || el.tagName);
+      }
+      return { fonts: [...fonts], upper };
+    });
+    expect(report.fonts).toEqual(['Roboto']);
+    expect(report.upper).toEqual([]);
+    expect(await page.evaluate(() => document.fonts.check('16px Roboto'))).toBe(true);
+  });
+
+  test('oficios: el botón "i" muestra los detalles (incluye manejo de vehículos)', async ({ page }) => {
+    const trades = page.locator('#trades .trade');
+    await expect(trades).toHaveCount(5);
+    await expect(trades.filter({ hasText: 'Manejo de vehículos' })).toHaveCount(1);
+    const herrero = trades.filter({ hasText: 'Herrero' });
+    const body = herrero.locator('.trade-body');
+    const h = () => body.evaluate(e => e.getBoundingClientRect().height);
+    await herrero.locator('.info').scrollIntoViewIfNeeded();
+    // el hover NO debe desplegar los detalles
+    await herrero.hover();
+    await page.waitForTimeout(1200);
+    expect(await h()).toBeLessThan(2);
+    await herrero.locator('.info').click();
+    await expect(herrero).toHaveClass(/open/);
+    await expect.poll(() => body.evaluate(e => e.getBoundingClientRect().height), { timeout: 3000 }).toBeGreaterThan(30);
+    await expect(herrero.locator('.trade-body')).toContainText('Soldadura');
+    // un segundo clic lo cierra
+    await herrero.locator('.trade-top').click();
+    await expect(herrero).not.toHaveClass(/open/);
+  });
+
+  test('el texto no repite lo que ya dicen las etiquetas', async ({ page }) => {
+    // Para cada bloque con párrafo + etiquetas, ninguna etiqueta debe aparecer dentro del texto.
+    const dupes = await page.evaluate(() => {
+      const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+      const out = [];
+      document.querySelectorAll('.trade, #proyectos .card').forEach(block => {
+        const text = norm([...block.querySelectorAll('p, .t, li')].map(e => e.textContent).join(' '));
+        block.querySelectorAll('.chip').forEach(c => {
+          const stem = norm(c.textContent).split(' ')[0].slice(0, 6);
+          if (stem.length >= 4 && text.includes(stem)) out.push(c.textContent);
+        });
+      });
+      return out;
+    });
+    expect(dupes).toEqual([]);
+    // modal de experiencia: la descripción no repite las etiquetas
+    await page.locator('.row', { hasText: 'Modelador 3D' }).locator('.view-btn').click();
+    const desc = (await page.locator('#doc-desc').textContent()).toLowerCase();
+    for (const chip of await page.locator('#doc-chips .chip').allTextContents()) expect(desc).not.toContain(chip.toLowerCase());
+  });
+
+  test('sin nada relacionado a Mercado Pago ni pagos', async ({ page }) => {
+    const text = (await page.locator('body').innerText()).toLowerCase();
+    for (const w of ['mercado pago', 'mercadopago', 'pagos', 'cobro', 'checkout']) expect(text).not.toContain(w);
+  });
+
+  test('backend, IA, cloud e integraciones muestran logos', async ({ page }) => {
+    const cards = page.locator('.stack-grid .card');
+    await expect(cards).toHaveCount(4);
+    for (let i = 0; i < 4; i++) {
+      const tiles = cards.nth(i).locator('.lt');
+      expect(await tiles.count()).toBeGreaterThanOrEqual(6);
+      expect(await tiles.locator('img, i').count()).toBe(await tiles.count());
+    }
+  });
+
+  test('parallax responde al scroll hacia abajo y hacia arriba', async ({ page }, info) => {
+    const target = page.locator('.std-grid .card').first();
+    const ty = () => target.evaluate(e => parseFloat((getComputedStyle(e).translate.split(' ')[1]) || '0'));
+    const scrollTo = async y => { await page.evaluate(v => window.scrollTo({ top: v, behavior: 'instant' }), y); await page.waitForTimeout(3500); }; // el suavizado es lento a propósito
+    const top = await target.evaluate(e => e.getBoundingClientRect().top + scrollY);
+    const vh = info.project.use.viewport?.height || 900;
+    await scrollTo(top - vh * 0.85);           // la tarjeta queda abajo del centro
+    const below = await ty();
+    await scrollTo(top - vh * 0.05);           // bajando: la tarjeta pasa arriba del centro
+    const above = await ty();
+    await scrollTo(top - vh * 0.85);           // subiendo de regreso
+    const back = await ty();
+    expect(below).toBeGreaterThan(2);
+    expect(above).toBeLessThan(-2);
+    expect(Math.abs(back - below)).toBeLessThan(1.5);
+    // las auras del fondo también se desplazan
+    const aura = await page.locator('.bg .a1').evaluate(e => getComputedStyle(e).translate);
+    expect(aura).not.toBe('none');
+  });
+
+  test('software especializado se muestra con logos', async ({ page }) => {
+    const items = page.locator('.soft-grid .soft');
+    await expect(items).toHaveCount(9);
+    expect(await page.locator('.soft-grid .soft img, .soft-grid .soft i').count()).toBe(9);
+  });
+
+  test('"Ver" abre el modal con el PDF y solo descargar/cerrar', async ({ page }) => {
+    await page.locator('.row', { hasText: 'CCNAv7' }).locator('.view-btn').click();
+    const modal = page.locator('#docModal');
+    await expect(modal).toHaveClass(/show/);
+    await expect(page.locator('#doc-frame')).toHaveAttribute('src', /CCNAcertificate\.pdf/);
+    await expect(page.locator('#doc-desc')).toContainText('redes');
+    const actions = modal.locator('.doc-head .actions > *');
+    await expect(actions).toHaveCount(2);
+    await expect(modal.locator('#doc-download')).toHaveAttribute('href', /CCNAcertificate\.pdf/);
+    await modal.locator('[aria-label="Cerrar"]').click();
+    await expect(modal).not.toHaveClass(/show/);
+
+    // Experiencia: descripción sin PDF, sin botón de descarga
+    await page.locator('.row', { hasText: 'Modelador 3D' }).locator('.view-btn').click();
+    await expect(modal).toHaveClass(/show/);
+    await expect(page.locator('#doc-download')).toBeHidden();
+    await expect(page.locator('#doc-chips')).toContainText('Blender');
+    await page.keyboard.press('Escape');
+  });
+
+  test('contacto y perfiles en una sola tarjeta', async ({ page }) => {
+    const card = page.locator('#contacto .card').filter({ hasText: 'Perfiles' });
+    await expect(card).toHaveCount(1);
+    await expect(card).toContainText('dsmcf24.s@gmail.com');
+    await expect(card).toContainText('LinkedIn');
+  });
+
+  test('el título rotativo cambia de palabra sin oficios', async ({ page }) => {
+    const words = await page.locator('#rotator > span').allTextContents();
+    expect(words.length).toBeGreaterThanOrEqual(5);
+    for (const w of words) expect(w).not.toMatch(/herrer|albañil|campesin|jardiner|operador/i);
+    const active = () => page.locator('#rotator > span.is-active').textContent();
+    const first = await active();
+    await page.waitForTimeout(3800);
+    expect(await active()).not.toBe(first);
+  });
+
+  test('sin desbordamiento horizontal', async ({ page }) => {
+    await scrollThrough(page);
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    expect(overflow).toBeLessThanOrEqual(1);
+  });
+
+  test('interacciones: pasatiempos, CV y galería', async ({ page }) => {
+    await page.locator('.hobby[data-tab="music"]').click();
+    await expect(page.locator('#about-title')).toHaveText(/musical/i);
+
+    await page.locator('#contacto button', { hasText: 'Ver CV' }).click();
+    await expect(page.locator('#docModal')).toHaveClass(/show/);
+    await expect(page.locator('#doc-frame')).toHaveAttribute('src', /CURRICULUM/);
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#docModal')).not.toHaveClass(/show/);
+
+    await page.locator('.gallery-main .next').click();
+    await expect(page.locator('#greenhouse-counter')).toHaveText('2 / 5');
+  });
+
+  test('menú móvil', async ({ page }, info) => {
+    test.skip(info.project.name !== 'mobile', 'solo en móvil');
+    await page.locator('#menu-btn').click();
+    await expect(page.locator('#mobile-panel')).toHaveClass(/open/);
+    await page.locator('#mobile-panel a', { hasText: 'Contacto' }).click();
+    await expect(page.locator('#mobile-panel')).not.toHaveClass(/open/);
+  });
+
+  test('captura de página completa', async ({ page }, info) => {
+    await scrollThrough(page);
+    // la aparición es bidireccional: para la captura completa se muestran todas las secciones
+    await page.evaluate(() => document.querySelectorAll('[data-reveal]').forEach(e => e.classList.add('is-visible')));
+    await page.waitForTimeout(2600);
+    const h = await page.evaluate(() => document.documentElement.scrollHeight);
+    info.annotations.push({ type: 'altura de página', description: `${h}px` });
+    await page.screenshot({ path: `screenshots/${info.project.name}-full.png`, fullPage: true });
+    await page.screenshot({ path: `screenshots/${info.project.name}-hero.png` });
+  });
+});

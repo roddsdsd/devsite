@@ -1,0 +1,2032 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>José Rodolfo Martinez Cruz</title>
+    <meta name="description" content="Ingeniero en Sistemas Computacionales & Desarrollador Full Stack">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+        
+        body {
+            font-family: 'Inter', Arial, Helvetica, sans-serif;
+        }
+
+        .text-balance {
+            text-wrap: balance;
+        }
+
+        :root {
+            --background: 0 0% 100%;
+            --foreground: 0 0% 3.9%;
+            --card: 0 0% 100%;
+            --card-foreground: 0 0% 3.9%;
+            --popover: 0 0% 100%;
+            --popover-foreground: 0 0% 3.9%;
+            --primary: 0 0% 9%;
+            --primary-foreground: 0 0% 98%;
+            --secondary: 0 0% 96.1%;
+            --secondary-foreground: 0 0% 9%;
+            --muted: 0 0% 96.1%;
+            --muted-foreground: 0 0% 45.1%;
+            --accent: 0 0% 96.1%;
+            --accent-foreground: 0 0% 9%;
+            --destructive: 0 84.2% 60.2%;
+            --destructive-foreground: 0 0% 98%;
+            --border: 0 0% 89.8%;
+            --input: 0 0% 89.8%;
+            --ring: 0 0% 3.9%;
+            --radius: 0.5rem;
+        }
+
+        .dark {
+            --background: 0 0% 3.9%;
+            --foreground: 0 0% 98%;
+            --card: 0 0% 3.9%;
+            --card-foreground: 0 0% 98%;
+            --popover: 0 0% 3.9%;
+            --popover-foreground: 0 0% 98%;
+            --primary: 0 0% 98%;
+            --primary-foreground: 0 0% 9%;
+            --secondary: 0 0% 14.9%;
+            --secondary-foreground: 0 0% 98%;
+            --muted: 0 0% 14.9%;
+            --muted-foreground: 0 0% 63.9%;
+            --accent: 0 0% 14.9%;
+            --accent-foreground: 0 0% 98%;
+            --destructive: 0 62.8% 30.6%;
+            --destructive-foreground: 0 0% 98%;
+            --border: 0 0% 14.9%;
+            --input: 0 0% 14.9%;
+            --ring: 0 0% 83.1%;
+        }
+
+        * {
+            border-color: hsl(var(--border));
+        }
+
+        body {
+            background-color: hsl(var(--background));
+            color: hsl(var(--foreground));
+        }
+
+        /* Animated Background Styles */
+        .animated-orb {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: float 14s ease-in-out infinite;
+        }
+
+        .animated-orb:nth-child(1) {
+            width: 24rem;
+            height: 24rem;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.4) 0%, rgba(59, 130, 246, 0.1) 50%, transparent 100%);
+            top: 20%;
+            left: 10%;
+            animation-duration: 14s;
+        }
+
+        .animated-orb:nth-child(2) {
+            width: 20rem;
+            height: 20rem;
+            background: radial-gradient(circle, rgba(147, 197, 253, 0.3) 0%, rgba(147, 197, 253, 0.1) 50%, transparent 100%);
+            top: 60%;
+            right: 30%;
+            animation-duration: 17.5s;
+            opacity: 0.25;
+        }
+
+        .animated-orb:nth-child(3) {
+            width: 16rem;
+            height: 16rem;
+            background: radial-gradient(circle, rgba(30, 58, 138, 0.4) 0%, rgba(30, 58, 138, 0.1) 50%, transparent 100%);
+            bottom: 20%;
+            left: 40%;
+            animation-duration: 12.6s;
+            opacity: 0.2;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(150px, -150px) scale(1.3); }
+            50% { transform: translate(-75px, 75px) scale(0.7); }
+            75% { transform: translate(90px, -90px) scale(1.2); }
+        }
+
+        /* Mobile menu styles - FONDO AZUL MARINO SÓLIDO SIN TRANSPARENCIA */
+        .mobile-menu {
+            transform: translateX(-100%);
+            transition: transform 0.3s ease-in-out;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #1e3a8a 100%) !important;
+            backdrop-filter: none !important;
+            -webkit-backdrop-filter: none !important;
+            box-shadow: 4px 0 20px rgba(0, 0, 0, 0.3);
+            height: 100vh !important;
+            min-height: 100vh !important;
+        }
+
+        .mobile-menu.open {
+            transform: translateX(0);
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #1e3a8a 100%) !important;
+            height: 100vh !important;
+            min-height: 100vh !important;
+        }
+
+        /* Asegurar que el contenido del menú también tenga fondo sólido */
+        .mobile-menu-content {
+            background: transparent !important;
+            height: 100% !important;
+            min-height: 100vh !important;
+        }
+
+        /* Skill progress bar animation */
+        .skill-progress {
+            width: 0%;
+            transition: width 1s ease-in-out;
+        }
+
+        .skill-progress.animate {
+            width: var(--progress-width);
+        }
+
+        /* Tab styles */
+        .tab-active {
+            background: rgba(59, 130, 246, 0.3);
+            border: 1px solid rgba(59, 130, 246, 0.5);
+            color: rgb(60, 129, 209);
+        }
+
+        .tab-inactive {
+            background: rgba(51, 65, 85, 0.5);
+            border: 1px solid rgba(51, 65, 85, 1);
+            color: white;
+        }
+
+        .tab-inactive:hover {
+            background: rgba(51, 65, 85, 0.6);
+        }
+
+        /* Gallery styles */
+        .gallery-container {
+            position: relative;
+        }
+
+        .gallery-main-image {
+            width: 100%;
+            height: 16rem;
+            object-fit: cover;
+            border-radius: 0.5rem;
+            cursor: pointer;
+        }
+
+        .gallery-thumbnails {
+            display: flex;
+            gap: 0.5rem;
+            overflow-x: auto;
+            padding: 0.5rem 0;
+        }
+
+        .gallery-thumbnail {
+            width: 4rem;
+            height: 4rem;
+            object-fit: cover;
+            border-radius: 0.25rem;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .gallery-thumbnail.active {
+            border-color: rgb(59, 130, 246);
+        }
+
+        .gallery-thumbnail:hover {
+            transform: scale(1.05);
+        }
+
+        /* Modal styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            max-width: 90%;
+            max-height: 90%;
+            position: relative;
+        }
+
+        .modal-image {
+            width: 100%;
+            height: auto;
+            border-radius: 0.5rem;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: none;
+            padding: 0.5rem;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.5rem;
+            width: 3rem;
+            height: 3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* do not sneak into my sylesss */
+        .notification-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1001;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .notification-modal.show {
+            display: flex;
+        }
+
+        .notification-content {
+            background: linear-gradient(135deg, rgb(51, 65, 85), rgb(30, 41, 59));
+            border: 1px solid rgb(71, 85, 105);
+            border-radius: 1rem;
+            padding: 2rem;
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .notification-icon {
+            width: 4rem;
+            height: 4rem;
+            margin: 0 auto 1rem;
+            background: rgba(59, 130, 246, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgb(147, 197, 253);
+            font-size: 1.5rem;
+        }
+
+        .notification-title {
+            color: white;
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .notification-message {
+            color: rgb(203, 213, 225);
+            margin-bottom: 1.5rem;
+            line-height: 1.5;
+        }
+
+        .notification-buttons {
+            display: flex;
+            gap: 0.75rem;
+            justify-content: center;
+        }
+
+        .notification-btn {
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .notification-btn-primary {
+            background: rgb(59, 130, 246);
+            color: white;
+        }
+
+        .notification-btn-primary:hover {
+            background: rgb(37, 99, 235);
+        }
+
+        .notification-btn-secondary {
+            background: transparent;
+            color: rgb(203, 213, 225);
+            border: 1px solid rgb(71, 85, 105);
+        }
+
+        .notification-btn-secondary:hover {
+            background: rgba(71, 85, 105, 0.5);
+        }
+
+        /* Smooth scroll behavior */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class="min-h-screen relative bg-gradient-to-br from-slate-900 via-blue-900 to-slate-800">
+    <!-- Animated Background -->
+    <div class="fixed inset-0 -z-10 overflow-hidden w-full h-full">
+        <div class="absolute inset-0 bg-gradient-to-br from-slate-900 via-blue-900 to-slate-800"></div>
+        <div class="animated-orb"></div>
+        <div class="animated-orb"></div>
+        <div class="animated-orb"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-black/20 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 py-3">
+            <!-- Desktop Navigation -->
+            <div class="hidden lg:flex justify-center space-x-1 overflow-x-auto">
+                <button onclick="scrollToSection('hero')" class="nav-btn px-3 py-2 text-xs text-white hover:text-blue-300 hover:bg-white/10 rounded transition-all duration-300">
+                    <i class="fas fa-home mr-1"></i> Inicio
+                </button>
+                <button onclick="scrollToSection('profile')" class="nav-btn px-3 py-2 text-xs text-white hover:text-blue-300 hover:bg-white/10 rounded transition-all duration-300">
+                    <i class="fas fa-bullseye mr-1"></i> Perfil
+                </button>
+                <button onclick="scrollToSection('education')" class="nav-btn px-3 py-2 text-xs text-white hover:text-blue-300 hover:bg-white/10 rounded transition-all duration-300">
+                    <i class="fas fa-graduation-cap mr-1"></i> Formación
+                </button>
+                <button onclick="scrollToSection('skills')" class="nav-btn px-3 py-2 text-xs text-white hover:text-blue-300 hover:bg-white/10 rounded transition-all duration-300">
+                    <i class="fas fa-bolt mr-1"></i> Habilidades
+                </button>
+                <button onclick="scrollToSection('experience')" class="nav-btn px-3 py-2 text-xs text-white hover:text-blue-300 hover:bg-white/10 rounded transition-all duration-300">
+                    <i class="fas fa-briefcase mr-1"></i> Experiencia
+                </button>
+                <button onclick="scrollToSection('achievements')" class="nav-btn px-3 py-2 text-xs text-white hover:text-blue-300 hover:bg-white/10 rounded transition-all duration-300">
+                    <i class="fas fa-trophy mr-1"></i> Logros
+                </button>
+                <button onclick="scrollToSection('competencies')" class="nav-btn px-3 py-2 text-xs text-white hover:text-blue-300 hover:bg-white/10 rounded transition-all duration-300">
+                    <i class="fas fa-cogs mr-1"></i> Competencias
+                </button>
+                <button onclick="scrollToSection('about')" class="nav-btn px-3 py-2 text-xs text-white hover:text-blue-300 hover:bg-white/10 rounded transition-all duration-300">
+                    <i class="fas fa-user mr-1"></i> Sobre Mí
+                </button>
+                <button onclick="scrollToSection('contact')" class="nav-btn px-3 py-2 text-xs text-white hover:text-blue-300 hover:bg-white/10 rounded transition-all duration-300">
+                    <i class="fas fa-comments mr-1"></i> Contacto
+                </button>
+                <button onclick="scrollToSection('cv')" class="nav-btn px-3 py-2 text-xs text-white hover:text-blue-300 hover:bg-white/10 rounded transition-all duration-300">
+                    <i class="fas fa-file-alt mr-1"></i> CV
+                </button>
+            </div>
+
+            <!-- Mobile Navigation -->
+            <div class="lg:hidden flex items-center justify-start">
+                <button onclick="toggleMobileMenu()" class="text-white p-2">
+                    <i id="menu-icon" class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu - FONDO AZUL SÓLIDO COMPLETO -->
+        <div id="mobile-menu" class="mobile-menu lg:hidden fixed top-0 left-0 w-80 border-r border-white/10 z-40" style="background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 50%, #60a5fa 100%) !important; height: 100vh !important; min-height: 100vh !important;">
+            <div class="mobile-menu-content p-6 pt-6" style="background: transparent !important; height: 100% !important; min-height: 100vh !important;">
+                <div class="flex justify-end mb-6">
+                    <button onclick="closeMobileMenu()" class="text-white p-2 hover:bg-white/10 rounded">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+                <div class="space-y-2">
+                    <button onclick="scrollToSection('hero'); closeMobileMenu()" class="w-full text-left px-4 py-3 text-white hover:text-blue-100 hover:bg-white/10 rounded transition-all duration-300">
+                        <i class="fas fa-home mr-3"></i> Inicio
+                    </button>
+                    <button onclick="scrollToSection('profile'); closeMobileMenu()" class="w-full text-left px-4 py-3 text-white hover:text-blue-100 hover:bg-white/10 rounded transition-all duration-300">
+                        <i class="fas fa-bullseye mr-3"></i> Perfil
+                    </button>
+                    <button onclick="scrollToSection('education'); closeMobileMenu()" class="w-full text-left px-4 py-3 text-white hover:text-blue-100 hover:bg-white/10 rounded transition-all duration-300">
+                        <i class="fas fa-graduation-cap mr-3"></i> Formación
+                    </button>
+                    <button onclick="scrollToSection('skills'); closeMobileMenu()" class="w-full text-left px-4 py-3 text-white hover:text-blue-100 hover:bg-white/10 rounded transition-all duration-300">
+                        <i class="fas fa-bolt mr-3"></i> Habilidades
+                    </button>
+                    <button onclick="scrollToSection('experience'); closeMobileMenu()" class="w-full text-left px-4 py-3 text-white hover:text-blue-100 hover:bg-white/10 rounded transition-all duration-300">
+                        <i class="fas fa-briefcase mr-3"></i> Experiencia
+                    </button>
+                    <button onclick="scrollToSection('achievements'); closeMobileMenu()" class="w-full text-left px-4 py-3 text-white hover:text-blue-100 hover:bg-white/10 rounded transition-all duration-300">
+                        <i class="fas fa-trophy mr-3"></i> Logros
+                    </button>
+                    <button onclick="scrollToSection('competencies'); closeMobileMenu()" class="w-full text-left px-4 py-3 text-white hover:text-blue-100 hover:bg-white/10 rounded transition-all duration-300">
+                        <i class="fas fa-cogs mr-3"></i> Competencias
+                    </button>
+                    <button onclick="scrollToSection('about'); closeMobileMenu()" class="w-full text-left px-4 py-3 text-white hover:text-blue-100 hover:bg-white/10 rounded transition-all duration-300">
+                        <i class="fas fa-user mr-3"></i> Sobre Mí
+                    </button>
+                    <button onclick="scrollToSection('contact'); closeMobileMenu()" class="w-full text-left px-4 py-3 text-white hover:text-blue-100 hover:bg-white/10 rounded transition-all duration-300">
+                        <i class="fas fa-comments mr-3"></i> Contacto
+                    </button>
+                    <button onclick="scrollToSection('cv'); closeMobileMenu()" class="w-full text-left px-4 py-3 text-white hover:text-blue-100 hover:bg-white/10 rounded transition-all duration-300">
+                        <i class="fas fa-file-alt mr-3"></i> CV
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-overlay" class="hidden lg:hidden fixed inset-0 bg-black/50 z-30" onclick="closeMobileMenu()"></div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="min-h-screen flex items-center justify-center px-4 pt-20">
+        <div class="text-center max-w-4xl mx-auto">
+            <div class="mb-8">
+                <div class="w-56 h-56 mx-auto mb-6 rounded-full bg-gradient-to-r from-blue-500 to-blue-700 p-1">
+                    <div class="w-full h-full rounded-full overflow-hidden">
+                        <img 
+                            src="/imgs/imgg4.jpg" 
+                            alt="José Rodolfo Martinez Cruz" 
+                            class="w-full h-full object-cover"
+                        />
+                    </div>
+                </div>
+            </div>
+
+            <h1 class="text-4xl md:text-6xl font-bold text-white mb-4">
+                José Rodolfo Martínez Cruz
+            </h1>
+
+            <p class="text-xl md:text-2xl text-blue-300 mb-8">
+                Ingeniero en Sistemas Computacionales & Desarrollador Full Stack
+            </p>
+
+            <div class="flex flex-wrap justify-center gap-4 mb-12">
+                <span class="bg-blue-600/20 text-blue-300 border border-blue-500/30 px-4 py-2 rounded-full text-sm">
+                    Desarrollo Web & Móvil
+                </span>
+                <span class="bg-blue-600/20 text-blue-300 border border-blue-500/30 px-4 py-2 rounded-full text-sm">
+                    Automatización IoT
+                </span>
+                <span class="bg-blue-600/20 text-blue-300 border border-blue-500/30 px-4 py-2 rounded-full text-sm">
+                    Modelado 3D
+                </span>
+            </div>
+
+            <button onclick="scrollToSection('profile')" class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-full transition-all duration-300 transform hover:scale-105">
+                Conoce mi perfil profesional
+                <i class="fas fa-chevron-down ml-2"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- Profile Section -->
+    <section id="profile" class="py-20 px-4">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-4xl font-bold text-white text-center mb-12">Perfil Profesional</h2>
+            <div class="bg-slate-800/50 border border-slate-700 backdrop-blur-sm rounded-lg p-8">
+                <p class="text-gray-300 text-lg leading-relaxed mb-6">
+                    Técnico en Programación con sólida formación en desarrollo de software y experiencia
+                    multidisciplinaria en diversos sectores. Especializado en desarrollo web y móvil, automatización de
+                    sistemas IoT, y modelado 3D. Combino habilidades técnicas avanzadas con experiencia práctica en
+                    oficios tradicionales, lo que me proporciona una perspectiva única para la resolución de problemas.
+                </p>
+                <p class="text-gray-300 text-lg leading-relaxed mb-6">
+                    Mi enfoque integral abarca desde el diseño y desarrollo de aplicaciones hasta la implementación de
+                    sistemas automatizados. Poseo certificación en inglés nivel C1 y conocimientos en redes con
+                    certificación CCNA v7. Mi experiencia en diversos campos me permite abordar proyectos desde múltiples
+                    perspectivas, garantizando soluciones innovadoras y eficientes.
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
+                    <div class="text-center">
+                        <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-blue-600/20 flex items-center justify-center">
+                            <i class="fas fa-code text-2xl text-blue-400"></i>
+                        </div>
+                        <h3 class="text-white font-semibold mb-2">Desarrollo</h3>
+                        <p class="text-gray-400 text-sm">Web, Móvil & Backend</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-blue-600/20 flex items-center justify-center">
+                            <i class="fas fa-microchip text-2xl text-blue-400"></i>
+                        </div>
+                        <h3 class="text-white font-semibold mb-2">Automatización</h3>
+                        <p class="text-gray-400 text-sm">IoT & Sistemas Embebidos</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-blue-600/20 flex items-center justify-center">
+                            <i class="fas fa-cube text-2xl text-blue-400"></i>
+                        </div>
+                        <h3 class="text-white font-semibold mb-2">Diseño</h3>
+                        <p class="text-gray-400 text-sm">Modelado 3D & CAD</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="py-20 px-4 bg-black/20">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-4xl font-bold text-white text-center mb-12">Formación Académica</h2>
+            <div class="space-y-6">
+                <!-- 1. Servicio Social H. Ayuntamiento -->
+                <div class="bg-slate-800/50 border border-slate-700 hover:bg-slate-800/70 transition-all duration-300 rounded-lg">
+                    <div class="p-6">
+                        <div class="flex items-start justify-between mb-4">
+                            <div class="flex-1">
+                                <h3 class="text-white text-xl font-semibold">Servicio Social</h3>
+                                <p class="text-blue-400 font-medium">H. Ayuntamiento Constitucional de Villa Victoria</p>
+                            </div>
+                            <div class="flex items-center space-x-4">
+                                <img src="/imgs/ayuvv.png" alt="Logo Ayuntamiento" class="w-20 h-12 object-contain opacity-80" />
+                                <span class="bg-blue-600/20 text-blue-300 border border-blue-500/30 px-3 py-1 rounded-full text-sm">
+                                    <i class="fas fa-calendar mr-1"></i> 2019
+                                </span>
+                            </div>
+                        </div>
+                        <p class="text-gray-300 mb-4">Servicio social en el sector público municipal en el Departamento de Desarrollo Social</p>
+                        <div class="flex justify-end">
+                            <button onclick="viewDocument('servicio-social-ayuntamiento', '/pdfss/servv.pdf')" class="bg-transparent border border-blue-500/30 text-blue-300 hover:bg-blue-600/20 px-4 py-2 rounded text-sm transition-all duration-300">
+                                <i class="fas fa-file-alt mr-2"></i> Ver Documento
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Técnico en Programación -->
+                <div class="bg-slate-800/50 border border-slate-700 hover:bg-slate-800/70 transition-all duration-300 rounded-lg">
+                    <div class="p-6">
+                        <div class="flex items-start justify-between mb-4">
+                            <div class="flex-1">
+                                <h3 class="text-white text-xl font-semibold">Técnico en Programación</h3>
+                                <p class="text-blue-400 font-medium">Colegio de Estudios Científicos y Tecnológicos Plantel Villa Victoria</p>
+                            </div>
+                            <div class="flex items-center space-x-4">
+                                <img src="/imgs/cecytem-logo.webp" alt="Logo CECYTEM" class="w-14 h-14 object-contain opacity-80" />
+                                <span class="bg-blue-600/20 text-blue-300 border border-blue-500/30 px-3 py-1 rounded-full text-sm">
+                                    <i class="fas fa-calendar mr-1"></i> 2022
+                                </span>
+                            </div>
+                        </div>
+                        <p class="text-gray-300 mb-4">Formación técnica especializada en desarrollo de software y programación</p>
+                        <div class="flex justify-end">
+                            <button onclick="viewDocument('tecnico-programacion', '/pdfss/titulotec.pdf')" class="bg-transparent border border-blue-500/30 text-blue-300 hover:bg-blue-600/20 px-4 py-2 rounded text-sm transition-all duration-300">
+                                <i class="fas fa-file-alt mr-2"></i> Ver Documento
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. CCNA v7 -->
+                <div class="bg-slate-800/50 border border-slate-700 hover:bg-slate-800/70 transition-all duration-300 rounded-lg">
+                    <div class="p-6">
+                        <div class="flex items-start justify-between mb-4">
+                            <div class="flex-1">
+                                <h3 class="text-white text-xl font-semibold">CCNAv7: Introduction to Networks</h3>
+                                <p class="text-blue-400 font-medium">Cisco Networking Academy</p>
+                            </div>
+                            <div class="flex items-center space-x-4">
+                                <img src="/imgs/cisco-2.svg" alt="Logo Cisco" class="w-18 h-12 object-contain opacity-80" />
+                                <span class="bg-blue-600/20 text-blue-300 border border-blue-500/30 px-3 py-1 rounded-full text-sm">
+                                    <i class="fas fa-calendar mr-1"></i> 2024
+                                </span>
+                            </div>
+                        </div>
+                        <p class="text-gray-300 mb-4">Certificación en fundamentos de redes, tecnologías de comunicación y enrutamiento de redes de area extensa</p>
+                        <div class="flex justify-end">
+                            <button onclick="viewDocument('ccna-v7', '/pdfss/CCNAcertificate.pdf')" class="bg-transparent border border-blue-500/30 text-blue-300 hover:bg-blue-600/20 px-4 py-2 rounded text-sm transition-all duration-300">
+                                <i class="fas fa-file-alt mr-2"></i> Ver Documento
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. Servicio Social Universidad -->
+                <div class="bg-slate-800/50 border border-slate-700 hover:bg-slate-800/70 transition-all duration-300 rounded-lg">
+                    <div class="p-6">
+                        <div class="flex items-start justify-between mb-4">
+                            <div class="flex-1">
+                                <h3 class="text-white text-xl font-semibold">Servicio Social</h3>
+                                <p class="text-blue-400 font-medium">Universidad Mexiquense del Bicentenario San José del Rincón</p>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <img src="/imgs/UMBPNG.png" alt="Logo UMB" class="w-18 h-12 object-contain opacity-80" />
+                            <span class="bg-blue-600/20 text-blue-300 border border-blue-500/30 px-3 py-1 rounded-full text-sm">
+                                <i class="fas fa-calendar mr-1"></i> 2024
+                            </span>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 mb-4">Servicio social dirigido a la capacitación especializada para adultos mayores en el uso de dispositivos electrónicos</p>
+                    <div class="flex justify-end">
+                        <button onclick="viewDocument('servicio-social-universidad', '/pdfss/servumb.pdf')" class="bg-transparent border border-blue-500/30 text-blue-300 hover:bg-blue-600/20 px-4 py-2 rounded text-sm transition-all duration-300">
+                            <i class="fas fa-file-alt mr-2"></i> Ver Documento
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. Certificación de Inglés -->
+            <div class="bg-slate-800/50 border border-slate-700 hover:bg-slate-800/70 transition-all duration-300 rounded-lg">
+                <div class="p-6">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="flex-1">
+                            <h3 class="text-white text-xl font-semibold">Certificación de Inglés C1</h3>
+                            <p class="text-blue-400 font-medium">Marco Común Europeo de Referencia de las Lenguas</p>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <img src="/imgs/mcer.png" alt="Logo Certificación" class="w-14 h-14 object-contain opacity-80" />
+                            <span class="bg-blue-600/20 text-blue-300 border border-blue-500/30 px-3 py-1 rounded-full text-sm">
+                                <i class="fas fa-calendar mr-1"></i> 2025
+                            </span>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 mb-4">Nivel avanzado de inglés con competencia profesional, conversaciones fluidas con hablantes nativos</p>
+                    <div class="flex justify-end">
+                        <button onclick="viewDocument('ingles-c1', '/pdfss/EFSETCertificate.pdf')" class="bg-transparent border border-blue-500/30 text-blue-300 hover:bg-blue-600/20 px-4 py-2 rounded text-sm transition-all duration-300">
+                            <i class="fas fa-file-alt mr-2"></i> Ver Documento 1 (Enero, 2025)
+                        </button>
+                        
+                        <button onclick="viewDocument('ingles-c1', '/nx/EF SET Certificate.pdf')" class="bg-transparent border border-blue-500/30 text-blue-300 hover:bg-blue-600/20 px-4 ml-1 py-2 rounded text-sm transition-all duration-300">
+                            <i class="fas fa-file-alt mr-2"></i> Ver Documento 2 (Julio, 2025)
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 px-4">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl font-bold text-white text-center mb-12">Habilidades y Tecnologías</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Desarrollo Web -->
+                <div class="bg-slate-800/50 border border-slate-700 h-full hover:bg-slate-800/70 transition-all duration-300 rounded-lg">
+                    <div class="p-6 text-center">
+                        <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-blue-600/20 flex items-center justify-center text-blue-400">
+                            <i class="fas fa-code text-2xl"></i>
+                        </div>
+                        <h3 class="text-white text-lg font-semibold mb-4">Desarrollo Web</h3>
+                        <div class="space-y-4">
+                            <div class="space-y-2">
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center space-x-3">
+                                        <img src="/logtechs/react-2.svg" alt="React logo" class="w-6 h-6 object-contain" />
+                                        <span class="text-gray-300 text-sm font-medium">React</span>
+                                    </div>
+                                    <span class="text-blue-400 text-sm font-semibold">45%</span>
+                                </div>
+                                <div class="w-full h-2 bg-slate-700 rounded-full overflow-hidden">
+                                    <div class="h-full bg-gradient-to-r from-blue-500 to-blue-400 rounded-full" style="width: 45%"></div>
+                                </div>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center space-x-3">
+                                        <img src="/logtechs/next-js.svg" alt="Next.js logo" class="w-6 h-6 object-contain" />
+                                        <span class="text-gray-300 text-sm font-medium">Next.js</span>
+                                    </div>
+                                    <span class="text-blue-400 text-sm font-semibold">40%</span>
+                                </div>
+                                <div class="w-full h-2 bg-slate-700 rounded-full overflow-hidden">
+                                    <div class="h-full bg-gradient-to-r from-blue-500 to-blue-400 rounded-full" style="width: 40%"></div>
+                                </div>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center space-x-3">
+                                        <img src="/logtechs/typescript.svg" alt="TypeScript logo" class="w-6 h-6 object-contain" />
+                                        <span class="text-gray-300 text-sm font-medium">TypeScript</span>
+                                    </div>
+                                    <span class="text-blue-400 text-sm font-semibold">40%</span>
+                                </div>
+                                <div class="w-full h-2 bg-slate-700 rounded-full overflow-hidden">
+                                    <div class="h-full bg-gradient-to-r from-blue-500 to-blue-400 rounded-full" style="width: 40%"></div>
+                                </div>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center space-x-3">
+                                        <img src="/logtechs/html-1.svg" alt="HTML/CSS logo" class="w-6 h-6 object-contain" />
+                                        <span class="text-gray-300 text-sm font-medium">HTML/CSS</span>
+                                    </div>
+                                    <span class="text-blue-400 text-sm font-semibold">80%</span>
+                                </div>
+                                <div class="w-full h-2 bg-slate-700 rounded-full overflow-hidden">
+                                    <div class="h-full bg-gradient-to-r from-blue-500 to-blue-400 rounded-full" style="width: 80%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Desarrollo Móvil -->
+                <div class="bg-slate-800/50 border border-slate-700 h-full hover:bg-slate-800/70 transition-all duration-300 rounded-lg">
+                    <div class="p-6 text-center">
+                        <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-blue-600/20 flex items-center justify-center text-blue-400">
+                            <i class="fas fa-mobile-alt text-2xl"></i>
+                        </div>
+                        <h3 class="text-white text-lg font-semibold mb-4">Desarrollo Móvil</h3>
+                        <div class="space-y-4">
+                            <div class="space-y-2">
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center space-x-3">
+                                        <img src="/logtechs/react-native-1.svg" alt="React Native logo" class="w-6 h-6 object-contain" />
+                                        <span class="text-gray-300 text-sm font-medium">React Native</span>
+                                    </div>
+                                    <span class="text-blue-400 text-sm font-semibold">60%</span>
+                                </div>
+                                <div class="w-full h-2 bg-slate-700 rounded-full overflow-hidden">
+                                    <div class="h-full bg-gradient-to-r from-blue-500 to-blue-400 rounded-full" style="width: 60%"></div>
+                                </div>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center space-x-3">
+                                        <img src="/logtechs/flutter.svg" alt="Flutter logo" class="w-6 h-6 object-contain" />
+                                        <span class="text-gray-300 text-sm font-medium">Flutter</span>
+                                    </div>
+                                    <span class="text-blue-400 text-sm font-semibold">10%</span>
+                                </div>
+                                <div class="w-full h-2 bg-slate-700 rounded-full overflow-hidden">
+                                    <div class="h-full bg-gradient-to-r from-blue-500 to-blue-400 rounded-full" style="width: 10%"></div>
+                                </div>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center space-x-3">
+                                        <img src="/logtechs/android.webp" alt="Android Studio logo" class="w-6 h-6 object-contain" />
+                                        <span class="text-gray-300 text-sm font-medium">Android Studio</span>
+                                    </div>
+                                    <span class="text-blue-400 text-sm font-semibold">20%</span>
+                                </div>
+                                <div class="w-full h-2 bg-slate-700 rounded-full overflow-hidden">
+                                    <div class="h-full bg-gradient-to-r from-blue-500 to-blue-400 rounded-full" style="width: 20%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bases de Datos -->
+                <div class="bg-slate-800/50 border border-slate-700 h-full hover:bg-slate-800/70 transition-all duration-300 rounded-lg">
+                    <div class="p-6 text-center">
+                        <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-blue-600/20 flex items-center justify-center text-blue-400">
+                            <i class="fas fa-database text-2xl"></i>
+                        </div>
+                        <h3 class="text-white text-lg font-semibold mb-4">Bases de Datos</h3>
+                        <div class="space-y-4">
+                            <div class="space-y-2">
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center space-x-3">
+                                        <img src="/logtechs/postgresql.svg" alt="PostgreSQL logo" class="w-6 h-6 object-contain" />
+                                        <span class="text-gray-300 text-sm font-medium">PostgreSQL</span>
+                                    </div>
+                                    <span class="text-blue-400 text-sm font-semibold">10%</span>
+                                </div>
+                                <div class="w-full h-2 bg-slate-700 rounded-full overflow-hidden">
+                                    <div class="h-full bg-gradient-to-r from-blue-500 to-blue-400 rounded-full" style="width: 10%"></div>
+                                </div>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center space-x-3">
+                                        <img src="/logtechs/mongodb-icon-1.svg" alt="MongoDB logo" class="w-6 h-6 object-contain" />
+                                        <span class="text-gray-300 text-sm font-medium">MongoDB</span>
+                                    </div>
+                                    <span class="text-blue-400 text-sm font-semibold">30%</span>
+                                </div>
+                                <div class="w-full h-2 bg-slate-700 rounded-full overflow-hidden">
+                                    <div class="h-full bg-gradient-to-r from-blue-500 to-blue-400 rounded-full" style="width: 30%"></div>
+                                </div>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center space-x-3">
+                                        <img src="/logtechs/mysql-logo-pure.svg" alt="MySQL logo" class="w-6 h-6 object-contain" />
+                                        <span class="text-gray-300 text-sm font-medium">MySQL</span>
+                                    </div>
+                                    <span class="text-blue-400 text-sm font-semibold">80%</span>
+                                </div>
+                                <div class="w-full h-2 bg-slate-700 rounded-full overflow-hidden">
+                                    <div class="h-full bg-gradient-to-r from-blue-500 to-blue-400 rounded-full" style="width: 80%"></div>
+                                </div>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center space-x-3">
+                                        <img src="/logtechs/firebase-1.svg" alt="Firebase logo" class="w-6 h-6 object-contain" />
+                                        <span class="text-gray-300 text-sm font-medium">Firebase</span>
+                                    </div>
+                                    <span class="text-blue-400 text-sm font-semibold">25%</span>
+                                </div>
+                                <div class="w-full h-2 bg-slate-700 rounded-full overflow-hidden">
+                                    <div class="h-full bg-gradient-to-r from-blue-500 to-blue-400 rounded-full" style="width: 25%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- IoT y Automatización -->
+                <div class="bg-slate-800/50 border border-slate-700 h-full hover:bg-slate-800/70 transition-all duration-300 rounded-lg">
+                    <div class="p-6 text-center">
+                        <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-blue-600/20 flex items-center justify-center text-blue-400">
+                            <i class="fas fa-microchip text-2xl"></i>
+                        </div>
+                        <h3 class="text-white text-lg font-semibold mb-4">IoT y Automatización</h3>
+                        <div class="space-y-4">
+                            <div class="space-y-2">
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center space-x-3">
+                                        <img src="/logtechs/arduino-1.svg" alt="Arduino logo" class="w-6 h-6 object-contain" />
+                                        <span class="text-gray-300 text-sm font-medium">Arduino</span>
+                                    </div>
+                                    <span class="text-blue-400 text-sm font-semibold">70%</span>
+                                </div>
+                                <div class="w-full h-2 bg-slate-700 rounded-full overflow-hidden">
+                                    <div class="h-full bg-gradient-to-r from-blue-500 to-blue-400 rounded-full" style="width: 70%"></div>
+                                </div>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center space-x-3">
+                                        <img src="/logtechs/raspberry-pi.svg" alt="Raspberry Pi logo" class="w-6 h-6 object-contain" />
+                                        <span class="text-gray-300 text-sm font-medium">Raspberry Pi</span>
+                                    </div>
+                                    <span class="text-blue-400 text-sm font-semibold">30%</span>
+                                </div>
+                                <div class="w-full h-2 bg-slate-700 rounded-full overflow-hidden">
+                                    <div class="h-full bg-gradient-to-r from-blue-500 to-blue-400 rounded-full" style="width: 30%"></div>
+                                </div>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center space-x-3">
+                                        <img src="/logtechs/sens.png" alt="Sensores logo" class="w-6 h-6 object-contain" />
+                                        <span class="text-gray-300 text-sm font-medium">Sensores</span>
+                                    </div>
+                                    <span class="text-blue-400 text-sm font-semibold">80%</span>
+                                </div>
+                                <div class="w-full h-2 bg-slate-700 rounded-full overflow-hidden">
+                                    <div class="h-full bg-gradient-to-r from-blue-500 to-blue-400 rounded-full" style="width: 80%"></div>
+                                </div>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center space-x-3">
+                                        <img src="/logtechs/bluetooth-3.svg" alt="Bluetooth logo" class="w-6 h-6 object-contain" />
+                                        <span class="text-gray-300 text-sm font-medium">Bluetooth</span>
+                                    </div>
+                                    <span class="text-blue-400 text-sm font-semibold">85%</span>
+                                </div>
+                                <div class="w-full h-2 bg-slate-700 rounded-full overflow-hidden">
+                                    <div class="h-full bg-gradient-to-r from-blue-500 to-blue-400 rounded-full" style="width: 85%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="py-20 px-4 bg-black/20">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-4xl font-bold text-white text-center mb-12">Experiencia Laboral</h2>
+            <div class="space-y-6">
+                <div class="bg-slate-800/50 border border-slate-700 hover:bg-slate-800/70 transition-all duration-300 rounded-lg">
+                    <div class="p-6">
+                        <div class="flex items-start justify-between mb-4">
+                            <div>
+                                <h3 class="text-white text-xl font-semibold">Desarrollador Full Stack</h3>
+                                <p class="text-blue-400 font-medium">Freelance</p>
+                            </div>
+                            <span class="bg-blue-600/20 text-blue-300 border border-blue-500/30 px-3 py-1 rounded-full text-sm">
+                                2022 - Presente
+                            </span>
+                        </div>
+                        <p class="text-gray-300 mb-4">Desarrollo de aplicaciones web y móviles, sistemas de automatización</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-blue-600/20 text-blue-300 border border-blue-500/30 px-2 py-1 rounded text-xs">React</span>
+                            <span class="bg-blue-600/20 text-blue-300 border border-blue-500/30 px-2 py-1 rounded text-xs">HTML - CSS</span>
+                            <span class="bg-blue-600/20 text-blue-300 border border-blue-500/30 px-2 py-1 rounded text-xs">React Native</span>
+                            <span class="bg-blue-600/20 text-blue-300 border border-blue-500/30 px-2 py-1 rounded text-xs">PHP</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-800/50 border border-slate-700 hover:bg-slate-800/70 transition-all duration-300 rounded-lg">
+                    <div class="p-6">
+                        <div class="flex items-start justify-between mb-4">
+                            <div>
+                                <h3 class="text-white text-xl font-semibold">Modelador 3D</h3>
+                                <p class="text-blue-400 font-medium">Pandita Studio - Empresa desarrolladora de Videojuegos</p>
+                            </div>
+                            <span class="bg-blue-600/20 text-blue-300 border border-blue-500/30 px-3 py-1 rounded-full text-sm">
+                                2023 - 2024
+                            </span>
+                        </div>
+                        <p class="text-gray-300 mb-4">Creación de modelos y escenarios 3D complejos para diversos proyectos y aplicaciones</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-blue-600/20 text-blue-300 border border-blue-500/30 px-2 py-1 rounded text-xs">Blender</span>
+                            <span class="bg-blue-600/20 text-blue-300 border border-blue-500/30 px-2 py-1 rounded text-xs">Assets</span>
+                            <span class="bg-blue-600/20 text-blue-300 border border-blue-500/30 px-2 py-1 rounded text-xs">Animaciones</span>
+                            <span class="bg-blue-600/20 text-blue-300 border border-blue-500/30 px-2 py-1 rounded text-xs">Renderizado</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-800/50 border border-slate-700 hover:bg-slate-800/70 transition-all duration-300 rounded-lg">
+                    <div class="p-6">
+                        <div class="flex items-start justify-between mb-4">
+                            <div>
+                                <h3 class="text-white text-xl font-semibold">Operador de Maquinaria Agrícola</h3>
+                                <p class="text-blue-400 font-medium">Sector Agrícola</p>
+                            </div>
+                            <span class="bg-blue-600/20 text-blue-300 border border-blue-500/30 px-3 py-1 rounded-full text-sm">
+                                2023 - Presente
+                            </span>
+                        </div>
+                        <p class="text-gray-300 mb-4">Operación especializada de tractores con implementos agrícolas: rastra, cultivadora, desgranadora, sembradora y molino para preparación de terrenos y cultivos</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-blue-600/20 text-blue-300 border border-blue-500/30 px-2 py-1 rounded text-xs">Tractores</span>
+                            <span class="bg-blue-600/20 text-blue-300 border border-blue-500/30 px-2 py-1 rounded text-xs">Rastra</span>
+                            <span class="bg-blue-600/20 text-blue-300 border border-blue-500/30 px-2 py-1 rounded text-xs">Cultivadora</span>
+                            <span class="bg-blue-600/20 text-blue-300 border border-blue-500/30 px-2 py-1 rounded text-xs">Desgranadora</span>
+                            <span class="bg-blue-600/20 text-blue-300 border border-blue-500/30 px-2 py-1 rounded text-xs">Sembradora</span>
+                            <span class="bg-blue-600/20 text-blue-300 border border-blue-500/30 px-2 py-1 rounded text-xs">Molino</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-800/50 border border-slate-700 hover:bg-slate-800/70 transition-all duration-300 rounded-lg">
+                    <div class="p-6">
+                        <div class="flex items-start justify-between mb-4">
+                            <div>
+                                <h3 class="text-white text-xl font-semibold">Herrero</h3>
+                                <p class="text-blue-400 font-medium">Taller Independiente</p>
+                            </div>
+                            <span class="bg-blue-600/20 text-blue-300 border border-blue-500/30 px-3 py-1 rounded-full text-sm">
+                                2022 - Presente
+                            </span>
+                        </div>
+                        <p class="text-gray-300 mb-4">Fabricación y reparación de estructuras metálicas y herrería en general</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-blue-600/20 text-blue-300 border border-blue-500/30 px-2 py-1 rounded text-xs">Soldadura</span>
+                            <span class="bg-blue-600/20 text-blue-300 border border-blue-500/30 px-2 py-1 rounded text-xs">Estructuras Metálicas</span>
+                            <span class="bg-blue-600/20 text-blue-300 border border-blue-500/30 px-2 py-1 rounded text-xs">Reparaciones</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-800/50 border border-slate-700 hover:bg-slate-800/70 transition-all duration-300 rounded-lg">
+                    <div class="p-6">
+                        <div class="flex items-start justify-between mb-4">
+                            <div>
+                                <h3 class="text-white text-xl font-semibold">Albañil</h3>
+                                <p class="text-blue-400 font-medium">Construcción</p>
+                            </div>
+                            <span class="bg-blue-600/20 text-blue-300 border border-blue-500/30 px-3 py-1 rounded-full text-sm">
+                                2015 - Presente
+                            </span>
+                        </div>
+                        <p class="text-gray-300 mb-4">Construcción de estructuras, acabados y trabajos de albañilería</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-blue-600/20 text-blue-300 border border-blue-500/30 px-2 py-1 rounded text-xs">Construcción</span>
+                            <span class="bg-blue-600/20 text-blue-300 border border-blue-500/30 px-2 py-1 rounded text-xs">Acabados</span>
+                            <span class="bg-blue-600/20 text-blue-300 border border-blue-500/30 px-2 py-1 rounded text-xs">Estructuras</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-800/50 border border-slate-700 hover:bg-slate-800/70 transition-all duration-300 rounded-lg">
+                    <div class="p-6">
+                        <div class="flex items-start justify-between mb-4">
+                            <div>
+                                <h3 class="text-white text-xl font-semibold">Peón/Campesino/Jardinero</h3>
+                                <p class="text-blue-400 font-medium">Sector Agrícola</p>
+                            </div>
+                            <span class="bg-blue-600/20 text-blue-300 border border-blue-500/30 px-3 py-1 rounded-full text-sm">
+                                2010 - Presente
+                            </span>
+                        </div>
+                        <p class="text-gray-300 mb-4">Labores agrícolas, cultivo y mantenimiento de campos, cuidado de plantas, corte y mantenimiento de pasto, acondicionamiento de terrenos</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-blue-600/20 text-blue-300 border border-blue-500/30 px-2 py-1 rounded text-xs">Agricultura</span>
+                            <span class="bg-blue-600/20 text-blue-300 border border-blue-500/30 px-2 py-1 rounded text-xs">Cultivos</span>
+                            <span class="bg-blue-600/20 text-blue-300 border border-blue-500/30 px-2 py-1 rounded text-xs">Jardinería</span>
+                            <span class="bg-blue-600/20 text-blue-300 border border-blue-500/30 px-2 py-1 rounded text-xs">Mantenimiento de Áreas Verdes</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+
+    <!-- Achievements Section -->
+    <section id="achievements" class="py-20 px-4">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl font-bold text-white text-center mb-12">Proyectos destacados</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Proyecto 1: Automatización de Invernadero -->
+                <div class="bg-slate-800/50 border border-slate-700 h-full hover:bg-slate-800/70 transition-all duration-300 rounded-lg">
+                    <div class="p-6">
+                        <div class="flex items-center space-x-4 mb-4">
+                            <div class="w-16 h-16 rounded-full bg-gradient-to-r from-green-500 to-emerald-600 p-1">
+                                <div class="w-full h-full rounded-full bg-slate-800 flex items-center justify-center text-white">
+                                    <i class="fas fa-thermometer-half text-2xl"></i>
+                                </div>
+                            </div>
+                            <div>
+                                <h3 class="text-white text-xl font-semibold">Automatización de Invernadero</h3>
+                            </div>
+                        </div>
+                        <p class="text-gray-300 mb-6">Sistema completo de automatización para invernadero con monitoreo y control automático de condiciones ambientales.</p>
+                        
+                        <div class="space-y-6">
+                            <div>
+                                <h4 class="text-white font-semibold mb-3">Tecnologías Utilizadas:</h4>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="bg-blue-600/20 text-blue-300 border border-blue-500/30 px-2 py-1 rounded text-xs">Arduino</span>
+                                    <span class="bg-blue-600/20 text-blue-300 border border-blue-500/30 px-2 py-1 rounded text-xs">Sensores de Humedad</span>
+                                    <span class="bg-blue-600/20 text-blue-300 border border-blue-500/30 px-2 py-1 rounded text-xs">Sensores de Temperatura</span>
+                                    <span class="bg-blue-600/20 text-blue-300 border border-blue-500/30 px-2 py-1 rounded text-xs">Fotoresistores</span>
+                                    <span class="bg-blue-600/20 text-blue-300 border border-blue-500/30 px-2 py-1 rounded text-xs">Bombas de Agua</span>
+                                    <span class="bg-blue-600/20 text-blue-300 border border-blue-500/30 px-2 py-1 rounded text-xs">Servomotores</span>
+                                </div>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-semibold mb-3">Características Principales:</h4>
+                                <ul class="space-y-2">
+                                    <li class="text-gray-300 text-sm flex items-start">
+                                        <span class="text-blue-400 mr-2">•</span>
+                                        Monitoreo de temperatura y humedad en tiempo real
+                                    </li>
+                                    <li class="text-gray-300 text-sm flex items-start">
+                                        <span class="text-blue-400 mr-2">•</span>
+                                        Control automático de riego mediante bombas de agua
+                                    </li>
+                                    <li class="text-gray-300 text-sm flex items-start">
+                                        <span class="text-blue-400 mr-2">•</span>
+                                        Regulación de luz con fotoresistores
+                                    </li>
+                                    <li class="text-gray-300 text-sm flex items-start">
+                                        <span class="text-blue-400 mr-2">•</span>
+                                        Actuadores para ventilación automática
+                                    </li>
+                                    <li class="text-gray-300 text-sm flex items-start">
+                                        <span class="text-blue-400 mr-2">•</span>
+                                        Sistema de alertas y notificaciones
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <!-- Galería del Proyecto Invernadero -->
+                            <div class="mt-6">
+                                <h4 class="text-white font-semibold mb-4">Galería del Proyecto:</h4>
+                                <div class="gallery-container">
+                                    <div class="relative mb-4">
+                                        <img id="greenhouse-main" src="/invernadero/vista_inv.jpg" alt="Sistema de sensores instalado" class="gallery-main-image" onclick="openModal('greenhouse-main')">
+                                        <div class="absolute bottom-2 left-1/2 transform -translate-x-1/2 bg-black/50 px-2 py-1 rounded text-white text-xs">
+                                            <span id="greenhouse-counter">1 / 5</span>
+                                        </div>
+                                        <button onclick="previousImage('greenhouse')" class="absolute left-2 top-1/2 transform -translate-y-1/2 bg-black/50 hover:bg-black/70 text-white p-2 rounded-full">
+                                            <i class="fas fa-chevron-left"></i>
+                                        </button>
+                                        <button onclick="nextImage('greenhouse')" class="absolute right-2 top-1/2 transform -translate-y-1/2 bg-black/50 hover:bg-black/70 text-white p-2 rounded-full">
+                                            <i class="fas fa-chevron-right"></i>
+                                        </button>
+                                    </div>
+                                    <div class="gallery-thumbnails">
+                                        <img src="/invernadero/puerta.jpg" alt="Puerta automática con sensor de proximidad HC-SR04" class="gallery-thumbnail active" onclick="setImage('greenhouse', 0)">
+                                        <img src="/invernadero/riego.jpg" alt="Sistema de riego automático" class="gallery-thumbnail" onclick="setImage('greenhouse', 1)">
+                                        <img src="/invernadero/temp.jpg" alt="Sensor de temperatura terrestre" class="gallery-thumbnail" onclick="setImage('greenhouse', 2)">
+                                        <img src="/invernadero/ventilacion.jpg" alt="Sistema de ventilación automático" class="gallery-thumbnail" onclick="setImage('greenhouse', 3)">
+                                    </div>
+                                    <p class="text-gray-400 text-sm mt-2 italic">Vista general del proyecto</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Proyecto 2: Carro de Control Remoto -->
+                <div class="bg-slate-800/50 border border-slate-700 h-full hover:bg-slate-800/70 transition-all duration-300 rounded-lg">
+                    <div class="p-6">
+
+                        <div class="flex items-center space-x-4 mb-4">
+                            <div class="w-16 h-16 rounded-full bg-gradient-to-r from-blue-500 to-cyan-600 p-1">
+                                <div class="w-full h-full rounded-full bg-slate-800 flex items-center justify-center text-white">
+                                    <i class="fas fa-car text-2xl"></i>
+                                </div>
+                            </div>
+                            <div>
+                                <h3 class="text-white text-xl font-semibold">Carro de Control Remoto</h3>
+                            </div>
+                        </div>
+
+                        <p class="text-gray-300 mb-6">Vehículo robótico controlado remotamente mediante Bluetooth con capacidades de movimiento omnidireccional.</p>
+                        
+                        <div class="space-y-6">
+                            <div>
+                                <h4 class="text-white font-semibold mb-3">Tecnologías Utilizadas:</h4>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="bg-blue-600/20 text-blue-300 border border-blue-500/30 px-2 py-1 rounded text-xs">Arduino</span>
+                                    <span class="bg-blue-600/20 text-blue-300 border border-blue-500/30 px-2 py-1 rounded text-xs">Módulo Bluetooth</span>
+                                    <span class="bg-blue-600/20 text-blue-300 border border-blue-500/30 px-2 py-1 rounded text-xs">Puente H</span>
+                                    <span class="bg-blue-600/20 text-blue-300 border border-blue-500/30 px-2 py-1 rounded text-xs">Motores DC</span>
+                                    <span class="bg-blue-600/20 text-blue-300 border border-blue-500/30 px-2 py-1 rounded text-xs">Batería</span>
+                                    <span class="bg-blue-600/20 text-blue-300 border border-blue-500/30 px-2 py-1 rounded text-xs">Chasis Personalizado</span>
+                                </div>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-semibold mb-3">Características Principales:</h4>
+                                <ul class="space-y-2">
+                                    <li class="text-gray-300 text-sm flex items-start">
+                                        <span class="text-blue-400 mr-2">•</span>
+                                        Control remoto vía Bluetooth desde smartphone
+                                    </li>
+                                    <li class="text-gray-300 text-sm flex items-start">
+                                        <span class="text-blue-400 mr-2">•</span>
+                                        Movimiento en todas las direcciones
+                                    </li>
+                                    <li class="text-gray-300 text-sm flex items-start">
+                                        <span class="text-blue-400 mr-2">•</span>
+                                        Control de velocidad variable
+                                    </li>
+                                    <li class="text-gray-300 text-sm flex items-start">
+                                        <span class="text-blue-400 mr-2">•</span>
+                                        Indicadores LED de estado
+                                    </li>
+                                    <li class="text-gray-300 text-sm flex items-start">
+                                        <span class="text-blue-400 mr-2">•</span>
+                                        Gestión óptima de batería
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <!-- Galería del Proyecto Carro -->
+                            <div class="mt-6">
+                                <h4 class="text-white font-semibold mb-4">Galería del Proyecto:</h4>
+                                <div class="gallery-container">
+                                    <div class="relative mb-4">
+                                        <img id="car-main" src="/nx/bulb.jpg" alt="Chasis del carro robótico" class="gallery-main-image" onclick="openModal('car-main')">
+                                        <div class="absolute bottom-2 left-1/2 transform -translate-x-1/2 bg-black/50 px-2 py-1 rounded text-white text-xs">
+                                            <span id="car-counter">1 / 5</span>
+                                        </div>
+                                        <button onclick="previousImage('car')" class="absolute left-2 top-1/2 transform -translate-y-1/2 bg-black/50 hover:bg-black/70 text-white p-2 rounded-full">
+                                            <i class="fas fa-chevron-left"></i>
+                                        </button>
+                                        <button onclick="nextImage('car')" class="absolute right-2 top-1/2 transform -translate-y-1/2 bg-black/50 hover:bg-black/70 text-white p-2 rounded-full">
+                                            <i class="fas fa-chevron-right"></i>
+                                        </button>
+                                    </div>
+                                    <div class="gallery-thumbnails">
+                                        
+                                    </div>
+                                    <p class="text-gray-400 text-sm mt-2 italic">Estructura base del vehículo con motores instalados</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- Competencies Section -->
+    <section id="competencies" class="py-20 px-4 bg-black/20">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl font-bold text-white text-center mb-12">Competencias Profesionales</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Software Skills -->
+                <div class="bg-slate-800/50 border border-slate-700 h-full rounded-lg">
+                    <div class="p-6">
+                        <h3 class="text-white text-xl flex items-center mb-6">
+                            <i class="fas fa-laptop-code mr-3 text-blue-400"></i>
+                            Software Especializado
+                        </h3>
+                        <div class="space-y-3">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-2 h-2 bg-blue-400 rounded-full"></div>
+                                <span class="text-gray-300 text-sm">AutoCAD - Diseño técnico y arquitectónico</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <div class="w-2 h-2 bg-blue-400 rounded-full"></div>
+                                <span class="text-gray-300 text-sm">Blender - Modelado y animación 3D</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <div class="w-2 h-2 bg-blue-400 rounded-full"></div>
+                                <span class="text-gray-300 text-sm">Microsoft Office Suite</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <div class="w-2 h-2 bg-blue-400 rounded-full"></div>
+                                <span class="text-gray-300 text-sm">Figma - Diseño de interfaces</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <div class="w-2 h-2 bg-blue-400 rounded-full"></div>
+                                <span class="text-gray-300 text-sm">Visual Studio Code</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <div class="w-2 h-2 bg-blue-400 rounded-full"></div>
+                                <span class="text-gray-300 text-sm">Arduino IDE</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <div class="w-2 h-2 bg-blue-400 rounded-full"></div>
+                                <span class="text-gray-300 text-sm">Android Studio</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Vehicle Operation Skills -->
+                <div class="bg-slate-800/50 border border-slate-700 h-full rounded-lg">
+                    <div class="p-6">
+                        <h3 class="text-white text-xl flex items-center mb-6">
+                            <i class="fas fa-car mr-3 text-blue-400"></i>
+                            Manejo de Vehículos
+                        </h3>
+                        <div class="space-y-3">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-2 h-2 bg-blue-400 rounded-full"></div>
+                                <span class="text-gray-300 text-sm">Automóviles - Transmisión Manual y Automática </span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <div class="w-2 h-2 bg-blue-400 rounded-full"></div>
+                                <span class="text-gray-300 text-sm">Camionetas - Experiencia de manejo con carga</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <div class="w-2 h-2 bg-blue-400 rounded-full"></div>
+                                <span class="text-gray-300 text-sm">Tractores - Operaciones especializada</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <div class="w-2 h-2 bg-blue-400 rounded-full"></div>
+                                <span class="text-gray-300 text-sm">Motonetas - Transporte urbano</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <div class="w-2 h-2 bg-blue-400 rounded-full"></div>
+                                <span class="text-gray-300 text-sm">Maquinaria agrícola</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <div class="w-2 h-2 bg-blue-400 rounded-full"></div>
+                                <span class="text-gray-300 text-sm">Equipos de construcción</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Soft Skills -->
+                <div class="bg-slate-800/50 border border-slate-700 h-full rounded-lg">
+                    <div class="p-6">
+                        <h3 class="text-white text-xl flex items-center mb-6">
+                            <i class="fas fa-user mr-3 text-blue-400"></i>
+                            Habilidades Blandas
+                        </h3>
+                        <div class="space-y-3">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-2 h-2 bg-blue-400 rounded-full"></div>
+                                <span class="text-gray-300 text-sm">Liderazgo de equipos</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <div class="w-2 h-2 bg-blue-400 rounded-full"></div>
+                                <span class="text-gray-300 text-sm">Trabajo en equipo</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <div class="w-2 h-2 bg-blue-400 rounded-full"></div>
+                                <span class="text-gray-300 text-sm">Comunicación efectiva</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <div class="w-2 h-2 bg-blue-400 rounded-full"></div>
+                                <span class="text-gray-300 text-sm">Resolución de problemas</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <div class="w-2 h-2 bg-blue-400 rounded-full"></div>
+                                <span class="text-gray-300 text-sm">Adaptabilidad</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <div class="w-2 h-2 bg-blue-400 rounded-full"></div>
+                                <span class="text-gray-300 text-sm">Pensamiento crítico</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <div class="w-2 h-2 bg-blue-400 rounded-full"></div>
+                                <span class="text-gray-300 text-sm">Gestión del tiempo</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <div class="w-2 h-2 bg-blue-400 rounded-full"></div>
+                                <span class="text-gray-300 text-sm">Creatividad e innovación</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+
+
+    <!-- About Me Section -->
+    <section id="about" class="py-20 px-4">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-4xl font-bold text-white text-center mb-6">Sobre Mí</h2>
+            <div class="text-center mb-12">
+                <p class="text-gray-300 text-lg mb-4">
+                    Más allá de la programación, tengo diversos intereses y pasatiempos que enriquecen mi perspectiva personal y
+                    profesional.
+                </p>
+                <p class="text-blue-400 text-sm">Selecciona cualquier pasatiempo para visualizar más información</p>
+            </div>
+
+            <!-- Tabs Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+                <div onclick="showAboutTab('psychology')" class="tab-card cursor-pointer bg-slate-800/50 border border-slate-700 h-full transition-all duration-300 rounded-lg hover:bg-slate-800/60">
+                    <div class="p-6 text-center">
+                        <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-blue-600/20 flex items-center justify-center text-blue-400">
+                            <i class="fas fa-brain text-2xl"></i>
+                        </div>
+                        <h3 class="text-white text-lg font-semibold">Psicología y Sueño</h3>
+                    </div>
+                </div>
+
+                <div onclick="showAboutTab('music')" class="tab-card cursor-pointer bg-slate-800/50 border border-slate-700 h-full transition-all duration-300 rounded-lg hover:bg-slate-800/60">
+                    <div class="p-6 text-center">
+                        <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-blue-600/20 flex items-center justify-center text-blue-400">
+                            <i class="fas fa-music text-2xl"></i>
+                        </div>
+                        <h3 class="text-white text-lg font-semibold">Composición Musical</h3>
+                    </div>
+                </div>
+
+                <div onclick="showAboutTab('boxing')" class="tab-card cursor-pointer bg-slate-800/50 border border-slate-700 h-full transition-all duration-300 rounded-lg hover:bg-slate-800/60">
+                    <div class="p-6 text-center">
+                        <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-blue-600/20 flex items-center justify-center text-blue-400">
+                            <i class="fas fa-fist-raised text-2xl"></i>
+                        </div>
+                        <h3 class="text-white text-lg font-semibold">Boxeo</h3>
+                    </div>
+                </div>
+
+                <div onclick="showAboutTab('reading')" class="tab-card cursor-pointer bg-slate-800/50 border border-slate-700 h-full transition-all duration-300 rounded-lg hover:bg-slate-800/60">
+                    <div class="p-6 text-center">
+                        <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-blue-600/20 flex items-center justify-center text-blue-400">
+                            <i class="fas fa-book text-2xl"></i>
+                        </div>
+                        <h3 class="text-white text-lg font-semibold">Lectura</h3>
+                    </div>
+                </div>
+
+                <div onclick="showAboutTab('painting')" class="tab-card cursor-pointer bg-slate-800/50 border border-slate-700 h-full transition-all duration-300 rounded-lg hover:bg-slate-800/60">
+                    <div class="p-6 text-center">
+                        <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-blue-600/20 flex items-center justify-center text-blue-400">
+                            <i class="fas fa-palette text-2xl"></i>
+                        </div>
+                        <h3 class="text-white text-lg font-semibold">Pintura</h3>
+                    </div>
+                </div>
+
+                <div onclick="showAboutTab('video')" class="tab-card cursor-pointer bg-slate-800/50 border border-slate-700 h-full transition-all duration-300 rounded-lg hover:bg-slate-800/60">
+                    <div class="p-6 text-center">
+                        <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-blue-600/20 flex items-center justify-center text-blue-400">
+                            <i class="fas fa-video text-2xl"></i>
+                        </div>
+                        <h3 class="text-white text-lg font-semibold">Edición de Videos</h3>
+                    </div>
+                </div>
+            </div>
+
+
+
+
+
+            <!-- Content -->
+            <div id="about-content" class="bg-slate-800/50 border border-slate-700 backdrop-blur-sm rounded-lg">
+                <div class="p-6">
+                    <h3 id="about-title" class="text-2xl font-semibold text-white mb-4">Estudio de la Psicología y el Sueño</h3>
+                    <p id="about-description" class="text-gray-300 text-lg leading-relaxed mb-6">
+                        Tengo un profundo interés en el estudio de la psicología humana y del sueño. Esta fascinación me ha llevado a investigar sobre neurociencia, comportamiento humano y los procesos de la mente durante el descanso.
+                    </p>
+                    <div id="about-details" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-2 h-2 bg-blue-400 rounded-full flex-shrink-0"></div>
+                            <span class="text-gray-300">Investigación e interpretación del sueño y su origen</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <div class="w-2 h-2 bg-blue-400 rounded-full flex-shrink-0"></div>
+                            <span class="text-gray-300">Análisis del comportamiento</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <div class="w-2 h-2 bg-blue-400 rounded-full flex-shrink-0"></div>
+                            <span class="text-gray-300">Estudio de la memoria y aprendizaje</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <div class="w-2 h-2 bg-blue-400 rounded-full flex-shrink-0"></div>
+                            <span class="text-gray-300">Temas variables sobre la conciencia y el subconsciente</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 px-4 bg-black/20">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-4xl font-bold text-white text-center mb-12">Contacto</h2>
+            <div class="bg-slate-800/50 border border-slate-700 backdrop-blur-sm rounded-lg p-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="text-2xl font-semibold text-white mb-6">¡Trabajemos juntos!</h3>
+                        <p class="text-gray-300 mb-6">
+                            Estoy disponible para una variedad de tabajos, proyectos independientes y profesionales. No dudes en contactarme
+                            para discutir tu próximo proyecto.
+                        </p>
+                        <div class="space-y-4">
+                            <div class="flex items-center space-x-3">
+                                <i class="fas fa-envelope text-blue-400"></i>
+                                <span class="text-gray-300">dsmcf24.s@gmail.com</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <i class="fas fa-phone text-blue-400"></i>
+                                <span class="text-gray-300">+52 720 550 7936</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <i class="fas fa-map-marker-alt text-blue-400"></i>
+                                <span class="text-gray-300">Toluca, Estado de México</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <i class="fab fa-whatsapp text-green-500"></i>
+                                <a href="https://wa.me/5217205507936" target="_blank" rel="noopener" class="text-gray-300 hover:underline">
+                                    +52 720 550 7936
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-semibold text-white mb-6">Sígueme</h3>
+                        <div class="space-y-4">
+                            <a href="https://github.com/rolfiman45" class="flex items-center justify-between w-full p-3 border border-slate-600 text-gray-300 hover:bg-slate-700 bg-transparent rounded transition-all duration-300">
+                                <span class="flex items-center">
+                                    <i class="fab fa-github mr-3"></i>
+                                    GitHub
+                                </span>
+                                <i class="fas fa-external-link-alt"></i>
+                            </a>
+                            <a href="https://www.linkedin.com/in/jose-rodolfo-martinez-39b17a375/" class="flex items-center justify-between w-full p-3 border border-slate-600 text-gray-300 hover:bg-slate-700 bg-transparent rounded transition-all duration-300">
+                                <span class="flex items-center">
+                                    <i class="fab fa-linkedin mr-3"></i>
+                                    LinkedIn
+                                </span>
+                                <i class="fas fa-external-link-alt"></i>
+                            </a>
+                            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=rodolfo4812.s@gmail.com&su=Asunto" class="flex items-center justify-between w-full p-3 border border-slate-600 text-gray-300 hover:bg-slate-700 bg-transparent rounded transition-all duration-300">
+                                <span class="flex items-center">
+                                    <i class="fas fa-envelope mr-3"></i>
+                                    Gmail
+                                </span>
+                                <i class="fas fa-external-link-alt"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Location Map -->
+            <div class="mt-8">
+                <div class="bg-slate-800/50 border border-slate-700 backdrop-blur-sm rounded-lg">
+                    <div class="p-6">
+                        <h3 class="text-white text-xl flex items-center mb-4">
+                            <i class="fas fa-map-marker-alt mr-3 text-blue-400"></i>
+                            Mi Ubicación
+                        </h3>
+                        <div class="space-y-4">
+                            <div class="text-gray-300">
+                                <p class="font-medium">Toluca, Estado de México</p>
+                                <p class="text-sm text-gray-400">Toluca, Méx.</p>
+                            </div>
+
+                            <!-- Mapa embebido -->
+                            <div class="relative h-64 rounded-lg overflow-hidden bg-slate-700">
+                                <iframe
+                                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d60256.345684715336!2d-99.70450252139099!3d19.281426633052842!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85cd89892a50ebb9%3A0xad3f4ad5550208c4!2sToluca%20de%20Lerdo%2C%20M%C3%A9x.!5e0!3m2!1ses!2smx!4v1755018079730!5m2!1ses!2smx"
+
+
+                                    width="100%"
+                                    height="100%"
+                                    style="border:0;"
+                                    allowfullscreen=""
+                                    loading="lazy"
+                                    referrerpolicy="no-referrer-when-downgrade"
+                                    class="rounded-lg"
+                                    title="Ubicación en Google Maps">
+                                </iframe>
+                            </div>
+
+                            <!-- Botón para abrir en Google Maps -->
+                            <div class="flex justify-center">
+                                <button onclick="window.open('https://www.google.com/maps/place/Toluca+de+Lerdo,+M%C3%A9x./@19.2814266,-99.7045025,14089m/data=!3m2!1e3!4b1!4m6!3m5!1s0x85cd89892a50ebb9:0xad3f4ad5550208c4!8m2!3d19.2826098!4d-99.6556653!16s%2Fm%2F047gmly?entry=ttu&g_ep=EgoyMDI1MDgxMy4wIKXMDSoASAFQAw%3D%3D', '_blank')" class="bg-transparent border border-blue-500/30 text-blue-300 hover:bg-blue-600/20 px-4 py-2 rounded transition-all duration-300">
+                                    <i class="fas fa-external-link-alt mr-2"></i>
+                                    Ver en Google Maps
+                                </button>
+                            </div>
+
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+
+
+
+    <!-- CV Download Section -->
+    <section id="cv" class="py-20 px-4">
+        <div class="max-w-2xl mx-auto">
+            <div class="bg-slate-800/50 border border-slate-700 backdrop-blur-sm rounded-lg p-8 text-center">
+                <div class="w-20 h-20 mx-auto mb-6 rounded-full bg-blue-600/20 flex items-center justify-center">
+                    <i class="fas fa-file-alt text-4xl text-blue-400"></i>
+                </div>
+
+                <h3 class="text-2xl font-bold text-white mb-4">Descarga mi Curriculum Vitae</h3>
+                <p class="text-gray-300 mb-8">
+                    Obtén una versión completa y detallada de mi experiencia profesional, formación académica y habilidades en
+                    formato PDF.
+                </p>
+
+                <button onclick="downloadCV()" class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-full transition-all duration-300 transform hover:scale-105">
+                    <i class="fas fa-download mr-3"></i>
+                    Descargar CV (PDF)
+                </button>
+
+                <p class="text-gray-400 text-sm mt-4">Archivo PDF • Actualizado en 2026</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 px-4 border-t border-slate-700 bg-black/30">
+        <div class="max-w-4xl mx-auto text-center">
+            <p class="text-gray-400">© 2026 José Rodolfo Martínez Cruz. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Modal para imágenes -->
+    <div id="imageModal" class="modal">
+        <div class="modal-content">
+            <img id="modalImage" src="/placeholder.svg" alt="" class="modal-image">
+            <button class="modal-close" onclick="closeModal()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Custom notification modal -->
+    <div id="notificationModal" class="notification-modal">
+        <div class="notification-content">
+            <div class="notification-icon">
+                <i class="fas fa-file-alt"></i>
+            </div>
+            <h3 class="notification-title"></h3>
+            <p class="notification-message"></p>
+            <div class="notification-buttons"></div>
+        </div>
+    </div>
+
+    <script>
+        let isMobileMenuOpen = false;
+        let currentAboutTab = 'psychology';
+
+        // Datos de las galerías
+        const galleries = {
+            greenhouse: {
+                images: [
+                    { src: '/invernadero/puerta.jpg', alt: 'Puerta automática con sensor de proximidad HC-SR04', caption: 'Puerta automática con sensor de proximidad HC-SR04' },
+                    { src: '/invernadero/riego.jpg', alt: 'Sistema de riego automático', caption: 'Sistema de riego automático' },
+                    { src: '/invernadero/temp.jpg', alt: 'Sensor de temperatura terrestre', caption: 'Sensor de temperatura terrestre' },
+                    { src: '/invernadero/ventilacion.jpg', alt: 'Sistema de ventilación automático', caption: 'Sistema de ventilación automático' },
+                    { src: '/invernadero/varo.jpg', alt: 'Sensor de presión barométrica BMP180.', caption: 'Sensor de presión barométrica BMP180.' }
+                ],
+                currentIndex: 0
+            },
+            car: {
+                images: [
+                    { src: '/placeholder.svg?height=300&width=400', alt: 'Chasis del carro robótico', caption: 'Estructura base del vehículo con motores DC instalados' },
+                    { src: '/placeholder.svg?height=300&width=400', alt: 'Circuito de control', caption: 'Arduino y puente H para control de motores' },
+                    { src: '/placeholder.svg?height=300&width=400', alt: 'Módulo Bluetooth', caption: 'Sistema de comunicación inalámbrica' },
+                    { src: '/placeholder.svg?height=300&width=400', alt: 'Carro en funcionamiento', caption: 'Vehículo robótico en pruebas de movimiento' },
+                    { src: '/placeholder.svg?height=300&width=400', alt: 'Control desde smartphone', caption: 'Aplicación móvil para control remoto' }
+                ],
+                currentIndex: 0
+            }
+        };
+
+        const aboutTabs = {
+            psychology: {
+                title: "Estudio de la Psicología y el Sueño",
+                description: "Tengo un profundo interés en el estudio de la psicología humana y del sueño. Esta fascinación me ha llevado a investigar sobre neurociencia, comportamiento humano y los procesos de la mente durante el descanso.",
+                details: [
+                    "Investigación e interpretación del sueño y su origen",
+                    "Análisis del comportamiento",
+                    "Estudio de la memoria y aprendizaje",
+                    "Temas variables sobre la conciencia y el subconsciente",
+                ]
+            },
+            music: {
+                title: "Composición y Producción Musical",
+                description: "La música es una de mis grandes pasiones. Me dedico a la composición y producción musical, explorando diferentes géneros y estilos. Utilizo software especializado para crear pistas originales y experimentar con sonidos únicos.",
+                details: [
+                    "Composición de melodías",
+                    "Mezcla y masterización de pistas",
+                    "Música experimental con diferentes géneros",
+                    "Música ambiental para proyectos cinematográficos",
+                    "Uso de DAW profesionales"
+                ]
+            },
+            boxing: {
+                title: "Boxeo y Acondicionamiento Físico",
+                description: "El boxeo no solo es mi forma de mantenerme en forma, sino también una disciplina que me enseña perseverancia, estrategia y autocontrol. Es una actividad que complementa perfectamente mi trabajo mental con desafío físico.",
+                details: [
+                    "Entrenamiento de reflejos y reacción",
+                    "Resistencia y fuerza a niveles variables",
+                    "Lectura de movimientos del oponente",
+                    "Esquiva y contragolpe",
+                ]
+            },
+            reading: {
+                title: "Lectura y Desarrollo Intelectual",
+                description: "La lectura es fundamental en mi desarrollo personal e intelectual. Me enfoco en obras que exploran la conciencia, la filosofía, la ciencia y la historia, buscando comprender mejor el mundo y la condición humana.",
+                details: [
+                    "Consciousness Explained - Daniel C. Dennett",
+                    "The Architecture of Matter - Stephen Toulmin",
+                    "1984 - George Orwell",
+                    "La Divina Comedia - Dante Alighieri",
+                    "Rendezvous with Destiny - Craig Shirley"
+                ]
+            },
+            painting: {
+                title: "Arte y Expresión Visual",
+                description: "La pintura es mi forma de expresión artística visual. A través de diferentes técnicas y estilos, exploro la creatividad y plasmo ideas, emociones y conceptos en el lienzo, desarrollando mi sensibilidad artística y habilidades visuales.",
+                details: [
+                    "Técnicas de pintura con óleo, gises y colores acuarelables",
+                    "Exploración de diferentes estilos artísticos",
+                    "Desarrollo de composición y teoría del color",
+                    "Dibujo en perpectiva y anatomía humana",
+                ]
+            },
+            video: {
+                title: "Producción y Edición Audiovisual",
+                description: "La edición de videos combina mi pasión por la tecnología con la creatividad visual. Utilizo software profesional para crear proyectos artísticos, desarrollando narrativas sutiles.",
+                details: [
+                    "Edición con Vegas Pro y After Effects",
+                    "Cortometrajes, subtitulación y stop motion",
+                    "Efectos especiales y secuencias exactas frame por frame",
+                    "Integración de elementos digitales en planos reales",
+                ]
+            }
+        };
+
+
+
+
+        function scrollToSection(sectionId) {
+            const element = document.getElementById(sectionId);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const overlay = document.getElementById('mobile-overlay');
+            const icon = document.getElementById('menu-icon');
+            
+            isMobileMenuOpen = !isMobileMenuOpen;
+            
+            if (isMobileMenuOpen) {
+                menu.classList.add('open');
+                overlay.classList.remove('hidden');
+                icon.className = 'fas fa-times text-xl';
+            } else {
+                menu.classList.remove('open');
+                overlay.classList.add('hidden');
+                icon.className = 'fas fa-bars text-xl';
+            }
+        }
+
+        function closeMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const overlay = document.getElementById('mobile-overlay');
+            const icon = document.getElementById('menu-icon');
+            
+            isMobileMenuOpen = false;
+            menu.classList.remove('open');
+            overlay.classList.add('hidden');
+            icon.className = 'fas fa-bars text-xl';
+        }
+
+        function showAboutTab(tabId) {
+            currentAboutTab = tabId;
+            const tab = aboutTabs[tabId];
+            
+            // Update active tab styling
+            document.querySelectorAll('.tab-card').forEach(card => {
+                card.classList.remove('tab-active');
+                card.classList.add('tab-inactive');
+            });
+            
+            event.currentTarget.classList.remove('tab-inactive');
+            event.currentTarget.classList.add('tab-active');
+            
+            // Update content
+            document.getElementById('about-title').textContent = tab.title;
+            document.getElementById('about-description').textContent = tab.description;
+            
+            const detailsContainer = document.getElementById('about-details');
+            detailsContainer.innerHTML = '';
+            
+            tab.details.forEach(detail => {
+                const detailElement = document.createElement('div');
+                detailElement.className = 'flex items-center space-x-3';
+                detailElement.innerHTML = `
+                    <div class="w-2 h-2 bg-blue-400 rounded-full flex-shrink-0"></div>
+                    <span class="text-gray-300">${detail}</span>
+                `;
+                detailsContainer.appendChild(detailElement);
+            });
+
+            // SCROLL AUTOMÁTICO A LA TARJETA DE CONTENIDO
+            setTimeout(() => {
+                const contentCard = document.getElementById('about-content');
+                if (contentCard) {
+                    contentCard.scrollIntoView({ 
+                        behavior: 'smooth', 
+                        block: 'start',
+                        inline: 'nearest'
+                    });
+                }
+            }, 100);
+        }
+
+        function viewDocument(docType, pdfPath) {
+            showNotificationModal(
+                'Documento Disponible',
+                `¿Deseas abrir el documento "${getDocumentTitle(docType)}"?`,
+                'fas fa-file-alt',
+                [
+                    {
+                        text: 'Abrir Documento',
+                        class: 'notification-btn notification-btn-primary',
+                        action: () => {
+                            window.open(pdfPath, '_blank');
+                            closeNotificationModal();
+                        }
+                    },
+                    {
+                        text: 'Descargar',
+                        class: 'notification-btn notification-btn-secondary',
+                        action: () => {
+                            downloadDocument(pdfPath, docType);
+                            closeNotificationModal();
+                        }
+                    },
+                    {
+                        text: 'Cancelar',
+                        class: 'notification-btn notification-btn-secondary',
+                        action: () => {
+                            closeNotificationModal();
+                        }
+                    }
+                ]
+            );
+        }
+
+        function getDocumentTitle(docType) {
+            const titles = {
+                'servicio-social-ayuntamiento': 'Servicio Social - H. Ayuntamiento',
+                'tecnico-programacion': 'Título Técnico en Programación',
+                'ccna-v7': 'Certificado CCNA v7',
+                'servicio-social-universidad': 'Servicio Social Universitario',
+                'ingles-c1': 'Certificado de Inglés C1'
+            };
+            return titles[docType] || 'Documento';
+        }
+
+        function showNotificationModal(title, message, icon, buttons) {
+            const modal = document.getElementById('notificationModal') || createNotificationModal();
+            
+            modal.querySelector('.notification-title').textContent = title;
+            modal.querySelector('.notification-message').textContent = message;
+            modal.querySelector('.notification-icon i').className = icon;
+            
+            const buttonsContainer = modal.querySelector('.notification-buttons');
+            buttonsContainer.innerHTML = '';
+            
+            buttons.forEach(button => {
+                const btn = document.createElement('button');
+                btn.textContent = button.text;
+                btn.className = button.class;
+                btn.onclick = button.action;
+                buttonsContainer.appendChild(btn);
+            });
+            
+            modal.classList.add('show');
+        }
+
+        function closeNotificationModal() {
+            const modal = document.getElementById('notificationModal');
+            if (modal) {
+                modal.classList.remove('show');
+            }
+        }
+
+        function createNotificationModal() {
+            const modal = document.createElement('div');
+            modal.id = 'notificationModal';
+            modal.className = 'notification-modal';
+            modal.innerHTML = `
+                <div class="notification-content">
+                    <div class="notification-icon">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <h3 class="notification-title"></h3>
+                    <p class="notification-message"></p>
+                    <div class="notification-buttons"></div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+            
+            // Close modal when clicking outside
+            modal.addEventListener('click', function(event) {
+                if (event.target === modal) {
+                    closeNotificationModal();
+                }
+            });
+            
+            return modal;
+        }
+
+        function downloadDocument(pdfPath, docType) {
+            const link = document.createElement("a");
+            link.href = pdfPath;
+            link.download = `${docType}.pdf`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        function downloadCV() {
+            showNotificationModal(
+                'Descargar Curriculum Vitae',
+                '¿Deseas descargar mi CV completo en formato PDF?',
+                'fas fa-download',
+                [
+                    {
+                        text: 'Descargar CV',
+                        class: 'notification-btn notification-btn-primary',
+                        action: () => {
+                            //const cvUrl = "/pdfss/cv_atlaco.pdf";
+                            const cvUrl = "/pdfss/CURRICULUM_JOSE_RODOLFO_MARTINEZ_CRUZ.pdf";
+                            const link = document.createElement("a");
+                            link.href = cvUrl;
+                            link.download = "CV-Jose-Rodolfo-Martinez-Cruz.pdf";
+                            document.body.appendChild(link);
+                            link.click();
+                            document.body.removeChild(link);
+                            closeNotificationModal();
+                        }
+                    },
+                    {
+                        text: 'Cancelar',
+                        class: 'notification-btn notification-btn-secondary',
+                        action: () => {
+                            closeNotificationModal();
+                        }
+                    }
+                ]
+            );
+        }
+
+        // Funciones de galería
+        function setImage(galleryType, index) {
+            const gallery = galleries[galleryType];
+            gallery.currentIndex = index;
+            updateGalleryDisplay(galleryType);
+        }
+
+        function nextImage(galleryType) {
+            const gallery = galleries[galleryType];
+            gallery.currentIndex = (gallery.currentIndex + 1) % gallery.images.length;
+            updateGalleryDisplay(galleryType);
+        }
+
+        function previousImage(galleryType) {
+            const gallery = galleries[galleryType];
+            gallery.currentIndex = (gallery.currentIndex - 1 + gallery.images.length) % gallery.images.length;
+            updateGalleryDisplay(galleryType);
+        }
+
+        function updateGalleryDisplay(galleryType) {
+            const gallery = galleries[galleryType];
+            const currentImage = gallery.images[gallery.currentIndex];
+            
+            // Actualizar imagen principal
+            const mainImage = document.getElementById(`${galleryType}-main`);
+            mainImage.src = currentImage.src;
+            mainImage.alt = currentImage.alt;
+            
+            // Actualizar contador
+            const counter = document.getElementById(`${galleryType}-counter`);
+            counter.textContent = `${gallery.currentIndex + 1} / ${gallery.images.length}`;
+            
+            // Actualizar thumbnails activos
+            const thumbnails = document.querySelectorAll(`#${galleryType} .gallery-thumbnail`);
+            thumbnails.forEach((thumb, index) => {
+                if (index === gallery.currentIndex) {
+                    thumb.classList.add('active');
+                } else {
+                    thumb.classList.remove('active');
+                }
+            });
+            
+            // Actualizar caption
+            const caption = mainImage.parentElement.parentElement.querySelector('.text-gray-400');
+            if (caption) {
+                caption.textContent = currentImage.caption;
+            }
+        }
+
+        function openModal(imageId) {
+            const modal = document.getElementById('imageModal');
+            const modalImage = document.getElementById('modalImage');
+            const sourceImage = document.getElementById(imageId);
+            
+            modalImage.src = sourceImage.src;
+            modalImage.alt = sourceImage.alt;
+            modal.classList.add('show');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('imageModal');
+            modal.classList.remove('show');
+        }
+
+        // Initialize first tab
+        document.addEventListener('DOMContentLoaded', function() {
+            showAboutTab('psychology');
+        });
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(event) {
+            const menu = document.getElementById('mobile-menu');
+            const menuButton = event.target.closest('button[onclick="toggleMobileMenu()"]');
+            
+            if (!menu.contains(event.target) && !menuButton && isMobileMenuOpen) {
+                closeMobileMenu();
+            }
+        });
+
+        // Close modal when clicking outside
+        document.addEventListener('click', function(event) {
+            const modal = document.getElementById('imageModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        });
+
+        // Handle window resize
+        window.addEventListener('resize', function() {
+            if (window.innerWidth >= 1024 && isMobileMenuOpen) {
+                closeMobileMenu();
+            }
+        });
+    </script>
+</body>
+</html>
