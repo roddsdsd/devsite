@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<!-- Plantilla de la imagen de vista previa (WhatsApp, LinkedIn, etc.). Se convierte en og-image.jpg con tools/build-og.js -->
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1200px;height:630px}
+  body{font-family:'Roboto',sans-serif;color:#eef1f6;overflow:hidden;position:relative;
+    background:radial-gradient(900px 520px at 85% -10%,#15213d 0%,transparent 60%),
+               radial-gradient(700px 500px at -5% 110%,#141b38 0%,transparent 60%),#080c15}
+  .frame{position:absolute;inset:56px 72px;display:flex;flex-direction:column;justify-content:space-between}
+  .rule{width:56px;height:2px;background:#7fa3ff;margin-bottom:34px}
+  h1{font-weight:400;font-size:96px;line-height:1;letter-spacing:-.035em}
+  .role{font-weight:300;font-size:38px;color:#cfd7e5;margin-top:22px;letter-spacing:-.01em}
+  .focus{font-weight:300;font-size:24px;color:#9aa6b8;margin-top:14px}
+  .bottom{display:flex;align-items:flex-end;justify-content:space-between}
+  .logos{display:flex;gap:22px;align-items:center}
+  .logos img{width:46px;height:46px;object-fit:contain}
+  .logos img.inv{filter:invert(1)}
+  .meta{font-size:21px;color:#9aa6b8;text-align:right;line-height:1.5}
+</style>
+</head>
+<body>
+  <div class="frame">
+    <div>
+      <div class="rule"></div>
+      <h1>Rodolfo Martínez</h1>
+      <div class="role">Desarrollador de Software</div>
+      <div class="focus">Full Stack · Web · Móvil · Backend con Python · Modelado 3D</div>
+    </div>
+    <div class="bottom">
+      <div class="logos">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/python/python-original.svg" alt="">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/fastapi/fastapi-original.svg" alt="">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/typescript/typescript-original.svg" alt="">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/react/react-original.svg" alt="">
+        <img class="inv" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/nextjs/nextjs-original.svg" alt="">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/postgresql/postgresql-original.svg" alt="">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/googlecloud/googlecloud-original.svg" alt="">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/docker/docker-original.svg" alt="">
+      </div>
+      <div class="meta">Toluca, México<br>Inglés C1</div>
+    </div>
+  </div>
+</body>
+</html>

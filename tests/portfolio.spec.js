@@ -248,4 +248,28 @@ test.describe('Portafolio', () => {
     await page.screenshot({ path: `screenshots/${info.project.name}-full.png`, fullPage: true });
     await page.screenshot({ path: `screenshots/${info.project.name}-hero.png` });
   });
+  test("vista previa al compartir: etiquetas Open Graph e imagen", async ({ page, request }) => {
+    const og = async (p) => page.locator(`meta[property="${p}"]`).getAttribute("content");
+    for (const p of ["og:title", "og:description", "og:url", "og:image", "og:type"]) {
+      expect(await og(p), p).toBeTruthy();
+    }
+    const img = await og("og:image");
+    expect(img).toMatch(/^https:\/\/.+\.jpg$/); // WhatsApp exige URL absoluta
+    expect(await page.locator("meta[name=\"twitter:card\"]").getAttribute("content")).toBe("summary_large_image");
+    const res = await request.get("/og-image.jpg");
+    expect(res.ok()).toBeTruthy();
+    expect((await res.body()).length).toBeLessThan(300 * 1024);
+    const dims = await page.evaluate(() => new Promise(r => {
+      const i = new Image(); i.onload = () => r([i.naturalWidth, i.naturalHeight]); i.src = "/og-image.jpg";
+    }));
+    expect(dims).toEqual([1200, 630]);
+  });
+
+  test("sin palabras en dos colores en títulos y marca", async ({ page }) => {
+    const mixed = await page.evaluate(() => [...document.querySelectorAll("h1, h2, .brand")].filter(el => {
+      const base = getComputedStyle(el).color;
+      return [...el.querySelectorAll("*")].some(c => c.textContent.trim() && getComputedStyle(c).color !== base);
+    }).map(el => el.textContent.trim()));
+    expect(mixed).toEqual([]);
+  });
 });

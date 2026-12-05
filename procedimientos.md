@@ -102,3 +102,33 @@ curl -I https://cdn.simpleicons.org/docker
 
 `HTTP/2 200` significa que existe; `404` significa que no existe y hay que usar otro logo o un ícono de Font Awesome.
 Catálogos: [Devicon](https://devicon.dev) · [Simple Icons](https://simpleicons.org).
+
+## 8. Vista previa al compartir el enlace (WhatsApp, LinkedIn, Telegram)
+
+La tarjeta con imagen, título y descripción sale de las etiquetas `og:*` del `<head>` de `index.html` y de la imagen `og-image.jpg` (1200×630, menos de 300 KB).
+
+**Por qué no funciona con `joserodolfomartinezcruz.rf.gd`:** InfinityFree muestra primero una verificación en JavaScript (`aes.js`) a todo visitante. WhatsApp no ejecuta JavaScript y solo ve esa página vacía, así que no hay vista previa. El plan gratuito no permite desactivarla. Compruébalo así:
+
+```bash
+curl -A "WhatsApp/2.23.20.0 A" https://joserodolfomartinezcruz.rf.gd/   # devuelve el reto aes.js, no tu página
+```
+
+**Solución: publicar con GitHub Pages** (gratis, sin reto anti-bots):
+
+1. En GitHub abre el repositorio → **Settings → Pages**.
+2. En *Build and deployment* elige **Deploy from a branch**, rama **main**, carpeta **/ (root)** y pulsa **Save**.
+3. Unos minutos después el sitio queda en <https://roddsdsd.github.io/devsite/>. Ese es el enlace que se comparte.
+4. Copia también las carpetas `imgs/`, `pdfss/`, `invernadero/` y `nx/` al repositorio para que se vean imágenes y PDFs (sección 4).
+
+Si cambias de dominio, sustituye `https://roddsdsd.github.io/devsite/` en las etiquetas `og:url`, `og:image`, `twitter:image` y `canonical` de `index.html`.
+
+**Regenerar la imagen** después de editar `tools/og-image.html`:
+
+```bash
+node tools/build-og.js          # crea og-image.jpg en la raíz e indica su peso
+```
+
+**Comprobar la vista previa:**
+
+- Pega el enlace en <https://developers.facebook.com/tools/debug/> (WhatsApp usa el mismo lector) y pulsa *Scrape Again* para forzar la lectura actual.
+- WhatsApp guarda la vista previa en caché. Si cambiaste la imagen, comparte el enlace con un parámetro nuevo, por ejemplo `https://roddsdsd.github.io/devsite/?v=2`.
