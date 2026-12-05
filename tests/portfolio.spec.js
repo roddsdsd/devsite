@@ -266,11 +266,11 @@ test.describe('Portafolio', () => {
     const img = await og("og:image");
     expect(img).toMatch(/^https:\/\/.+\.jpg$/); // WhatsApp exige URL absoluta
     expect(await page.locator("meta[name=\"twitter:card\"]").getAttribute("content")).toBe("summary_large_image");
-    const res = await request.get("/og-image.jpg");
+    const res = await request.get("/og-card.jpg");
     expect(res.ok()).toBeTruthy();
     expect((await res.body()).length).toBeLessThan(300 * 1024);
     const dims = await page.evaluate(() => new Promise(r => {
-      const i = new Image(); i.onload = () => r([i.naturalWidth, i.naturalHeight]); i.src = "/og-image.jpg";
+      const i = new Image(); i.onload = () => r([i.naturalWidth, i.naturalHeight]); i.src = "/og-card.jpg";
     }));
     expect(dims).toEqual([1200, 630]);
   });

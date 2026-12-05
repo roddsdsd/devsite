@@ -2,47 +2,43 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<!-- Plantilla de la imagen de vista previa (WhatsApp, LinkedIn, etc.). Se convierte en og-image.jpg con tools/build-og.js -->
+<!-- Plantilla de la imagen de vista previa (WhatsApp, LinkedIn, etc.). Se convierte en og-card.jpg con tools/build-og.js
+     Todo va centrado dentro del cuadrado central de 630×630 (x 285–915): WhatsApp a veces muestra solo ese
+     recorte como miniatura, y así se lee igual en la tarjeta horizontal y en la cuadrada. -->
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
   html,body{width:1200px;height:630px}
-  body{font-family:'Roboto',sans-serif;color:#eef1f6;overflow:hidden;position:relative;
-    background:radial-gradient(900px 520px at 85% -10%,#15213d 0%,transparent 60%),
-               radial-gradient(700px 500px at -5% 110%,#141b38 0%,transparent 60%),#080c15}
-  .frame{position:absolute;inset:56px 72px;display:flex;flex-direction:column;justify-content:space-between}
-  .rule{width:56px;height:2px;background:#7fa3ff;margin-bottom:34px}
-  h1{font-weight:400;font-size:96px;line-height:1;letter-spacing:-.035em}
-  .role{font-weight:300;font-size:38px;color:#cfd7e5;margin-top:22px;letter-spacing:-.01em}
-  .focus{font-weight:300;font-size:24px;color:#9aa6b8;margin-top:14px}
-  .bottom{display:flex;align-items:flex-end;justify-content:space-between}
-  .logos{display:flex;gap:22px;align-items:center}
-  .logos img{width:46px;height:46px;object-fit:contain}
+  body{font-family:'Roboto',sans-serif;color:#eef1f6;overflow:hidden;position:relative;display:grid;place-items:center;text-align:center;
+    background:radial-gradient(640px 420px at 50% 0%,#17244a 0%,transparent 70%),
+               radial-gradient(700px 500px at 50% 120%,#121a36 0%,transparent 65%),#080c15}
+  .safe{width:600px;display:flex;flex-direction:column;align-items:center}
+  .rule{width:56px;height:2px;background:#7fa3ff;margin-bottom:30px}
+  h1{font-weight:400;font-size:76px;line-height:1.02;letter-spacing:-.03em}
+  .role{font-weight:300;font-size:34px;color:#cfd7e5;margin-top:20px}
+  .focus{font-weight:300;font-size:21px;color:#9aa6b8;margin-top:12px}
+  .logos{display:flex;gap:20px;align-items:center;margin-top:40px}
+  .logos img{width:42px;height:42px;object-fit:contain}
   .logos img.inv{filter:invert(1)}
-  .meta{font-size:21px;color:#9aa6b8;text-align:right;line-height:1.5}
+  .meta{font-size:19px;color:#8792a6;margin-top:30px}
 </style>
 </head>
 <body>
-  <div class="frame">
-    <div>
-      <div class="rule"></div>
-      <h1>Rodolfo Martínez</h1>
-      <div class="role">Desarrollador de Software</div>
-      <div class="focus">Full Stack · Web · Móvil · Modelos de IA · Modelado 3D</div>
+  <div class="safe">
+    <div class="rule"></div>
+    <h1>Rodolfo<br>Martínez</h1>
+    <div class="role">Desarrollador de Software</div>
+    <div class="focus">Full Stack · Web · Móvil · Modelos de IA</div>
+    <div class="logos">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/python/python-original.svg" alt="">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/fastapi/fastapi-original.svg" alt="">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/typescript/typescript-original.svg" alt="">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/react/react-original.svg" alt="">
+      <img class="inv" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/nextjs/nextjs-original.svg" alt="">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/postgresql/postgresql-original.svg" alt="">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/pytorch/pytorch-original.svg" alt="">
     </div>
-    <div class="bottom">
-      <div class="logos">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/python/python-original.svg" alt="">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/fastapi/fastapi-original.svg" alt="">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/typescript/typescript-original.svg" alt="">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/react/react-original.svg" alt="">
-        <img class="inv" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/nextjs/nextjs-original.svg" alt="">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/postgresql/postgresql-original.svg" alt="">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/googlecloud/googlecloud-original.svg" alt="">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/pytorch/pytorch-original.svg" alt="">
-      </div>
-      <div class="meta">Toluca, México<br>Inglés C1</div>
-    </div>
+    <div class="meta">Toluca, México · Inglés C1</div>
   </div>
 </body>
 </html>
