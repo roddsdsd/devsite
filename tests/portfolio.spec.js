@@ -2,7 +2,7 @@
 const { test, expect } = require('@playwright/test');
 
 // Carpetas de recursos que viven en el servidor de despliegue (no en este repo).
-const DEPLOY_ASSETS = /\/(imgs|pdfss|invernadero|nx)\//;
+const DEPLOY_ASSETS = /\/(imgs|pdfss|invernadero|nx|libros)\//;
 
 /** Recorre la página para disparar las animaciones de aparición. */
 async function scrollThrough(page) {
@@ -67,10 +67,12 @@ test.describe('Portafolio', () => {
 
   test('no se mencionan proyectos privados', async ({ page }) => {
     const html = (await page.content()).toLowerCase();
-    for (const secret of ['clipbot', 'sgg', 'valzem', 'sport club', 'sportsworld', 'gimnasio', 'getsomeflowbro', 'shorts',
-      // cliente del asistente legal
-      'dgf', 'fiscalización', 'fiscalizacion', 'dirección general']) {
+    for (const secret of ['clipbot', 'sgg', 'valzem', 'sport club', 'sportsworld', 'gimnasio', 'getsomeflowbro', 'shorts', 'dgf']) {
       expect(html, `no debe contener "${secret}"`).not.toContain(secret);
+    }
+    // la DGF aparece solo como empleador en Experiencia, nunca junto a los proyectos
+    for (const sel of ['#destacados', '#habilidades', '#metodo', 'head']) {
+      expect((await page.locator(sel).innerHTML()).toLowerCase(), sel).not.toContain('fiscaliz');
     }
   });
 
@@ -274,9 +276,9 @@ test.describe('Portafolio', () => {
     expect(mixed).toEqual([]);
   });
 
-  test('orden de secciones: tecnologías, destacados, hardware y método', async ({ page }) => {
+  test('orden de secciones: trayectoria, tecnologías, destacados, hardware y flujo de trabajo', async ({ page }) => {
     const ids = await page.locator('main > section').evaluateAll(els => els.map(e => e.id));
-    expect(ids).toEqual(['inicio', 'habilidades', 'destacados', 'proyectos', 'metodo', 'trayectoria', 'sobre-mi', 'contacto']);
+    expect(ids).toEqual(['inicio', 'trayectoria', 'habilidades', 'destacados', 'proyectos', 'metodo', 'sobre-mi', 'contacto']);
     await expect(page.locator('#habilidades h2')).toHaveText('Tecnologías y dominio');
     await expect(page.locator('#destacados h2')).toHaveText('Proyectos destacados');
     await expect(page.locator('#proyectos h2')).toHaveText('Proyectos de hardware');
@@ -343,9 +345,56 @@ test.describe('Portafolio', () => {
     await expect(trades.nth(2)).toHaveClass(/open/);
   });
 
-  test('la sección de método se titula Met6', async ({ page }) => {
-    await expect(page.locator('#metodo h2')).toHaveText('Met6');
+  test('la sección de método se titula Flujo de trabajo', async ({ page }) => {
+    await expect(page.locator('#metodo h2')).toHaveText('Flujo de trabajo');
     await expect(page.locator('body')).not.toContainText('Cómo trabajo');
+    await expect(page.locator('body')).not.toContainText('Met6');
+  });
+
+  test('título devsite, usuario roddsdsd, ingeniería y puesto actual', async ({ page }) => {
+    await expect(page).toHaveTitle('Rodolfo Martínez · devsite');
+    await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', 'Rodolfo Martínez · devsite');
+    const gh = await page.locator('a[href*="github.com"]').evaluateAll(as => as.map(a => a.href));
+    expect(gh.length).toBeGreaterThan(0);
+    for (const h of gh) expect(h).toContain('github.com/roddsdsd');
+    const rows = page.locator('#trayectoria .card').first().locator('.row h4');
+    await expect(rows.nth(0)).toHaveText('Certificación de Inglés C1');
+    await expect(rows.nth(1)).toHaveText('Ingeniero en Sistemas Computacionales');
+    const exp = page.locator('#trayectoria .card').nth(1).locator('.row').first();
+    await expect(exp).toContainText('Software Developer Engineer');
+    await expect(exp).toContainText('Dirección General de Fiscalización');
+    await expect(exp).toContainText('Jul 2026 — Presente');
+  });
+
+  test('más allá del código: música con FL Studio y mazo vertical de libros', async ({ page }) => {
+    await expect(page.locator('#hobbies .hobby')).toHaveText(['Música', 'Boxeo', 'Lectura'].map(s => new RegExp(s)));
+    await expect(page.locator('body')).not.toContainText('Psicología');
+    await expect(page.locator('#about-title')).toContainText('Producción musical y composición');
+    await expect(page.locator('#about-title img')).toHaveAttribute('src', 'imgs/fl-studio.png');
+    await expect(page.locator('#about-panel')).toContainText('FL Studio');
+    await expect(page.locator('#books')).toBeHidden();
+
+    await page.locator('.hobby[data-tab="reading"]').click();
+    await expect(page.locator('#books')).toBeVisible();
+    const books = page.locator('#book-deck .book');
+    await expect(books).toHaveCount(5);
+    const covers = await books.locator('img').evaluateAll(is => is.map(i => i.complete && i.naturalWidth > 0));
+    expect(covers).toEqual([true, true, true, true, true]);
+    const front = () => page.locator('#book-deck .book.front h4').textContent();
+    expect(await front()).toBe('Consciousness Explained');
+    await page.locator('#book-next').click();
+    expect(await front()).toBe('The Architecture of Matter');
+    expect(await books.nth(0).evaluate(e => +e.style.getPropertyValue('--d'))).toBe(4);   // el anterior pasó al fondo
+    await page.locator('#book-prev').click();
+    await page.locator('#book-prev').click();
+    expect(await front()).toBe('Rendezvous with Destiny');
+    await expect(page.locator('#book-count')).toHaveText('5 / 5');
+    await expect(page.locator('#book-deck .book.front p')).not.toBeEmpty();
+    // las tarjetas de atrás se asoman por arriba de la del frente (tras la animación)
+    await page.waitForTimeout(1300);
+    const tops = await books.evaluateAll(els => els.map(e => ({ d: +e.style.getPropertyValue('--d'), top: e.getBoundingClientRect().top })));
+    const byDepth = tops.sort((a, b) => a.d - b.d).map(x => x.top);
+    for (let i = 1; i < byDepth.length; i++) expect(byDepth[i]).toBeLessThan(byDepth[i - 1]);
   });
 
   test('disponibilidad para trabajar en CDMX', async ({ page }) => {
@@ -355,7 +404,7 @@ test.describe('Portafolio', () => {
 
   test('todos los PDFs e imágenes locales existen y las fotos son ligeras', async ({ page, request }) => {
     const html = await page.content();
-    const local = [...new Set([...html.matchAll(/["'](imgs|pdfss|invernadero|nx)\/[^"']+["']/g)].map(m => m[0].slice(1, -1)))];
+    const local = [...new Set([...html.matchAll(/["'](imgs|pdfss|invernadero|nx|libros)\/[^"']+["']/g)].map(m => m[0].slice(1, -1)))];
     expect(local.length).toBeGreaterThanOrEqual(15);
     for (const p of local) {
       const r = await request.get('/' + encodeURI(p));

@@ -3,27 +3,28 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Rodolfo Martínez · Desarrollador de Software</title>
+<title>Rodolfo Martínez · devsite</title>
 <meta name="description" content="Rodolfo Martínez — Desarrollador de Software Full Stack, Web y Móvil. Python, FastAPI, TypeScript, React Native, Next.js, PostgreSQL, Google Cloud y CI/CD con GitHub Actions.">
 <meta name="theme-color" content="#080c15">
 <link rel="canonical" href="https://roddsdsd.github.io/devsite/">
 <!-- Vista previa al compartir el enlace (WhatsApp, LinkedIn, Telegram, X) -->
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Rodolfo Martínez">
+<meta property="og:site_name" content="devsite">
 <meta property="og:locale" content="es_MX">
 <meta property="og:url" content="https://roddsdsd.github.io/devsite/">
-<meta property="og:title" content="Rodolfo Martínez · Desarrollador de Software">
+<meta property="og:title" content="Rodolfo Martínez · devsite">
 <meta property="og:description" content="Full Stack, Web, Móvil y modelos de IA propios. Python, FastAPI, TypeScript, React, Next.js, PostgreSQL, Google Cloud y CI/CD con GitHub Actions.">
 <meta property="og:image" content="https://roddsdsd.github.io/devsite/og-image.jpg">
 <meta property="og:image:secure_url" content="https://roddsdsd.github.io/devsite/og-image.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Rodolfo Martínez, Desarrollador de Software">
+<meta property="og:image:alt" content="Rodolfo Martínez · devsite">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Rodolfo Martínez · Desarrollador de Software">
+<meta name="twitter:title" content="Rodolfo Martínez · devsite">
 <meta name="twitter:description" content="Full Stack, Web, Móvil y modelos de IA propios. Python, FastAPI, TypeScript, React, Next.js, PostgreSQL, Google Cloud y CI/CD con GitHub Actions.">
 <meta name="twitter:image" content="https://roddsdsd.github.io/devsite/og-image.jpg">
+<link rel="image_src" href="https://roddsdsd.github.io/devsite/og-image.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
@@ -329,6 +330,29 @@ code{font-family:var(--mono);font-size:.86em;color:#c9d6ff;background:rgba(127,1
 #about-panel h3{font-weight:300;font-size:24px;letter-spacing:-.01em;margin-bottom:8px}
 #about-panel p{color:var(--muted);font-size:14px;margin-bottom:14px}
 #about-details{grid-template-columns:1fr 1fr}
+[hidden]{display:none !important}
+#about-title{display:flex;align-items:center;gap:12px}
+#about-title img{width:24px;height:auto;flex:none}
+.books{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;margin-top:6px}
+.book-deck{--oy:13px;position:relative;outline:none;touch-action:pan-x}
+.book{position:absolute;left:0;right:0;top:calc(var(--oy) * 4);display:grid;grid-template-columns:112px 1fr;gap:18px;padding:16px;background:#0d1424;border:1px solid var(--line2);border-radius:12px;
+  transform:translateY(calc(var(--d) * var(--oy) * -1)) scale(calc(1 - var(--d) * .04));transform-origin:top center;
+  opacity:calc(1 - var(--d) * .16);z-index:calc(20 - var(--d));transition:transform 1.1s var(--ease),opacity 1.1s var(--ease),border-color .8s var(--ease),box-shadow 1.1s var(--ease)}
+.book.front{border-color:var(--accent-line);box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+.book > *{transition:opacity .7s var(--ease)}
+.book:not(.front) > *{opacity:0}
+.book img{width:112px;aspect-ratio:2/3;object-fit:cover;border-radius:6px;box-shadow:0 10px 24px -10px rgba(0,0,0,.7)}
+.book h4{font-size:16px;font-weight:500;margin-bottom:2px}
+.book .by{font-size:12.5px;color:var(--dim);margin-bottom:10px}
+#about-panel .book p{font-size:13.5px;line-height:1.6;margin:0}
+.book-ctrl{display:flex;flex-direction:column;align-items:center;gap:8px}
+.book-ctrl .count{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+@media (max-width:600px){
+  .books{grid-template-columns:1fr}
+  .book-ctrl{flex-direction:row;justify-content:center}
+  .book{grid-template-columns:84px 1fr;gap:14px;padding:14px}
+  .book img{width:84px}
+}
 
 /* ---------- Contacto ---------- */
 .contact-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:18px}
@@ -429,10 +453,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <a href="#inicio" class="brand">Rodolfo Martínez</a>
     <div class="nav-links" id="nav-links">
       <a href="#inicio">Inicio</a>
+      <a href="#trayectoria">Trayectoria</a>
       <a href="#habilidades">Habilidades</a>
       <a href="#destacados">Proyectos</a>
-      <a href="#metodo">Método</a>
-      <a href="#trayectoria">Trayectoria</a>
+      <a href="#metodo">Flujo de trabajo</a>
       <a href="#sobre-mi">Sobre mí</a>
       <a href="#contacto">Contacto</a>
     </div>
@@ -440,7 +464,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   </div>
 </nav>
 <div class="mobile-panel" id="mobile-panel">
-  <a href="#inicio">Inicio</a><a href="#habilidades">Habilidades</a><a href="#destacados">Proyectos</a><a href="#metodo">Método</a><a href="#trayectoria">Trayectoria</a><a href="#sobre-mi">Sobre mí</a><a href="#contacto">Contacto</a>
+  <a href="#inicio">Inicio</a><a href="#trayectoria">Trayectoria</a><a href="#habilidades">Habilidades</a><a href="#destacados">Proyectos</a><a href="#metodo">Flujo de trabajo</a><a href="#sobre-mi">Sobre mí</a><a href="#contacto">Contacto</a>
 </div>
 
 <main>
@@ -466,7 +490,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <a href="#destacados" class="btn primary">Ver proyectos <i class="fas fa-arrow-down" style="font-size:11px"></i></a>
         <button class="btn" onclick="openCV()"><i class="fas fa-file-lines"></i> Ver CV</button>
         <div class="socials">
-          <a class="icon-btn" href="https://github.com/rolfiman45" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+          <a class="icon-btn" href="https://github.com/roddsdsd" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
           <a class="icon-btn" href="https://www.linkedin.com/in/jose-rodolfo-martinez-39b17a375/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
           <a class="icon-btn" href="https://wa.me/5217205507936" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
         </div>
@@ -499,6 +523,110 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <span><i class="fas fa-network-wired"></i>Cisco CCNA v7</span>
         <span><i class="fas fa-location-dot"></i>Toluca, México</span>
         <span><i class="fas fa-briefcase"></i>Disponible para trabajar en CDMX</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Trayectoria ============ -->
+<section id="trayectoria">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <h2>Formación y experiencia</h2>
+      <p class="sec-note">Selecciona “Ver” para consultar cada documento.</p>
+    </div>
+    <div class="path-grid">
+      <div class="card" data-reveal>
+        <div class="card-title"><span class="ico"><i class="fas fa-graduation-cap"></i></span><h3>Formación y certificaciones</h3></div>
+        <div class="row">
+          <div class="lg"><img src="imgs/mcer.png" alt="MCER"></div>
+          <div><h4>Certificación de Inglés C1</h4><div class="inst">EF SET · Marco Común Europeo de Referencia</div></div>
+          <div class="side"><span class="yr">2025</span><div class="btns"><button class="view-btn" onclick="openDoc('ingles-ene')"><i class="fas fa-eye"></i> Ene</button><button class="view-btn" onclick="openDoc('ingles-jul')"><i class="fas fa-eye"></i> Jul</button></div></div>
+        </div>
+        <div class="row">
+          <div class="lg"><img src="imgs/UMBPNG.png" alt="UMB"></div>
+          <div><h4>Ingeniero en Sistemas Computacionales</h4><div class="inst">Universidad Mexiquense del Bicentenario</div></div>
+          <div class="side"><span class="yr">2026</span></div>
+        </div>
+        <div class="row">
+          <div class="lg"><img src="imgs/cisco-2.svg" alt="Cisco"></div>
+          <div><h4>CCNAv7: Introduction to Networks</h4><div class="inst">Cisco Networking Academy</div></div>
+          <div class="side"><span class="yr">2024</span><button class="view-btn" onclick="openDoc('ccna')"><i class="fas fa-eye"></i> Ver</button></div>
+        </div>
+        <div class="row">
+          <div class="lg"><img src="imgs/UMBPNG.png" alt="UMB"></div>
+          <div><h4>Servicio Social</h4><div class="inst">Universidad Mexiquense del Bicentenario</div></div>
+          <div class="side"><span class="yr">2024</span><button class="view-btn" onclick="openDoc('ss-umb')"><i class="fas fa-eye"></i> Ver</button></div>
+        </div>
+        <div class="row">
+          <div class="lg"><img src="imgs/cecytem-logo.webp" alt="CECyTEM"></div>
+          <div><h4>Técnico en Programación</h4><div class="inst">CECyTEM Plantel Villa Victoria</div></div>
+          <div class="side"><span class="yr">2022</span><button class="view-btn" onclick="openDoc('tecnico')"><i class="fas fa-eye"></i> Ver</button></div>
+        </div>
+        <div class="row">
+          <div class="lg"><img src="imgs/ayuvv.png" alt="Ayuntamiento de Villa Victoria"></div>
+          <div><h4>Servicio Social</h4><div class="inst">H. Ayuntamiento de Villa Victoria</div></div>
+          <div class="side"><span class="yr">2019</span><button class="view-btn" onclick="openDoc('ss-ayu')"><i class="fas fa-eye"></i> Ver</button></div>
+        </div>
+      </div>
+
+      <div class="card" data-reveal style="--d:150ms">
+        <div class="card-title"><span class="ico"><i class="fas fa-briefcase"></i></span><h3>Experiencia</h3></div>
+        <div class="row">
+          <div class="lg dark"><i class="fas fa-landmark"></i></div>
+          <div><h4>Software Developer Engineer</h4><div class="inst">Dirección General de Fiscalización</div></div>
+          <div class="side"><span class="yr">Jul 2026 — Presente</span></div>
+        </div>
+        <div class="row">
+          <div class="lg dark"><i class="fas fa-code"></i></div>
+          <div><h4>Desarrollador Full Stack</h4><div class="inst">Freelance</div></div>
+          <div class="side"><span class="yr">2022 — Presente</span><button class="view-btn" onclick="openDoc('fullstack')"><i class="fas fa-eye"></i> Ver</button></div>
+        </div>
+        <div class="row">
+          <div class="lg dark"><i class="fas fa-cube"></i></div>
+          <div><h4>Modelador 3D</h4><div class="inst">Pandita Studio · Videojuegos</div></div>
+          <div class="side"><span class="yr">2023 — 2024</span><button class="view-btn" onclick="openDoc('modelador')"><i class="fas fa-eye"></i> Ver</button></div>
+        </div>
+
+        <div class="sub-title">Oficios y trabajo de campo</div>
+        <div class="trades" id="trades">
+          <div class="trade">
+            <div class="trade-top"><div class="t">Operador de maquinaria agrícola<span>2023 — Presente</span></div><button class="info" aria-label="Ver detalles" aria-expanded="false">i</button></div>
+            <div class="trade-body"><div><p>Preparación de terrenos con tractor e implementos.</p><div class="chips"><span class="chip">Rastra</span><span class="chip">Cultivadora</span><span class="chip">Sembradora</span><span class="chip">Desgranadora</span><span class="chip">Molino</span></div></div></div>
+          </div>
+          <div class="trade">
+            <div class="trade-top"><div class="t">Herrero<span>2022 — Presente</span></div><button class="info" aria-label="Ver detalles" aria-expanded="false">i</button></div>
+            <div class="trade-body"><div><p>Fabricación y reparación en taller independiente.</p><div class="chips"><span class="chip">Soldadura</span><span class="chip">Estructuras metálicas</span></div></div></div>
+          </div>
+          <div class="trade">
+            <div class="trade-top"><div class="t">Albañil<span>2015 — Presente</span></div><button class="info" aria-label="Ver detalles" aria-expanded="false">i</button></div>
+            <div class="trade-body"><div><p>Trabajos de construcción en obra.</p><div class="chips"><span class="chip">Estructuras</span><span class="chip">Acabados</span></div></div></div>
+          </div>
+          <div class="trade">
+            <div class="trade-top"><div class="t">Campesino y jardinero<span>2010 — Presente</span></div><button class="info" aria-label="Ver detalles" aria-expanded="false">i</button></div>
+            <div class="trade-body"><div><p>Labores de campo y mantenimiento de áreas verdes.</p><div class="chips"><span class="chip">Cultivo</span><span class="chip">Cuidado de plantas</span><span class="chip">Corte de pasto</span><span class="chip">Acondicionamiento de terrenos</span></div></div></div>
+          </div>
+          <div class="trade">
+            <div class="trade-top"><div class="t">Manejo de vehículos<span>Transmisión manual y automática</span></div><button class="info" aria-label="Ver detalles" aria-expanded="false">i</button></div>
+            <div class="trade-body"><div><div class="chips" style="padding-top:9px"><span class="chip">Automóviles</span><span class="chip">Camionetas con carga</span><span class="chip">Motonetas</span><span class="chip">Tractores</span><span class="chip">Maquinaria agrícola</span><span class="chip">Equipo de construcción</span></div></div></div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <div class="card" data-reveal style="margin-top:18px">
+      <div class="card-title"><span class="ico"><i class="fas fa-laptop-code"></i></span><h3>Software especializado</h3></div>
+      <div class="soft-grid">
+        <div class="soft"><img src="https://cdn.simpleicons.org/autocad" alt="">AutoCAD</div>
+        <div class="soft"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/blender/blender-original.svg" alt="">Blender</div>
+        <div class="soft"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/figma/figma-original.svg" alt="">Figma</div>
+        <div class="soft"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/vscode/vscode-original.svg" alt="">VS Code</div>
+        <div class="soft"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/docker/docker-original.svg" alt="">Docker</div>
+        <div class="soft"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/git/git-original.svg" alt="">Git</div>
+        <div class="soft"><img class="inv" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/github/github-original.svg" alt="">GitHub</div>
+        <div class="soft"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/arduino/arduino-original.svg" alt="">Arduino IDE</div>
+        <div class="soft"><i class="fab fa-microsoft"></i>Office</div>
       </div>
     </div>
   </div>
@@ -701,7 +829,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <section id="metodo">
   <div class="wrap">
     <div class="sec-head" data-reveal>
-      <h2>Met6</h2>
+      <h2>Flujo de trabajo</h2>
       <p class="sec-note">Proceso Unificado Racional (RUP): un ciclo de vida iterativo e incremental, guiado por casos de uso y centrado en la arquitectura.</p>
     </div>
 
@@ -861,100 +989,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   </div>
 </section>
 
-<!-- ============ Trayectoria ============ -->
-<section id="trayectoria">
-  <div class="wrap">
-    <div class="sec-head" data-reveal>
-      <h2>Formación y experiencia</h2>
-      <p class="sec-note">Selecciona “Ver” para consultar cada documento.</p>
-    </div>
-    <div class="path-grid">
-      <div class="card" data-reveal>
-        <div class="card-title"><span class="ico"><i class="fas fa-graduation-cap"></i></span><h3>Formación y certificaciones</h3></div>
-        <div class="row">
-          <div class="lg"><img src="imgs/mcer.png" alt="MCER"></div>
-          <div><h4>Certificación de Inglés C1</h4><div class="inst">EF SET · Marco Común Europeo de Referencia</div></div>
-          <div class="side"><span class="yr">2025</span><div class="btns"><button class="view-btn" onclick="openDoc('ingles-ene')"><i class="fas fa-eye"></i> Ene</button><button class="view-btn" onclick="openDoc('ingles-jul')"><i class="fas fa-eye"></i> Jul</button></div></div>
-        </div>
-        <div class="row">
-          <div class="lg"><img src="imgs/cisco-2.svg" alt="Cisco"></div>
-          <div><h4>CCNAv7: Introduction to Networks</h4><div class="inst">Cisco Networking Academy</div></div>
-          <div class="side"><span class="yr">2024</span><button class="view-btn" onclick="openDoc('ccna')"><i class="fas fa-eye"></i> Ver</button></div>
-        </div>
-        <div class="row">
-          <div class="lg"><img src="imgs/UMBPNG.png" alt="UMB"></div>
-          <div><h4>Servicio Social</h4><div class="inst">Universidad Mexiquense del Bicentenario</div></div>
-          <div class="side"><span class="yr">2024</span><button class="view-btn" onclick="openDoc('ss-umb')"><i class="fas fa-eye"></i> Ver</button></div>
-        </div>
-        <div class="row">
-          <div class="lg"><img src="imgs/cecytem-logo.webp" alt="CECyTEM"></div>
-          <div><h4>Técnico en Programación</h4><div class="inst">CECyTEM Plantel Villa Victoria</div></div>
-          <div class="side"><span class="yr">2022</span><button class="view-btn" onclick="openDoc('tecnico')"><i class="fas fa-eye"></i> Ver</button></div>
-        </div>
-        <div class="row">
-          <div class="lg"><img src="imgs/ayuvv.png" alt="Ayuntamiento de Villa Victoria"></div>
-          <div><h4>Servicio Social</h4><div class="inst">H. Ayuntamiento de Villa Victoria</div></div>
-          <div class="side"><span class="yr">2019</span><button class="view-btn" onclick="openDoc('ss-ayu')"><i class="fas fa-eye"></i> Ver</button></div>
-        </div>
-      </div>
-
-      <div class="card" data-reveal style="--d:150ms">
-        <div class="card-title"><span class="ico"><i class="fas fa-briefcase"></i></span><h3>Experiencia</h3></div>
-        <div class="row">
-          <div class="lg dark"><i class="fas fa-code"></i></div>
-          <div><h4>Desarrollador Full Stack</h4><div class="inst">Freelance</div></div>
-          <div class="side"><span class="yr">2022 — Presente</span><button class="view-btn" onclick="openDoc('fullstack')"><i class="fas fa-eye"></i> Ver</button></div>
-        </div>
-        <div class="row">
-          <div class="lg dark"><i class="fas fa-cube"></i></div>
-          <div><h4>Modelador 3D</h4><div class="inst">Pandita Studio · Videojuegos</div></div>
-          <div class="side"><span class="yr">2023 — 2024</span><button class="view-btn" onclick="openDoc('modelador')"><i class="fas fa-eye"></i> Ver</button></div>
-        </div>
-
-        <div class="sub-title">Oficios y trabajo de campo</div>
-        <div class="trades" id="trades">
-          <div class="trade">
-            <div class="trade-top"><div class="t">Operador de maquinaria agrícola<span>2023 — Presente</span></div><button class="info" aria-label="Ver detalles" aria-expanded="false">i</button></div>
-            <div class="trade-body"><div><p>Preparación de terrenos con tractor e implementos.</p><div class="chips"><span class="chip">Rastra</span><span class="chip">Cultivadora</span><span class="chip">Sembradora</span><span class="chip">Desgranadora</span><span class="chip">Molino</span></div></div></div>
-          </div>
-          <div class="trade">
-            <div class="trade-top"><div class="t">Herrero<span>2022 — Presente</span></div><button class="info" aria-label="Ver detalles" aria-expanded="false">i</button></div>
-            <div class="trade-body"><div><p>Fabricación y reparación en taller independiente.</p><div class="chips"><span class="chip">Soldadura</span><span class="chip">Estructuras metálicas</span></div></div></div>
-          </div>
-          <div class="trade">
-            <div class="trade-top"><div class="t">Albañil<span>2015 — Presente</span></div><button class="info" aria-label="Ver detalles" aria-expanded="false">i</button></div>
-            <div class="trade-body"><div><p>Trabajos de construcción en obra.</p><div class="chips"><span class="chip">Estructuras</span><span class="chip">Acabados</span></div></div></div>
-          </div>
-          <div class="trade">
-            <div class="trade-top"><div class="t">Campesino y jardinero<span>2010 — Presente</span></div><button class="info" aria-label="Ver detalles" aria-expanded="false">i</button></div>
-            <div class="trade-body"><div><p>Labores de campo y mantenimiento de áreas verdes.</p><div class="chips"><span class="chip">Cultivo</span><span class="chip">Cuidado de plantas</span><span class="chip">Corte de pasto</span><span class="chip">Acondicionamiento de terrenos</span></div></div></div>
-          </div>
-          <div class="trade">
-            <div class="trade-top"><div class="t">Manejo de vehículos<span>Transmisión manual y automática</span></div><button class="info" aria-label="Ver detalles" aria-expanded="false">i</button></div>
-            <div class="trade-body"><div><div class="chips" style="padding-top:9px"><span class="chip">Automóviles</span><span class="chip">Camionetas con carga</span><span class="chip">Motonetas</span><span class="chip">Tractores</span><span class="chip">Maquinaria agrícola</span><span class="chip">Equipo de construcción</span></div></div></div>
-          </div>
-
-        </div>
-      </div>
-    </div>
-
-    <div class="card" data-reveal style="margin-top:18px">
-      <div class="card-title"><span class="ico"><i class="fas fa-laptop-code"></i></span><h3>Software especializado</h3></div>
-      <div class="soft-grid">
-        <div class="soft"><img src="https://cdn.simpleicons.org/autocad" alt="">AutoCAD</div>
-        <div class="soft"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/blender/blender-original.svg" alt="">Blender</div>
-        <div class="soft"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/figma/figma-original.svg" alt="">Figma</div>
-        <div class="soft"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/vscode/vscode-original.svg" alt="">VS Code</div>
-        <div class="soft"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/docker/docker-original.svg" alt="">Docker</div>
-        <div class="soft"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/git/git-original.svg" alt="">Git</div>
-        <div class="soft"><img class="inv" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/github/github-original.svg" alt="">GitHub</div>
-        <div class="soft"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/arduino/arduino-original.svg" alt="">Arduino IDE</div>
-        <div class="soft"><i class="fab fa-microsoft"></i>Office</div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- ============ Sobre mí ============ -->
 <section id="sobre-mi">
   <div class="wrap">
@@ -964,18 +998,44 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     </div>
     <div class="about">
       <div class="hobbies" id="hobbies" data-reveal>
-        <button class="hobby active" data-tab="psychology"><i class="fas fa-brain"></i> Psicología y sueño</button>
-        <button class="hobby" data-tab="music"><i class="fas fa-music"></i> Música</button>
+        <button class="hobby active" data-tab="music"><i class="fas fa-music"></i> Música</button>
         <button class="hobby" data-tab="boxing"><i class="fas fa-hand-fist"></i> Boxeo</button>
         <button class="hobby" data-tab="reading"><i class="fas fa-book-open"></i> Lectura</button>
-        <button class="hobby" data-tab="painting"><i class="fas fa-palette"></i> Pintura</button>
-        <button class="hobby" data-tab="video"><i class="fas fa-clapperboard"></i> Edición de video</button>
       </div>
       <div class="card" data-reveal style="--d:150ms">
         <div id="about-panel">
           <h3 id="about-title"></h3>
           <p id="about-description"></p>
           <ul class="list" id="about-details"></ul>
+          <div class="books" id="books" hidden>
+            <div class="book-deck" id="book-deck" tabindex="0" aria-roledescription="carrusel" aria-label="Libros">
+            <article class="book" style="--d:0">
+              <img src="libros/dennett.jpg" alt="Portada de Consciousness Explained" loading="lazy">
+              <div><h4>Consciousness Explained</h4><div class="by">Daniel C. Dennett · 1991</div><p>Dennett desmonta la idea de un “teatro” interior donde todo se junta para ser observado. Propone el modelo de borradores múltiples: la conciencia surge de muchos procesos paralelos del cerebro que compiten y se corrigen entre sí, sin un centro que lo dirija.</p></div>
+            </article>
+            <article class="book" style="--d:1">
+              <img src="libros/toulmin.jpg" alt="Portada de The Architecture of Matter" loading="lazy">
+              <div><h4>The Architecture of Matter</h4><div class="by">Stephen Toulmin y June Goodfield · 1962</div><p>Historia de cómo se ha explicado la materia: de los atomistas griegos y la alquimia a la química moderna y la física de partículas. Muestra cómo nacen, compiten y se reemplazan las ideas científicas.</p></div>
+            </article>
+            <article class="book" style="--d:2">
+              <img src="libros/orwell-1984.jpg" alt="Portada de 1984" loading="lazy">
+              <div><h4>1984</h4><div class="by">George Orwell · 1949</div><p>En Oceanía el Partido vigila cada gesto y reescribe el pasado. Winston Smith, empleado del Ministerio de la Verdad, empieza a dudar del Gran Hermano y arriesga todo por pensar con libertad.</p></div>
+            </article>
+            <article class="book" style="--d:3">
+              <img src="libros/dante.jpg" alt="Portada de La Divina Comedia" loading="lazy">
+              <div><h4>La Divina Comedia</h4><div class="by">Dante Alighieri · siglo XIV</div><p>Guiado por Virgilio y después por Beatriz, Dante recorre el Infierno, el Purgatorio y el Paraíso. Un viaje alegórico del alma hacia la redención y un retrato de la Italia de su tiempo.</p></div>
+            </article>
+            <article class="book" style="--d:4">
+              <img src="libros/shirley.jpg" alt="Portada de Rendezvous with Destiny" loading="lazy">
+              <div><h4>Rendezvous with Destiny</h4><div class="by">Craig Shirley · 2009</div><p>Crónica de la campaña presidencial de Ronald Reagan en 1980, de las primarias a la victoria sobre Jimmy Carter, y de cómo esa elección transformó la política de Estados Unidos.</p></div>
+            </article>
+            </div>
+            <div class="book-ctrl">
+              <button class="icon-btn" id="book-prev" aria-label="Libro anterior"><i class="fas fa-arrow-up"></i></button>
+              <span class="count" id="book-count">1 / 5</span>
+              <button class="icon-btn" id="book-next" aria-label="Libro siguiente"><i class="fas fa-arrow-down"></i></button>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -1004,7 +1064,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
           </div>
           <div>
             <h3 style="margin-bottom:14px">Perfiles</h3>
-            <a class="link-row" href="https://github.com/rolfiman45" target="_blank" rel="noopener"><span><i class="fab fa-github"></i>GitHub</span><i class="fas fa-arrow-up-right-from-square"></i></a>
+            <a class="link-row" href="https://github.com/roddsdsd" target="_blank" rel="noopener"><span><i class="fab fa-github"></i>GitHub</span><i class="fas fa-arrow-up-right-from-square"></i></a>
             <a class="link-row" href="https://www.linkedin.com/in/jose-rodolfo-martinez-39b17a375/" target="_blank" rel="noopener"><span><i class="fab fa-linkedin"></i>LinkedIn</span><i class="fas fa-arrow-up-right-from-square"></i></a>
             <a class="link-row" href="https://mail.google.com/mail/?view=cm&fs=1&to=rodolfo4812.s@gmail.com&su=Contacto%20desde%20portafolio" target="_blank" rel="noopener"><span><i class="fas fa-envelope"></i>Gmail</span><i class="fas fa-arrow-up-right-from-square"></i></a>
           </div>
@@ -1282,22 +1342,61 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
   /* ---------- Sobre mí ---------- */
   const about = {
-    psychology: { title: 'Psicología y sueño', description: 'Tengo un profundo interés en la psicología humana y el sueño. Me ha llevado a investigar sobre neurociencia, comportamiento humano y los procesos de la mente durante el descanso.', details: ['Interpretación del sueño y su origen', 'Análisis del comportamiento', 'Memoria y aprendizaje', 'Conciencia y subconsciente'] },
-    music: { title: 'Composición y producción musical', description: 'Compongo y produzco música explorando distintos géneros y estilos, con software especializado para crear pistas originales y experimentar con sonidos.', details: ['Composición de melodías', 'Mezcla y masterización', 'Música experimental', 'Música ambiental para proyectos audiovisuales', 'Uso de DAW profesionales'] },
+    music: { title: 'Producción musical y composición', logo: 'imgs/fl-studio.png', description: 'Compongo y produzco mis propias pistas en FL Studio, desde la melodía y la armonía hasta el arreglo, la mezcla y la masterización.', details: ['Composición de melodías y armonías', 'Piano Roll y programación de baterías', 'Diseño de sonido con sintetizadores y samples', 'Arreglo de pistas en el Playlist', 'Mezcla y masterización en el Mixer', 'Música para proyectos audiovisuales'] },
     boxing: { title: 'Boxeo y acondicionamiento', description: 'El boxeo me mantiene en forma y me enseña perseverancia, estrategia y autocontrol: el complemento físico de mi trabajo mental.', details: ['Reflejos y tiempo de reacción', 'Resistencia y fuerza', 'Lectura de movimientos del oponente', 'Esquiva y contragolpe'] },
-    reading: { title: 'Lectura y desarrollo intelectual', description: 'Leo obras sobre conciencia, filosofía, ciencia e historia para entender mejor el mundo y la condición humana.', details: ['Consciousness Explained — Daniel C. Dennett', 'The Architecture of Matter — Stephen Toulmin', '1984 — George Orwell', 'La Divina Comedia — Dante Alighieri', 'Rendezvous with Destiny — Craig Shirley'] },
-    painting: { title: 'Arte y expresión visual', description: 'La pintura es mi forma de expresión visual: exploro técnicas y estilos para plasmar ideas, emociones y conceptos.', details: ['Óleo, gises y colores acuarelables', 'Exploración de estilos artísticos', 'Composición y teoría del color', 'Perspectiva y anatomía humana'] },
-    video: { title: 'Producción y edición audiovisual', description: 'La edición de video une la tecnología con la creatividad visual en proyectos artísticos con narrativas sutiles.', details: ['Vegas Pro y After Effects', 'Cortometrajes, subtitulación y stop motion', 'Efectos especiales frame por frame', 'Integración de elementos digitales en planos reales'] }
+    reading: { title: 'Lectura y desarrollo intelectual', description: 'Leo obras sobre conciencia, filosofía, ciencia e historia para entender mejor el mundo y la condición humana.', books: true, details: [] }
   };
   const ap = $('#about-panel');
+
+  /* Mazo vertical de libros: igual que el de estándares, pero las tarjetas de atrás se asoman por arriba.
+     "Siguiente" (↓) manda el libro actual al fondo; "Anterior" (↑) trae al frente el del fondo. */
+  const bookDeck = $('#book-deck'), bcards = $$('.book', bookDeck), bn = bcards.length;
+  let bi = 0;
+  const bookLayout = () => {
+    bcards.forEach((c, k) => {
+      const depth = (k - bi + bn) % bn;
+      c.style.setProperty('--d', depth);
+      c.classList.toggle('front', depth === 0);
+      c.setAttribute('aria-hidden', depth !== 0);
+      c.inert = depth !== 0;
+    });
+    $('#book-count').textContent = `${bi + 1} / ${bn}`;
+  };
+  const bookSize = () => {
+    if ($('#books').hidden) return;
+    const oy = parseFloat(getComputedStyle(bookDeck).getPropertyValue('--oy')) || 13;
+    bcards.forEach(c => { c.style.height = 'auto'; });
+    const h = Math.max(...bcards.map(c => c.offsetHeight));
+    bcards.forEach(c => { c.style.height = h + 'px'; });
+    bookDeck.style.height = (h + oy * (bn - 1)) + 'px';
+  };
+  const bookGo = i => { bi = (i + bn) % bn; bookLayout(); };
+  $('#book-prev').addEventListener('click', () => bookGo(bi - 1));
+  $('#book-next').addEventListener('click', () => bookGo(bi + 1));
+  bookDeck.addEventListener('keydown', e => {
+    if (e.key === 'ArrowUp') { e.preventDefault(); bookGo(bi - 1); }
+    if (e.key === 'ArrowDown') { e.preventDefault(); bookGo(bi + 1); }
+  });
+  let by = null;
+  bookDeck.addEventListener('pointerdown', e => { by = e.clientY; });
+  bookDeck.addEventListener('pointerup', e => { if (by !== null && Math.abs(e.clientY - by) > 40) bookGo(bi + (e.clientY < by ? 1 : -1)); by = null; });
+  bookLayout();
+  addEventListener('resize', bookSize);
+  bcards.forEach(c => $('img', c).addEventListener('load', bookSize));
+
   const renderAbout = key => {
     const t = about[key];
-    $('#about-title').textContent = t.title;
+    const title = $('#about-title');
+    title.textContent = t.title;
+    if (t.logo) { const img = document.createElement('img'); img.src = t.logo; img.alt = ''; title.prepend(img); }
     $('#about-description').textContent = t.description;
     const ul = $('#about-details'); ul.innerHTML = '';
+    ul.hidden = !t.details.length;
     t.details.forEach(d => { const li = document.createElement('li'); li.textContent = d; ul.appendChild(li); });
+    $('#books').hidden = !t.books;
+    bookSize();
   };
-  renderAbout('psychology');
+  renderAbout('music');
   $$('#hobbies .hobby').forEach(b => b.addEventListener('click', () => {
     if (b.classList.contains('active')) return;
     $$('#hobbies .hobby').forEach(x => x.classList.toggle('active', x === b));

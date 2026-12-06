@@ -71,6 +71,8 @@ Abre <http://localhost:4173>. Para detenerlo, presiona `Ctrl + C` en la terminal
 | `pdfss/` | Certificados, constancias y CV | `...\portafolio02\pdfss` y `Documents\PROFESIONAL\CURRICULUM V2` |
 | `nx/` | Certificado EF SET de julio | `Documents\EF SET Certificate.pdf` |
 | `invernadero/` | Fotos del invernadero (optimizadas) | `...\portafolio02\*.jpg` |
+| `libros/` | Portadas de la sección Lectura (360 px) | *La Divina Comedia*: primera página de `Documents\ARTE\Libros\La_divina_comedia-Dante_Alighieri.pdf`; las demás, de covers.openlibrary.org |
+| `imgs/fl-studio.png` | Logo de FL Studio (Música) | Wikipedia (Simple Icons no lo tiene) |
 
 Para actualizar un documento, reemplaza el archivo **con el mismo nombre** y sube el cambio (sección 2). Si cambia el nombre, también hay que cambiar la ruta en `index.html`.
 
@@ -83,6 +85,14 @@ node tools/optimize-images.js invernadero     # ancho máximo 1600 px, JPEG de c
 ```
 
 Además de bajar el peso (de ~11 MB a ~300 KB), quita los metadatos EXIF, incluida la ubicación GPS de la foto.
+
+Para las portadas de libros se usa el mismo script con un ancho menor:
+
+```bash
+node tools/optimize-images.js libros 360 0.85
+```
+
+Para agregar un libro: guarda su portada como `libros/<nombre>.jpg`, optimízala y copia un bloque `<article class="book">` dentro de `#book-deck` en `index.html` (portada, título, autor · año y sinopsis).
 
 ## 5. Verificar el sitio con Playwright
 
@@ -152,4 +162,4 @@ node tools/build-og.js          # crea og-image.jpg en la raíz e indica su peso
 **Comprobar la vista previa:**
 
 - Pega el enlace en <https://developers.facebook.com/tools/debug/> (WhatsApp usa el mismo lector) y pulsa *Scrape Again* para forzar la lectura actual.
-- WhatsApp guarda la vista previa en caché. Si cambiaste la imagen, comparte el enlace con un parámetro nuevo, por ejemplo `https://roddsdsd.github.io/devsite/?v=2`.
+- WhatsApp guarda la vista previa en caché. Si cambiaste la imagen, comparte el enlace con un parámetro nuevo, por ejemplo `https://roddsdsd.github.io/devsite/?v=3`. Usa un número distinto cada vez que cambies el título o la imagen: si WhatsApp leyó el enlace cuando el repositorio era privado (404), recuerda ese resultado vacío durante días.
