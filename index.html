@@ -13,7 +13,7 @@
 <meta property="og:locale" content="es_MX">
 <meta property="og:url" content="https://roddsdsd.github.io/devsite/">
 <meta property="og:title" content="Rodolfo Martínez · Desarrollador de Software">
-<meta property="og:description" content="Full Stack, Web y Móvil. Python, FastAPI, TypeScript, React, Next.js, PostgreSQL, Google Cloud y CI/CD con GitHub Actions.">
+<meta property="og:description" content="Full Stack, Web, Móvil y modelos de IA propios. Python, FastAPI, TypeScript, React, Next.js, PostgreSQL, Google Cloud y CI/CD con GitHub Actions.">
 <meta property="og:image" content="https://roddsdsd.github.io/devsite/og-image.jpg">
 <meta property="og:image:secure_url" content="https://roddsdsd.github.io/devsite/og-image.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -22,7 +22,7 @@
 <meta property="og:image:alt" content="Rodolfo Martínez, Desarrollador de Software">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Rodolfo Martínez · Desarrollador de Software">
-<meta name="twitter:description" content="Full Stack, Web y Móvil. Python, FastAPI, TypeScript, React, Next.js, PostgreSQL, Google Cloud y CI/CD con GitHub Actions.">
+<meta name="twitter:description" content="Full Stack, Web, Móvil y modelos de IA propios. Python, FastAPI, TypeScript, React, Next.js, PostgreSQL, Google Cloud y CI/CD con GitHub Actions.">
 <meta name="twitter:image" content="https://roddsdsd.github.io/devsite/og-image.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -159,6 +159,8 @@ code{font-family:var(--mono);font-size:.86em;color:#c9d6ff;background:rgba(127,1
 .phase .num{font-size:22px;font-weight:300;color:var(--accent);line-height:1.1;font-variant-numeric:tabular-nums}
 .phase h4{font-size:14px;font-weight:500}
 .phase p{font-size:13px;color:var(--muted)}
+.flows{display:flex;flex-direction:column}
+.flows .wf{flex:1;display:flex;flex-direction:column;justify-content:center}
 .wf{padding:11px 0;border-top:1px solid var(--line)}
 .wf:first-of-type{border-top:0;padding-top:0}
 .wf-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:6px}
@@ -172,13 +174,75 @@ code{font-family:var(--mono);font-size:.86em;color:#c9d6ff;background:rgba(127,1
 .wf .progress{height:1px;background:var(--line);margin-top:9px;overflow:hidden}
 .wf .progress i{display:block;height:100%;background:linear-gradient(90deg,transparent,var(--accent));transform:scaleX(0);transform-origin:left;transition:transform 2.4s var(--ease);transition-delay:var(--pd,0ms)}
 .is-visible .wf .progress i{transform:scaleX(1)}
-.backup-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
-.backup h3{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:15px}
-.backup h3 img{width:22px;height:22px}
-.backup h3 i{color:var(--accent);width:22px;text-align:center}
-.std-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
-.std h3{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:15px}
-.std h3 i{color:var(--accent);font-size:14px;width:18px;text-align:center}
+.steps span img{display:inline-block;width:14px;height:14px;object-fit:contain;vertical-align:-2px;margin-right:6px}
+.steps span > i{color:var(--accent);font-size:11px;margin-right:6px}
+.wf-logos{display:flex;gap:7px;align-items:center}
+.wf-logos img{width:16px;height:16px;object-fit:contain;opacity:.9}
+
+/* RUP: fases, disciplinas e iteraciones */
+.rup{--cols:14fr 22fr 46fr 18fr}
+.rup-head,.rup-row{display:grid;grid-template-columns:138px 1fr;gap:12px;align-items:center}
+.rup-phases-bar{display:grid;grid-template-columns:var(--cols);font-size:12px;color:#c6cedb;text-align:center}
+.rup-phases-bar span{padding:6px 2px;border-bottom:1px solid var(--accent-line)}
+.rup-phases-bar span + span{border-left:1px solid var(--line)}
+.rup-row{padding:3px 0}
+.rup-row .lbl{font-size:12px;color:var(--muted);line-height:1.25}
+.rup-row .lane{position:relative;height:22px;display:grid;grid-template-columns:var(--cols)}
+.rup-row .lane i{border-left:1px dashed var(--line)}
+.rup-row .lane i:first-child{border-left:0}
+.rup-row svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.rup-row path{fill:url(#rupFill);stroke:var(--accent);stroke-width:1;vector-effect:non-scaling-stroke;transform-box:fill-box;transform-origin:bottom;transform:scaleY(0);transition:transform 1.8s var(--ease);transition-delay:var(--sd,0ms)}
+.is-visible .rup-row path{transform:none}
+.rup-iters{display:grid;grid-template-columns:var(--cols);font-size:11px;font-variant-numeric:tabular-nums;color:var(--dim);text-align:center;margin-top:4px}
+.rup-iters span{display:flex;justify-content:space-around}
+.rup-milestones{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.rup-milestones h4{font-size:13.5px;font-weight:500;display:flex;gap:8px;align-items:baseline}
+.rup-milestones h4 span{color:var(--accent);font-weight:300;font-variant-numeric:tabular-nums}
+.rup-milestones p{font-size:12.5px;color:var(--muted);line-height:1.5}
+
+/* Estándares y respaldos: una pila de tarjetas en ciclo */
+.deck-wrap{display:grid;grid-template-columns:280px 1fr;gap:28px;margin-top:26px;align-items:center}
+.deck-side h3{font-size:16px;margin-bottom:6px}
+.deck-side > p{font-size:13px;color:var(--muted);margin-bottom:12px}
+.deck-index{display:grid;gap:2px}
+.deck-index button{display:flex;align-items:center;gap:10px;text-align:left;font-size:13px;color:var(--muted);padding:6px 10px;border-radius:7px;transition:color .6s var(--ease),background .6s var(--ease)}
+.deck-index button span{font-variant-numeric:tabular-nums;color:var(--dim);font-size:11.5px;width:16px}
+.deck-index button:hover{color:var(--text)}
+.deck-index button.active{color:var(--text);background:var(--surface2)}
+.deck-index button.active span{color:var(--accent)}
+.deck-ctrl{display:flex;align-items:center;gap:8px;margin-top:14px}
+.deck-ctrl .count{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums;min-width:44px;text-align:center}
+.deck{--ox:11px;--oy:9px;position:relative;outline:none;touch-action:pan-y}
+.deck-card{position:absolute;left:0;top:calc(var(--oy) * 8);width:calc(100% - var(--ox) * 8);background:#0d1424;border:1px solid var(--line2);border-radius:var(--radius);padding:22px 24px;
+  transform:translate(calc(var(--d) * var(--ox)),calc(var(--d) * var(--oy) * -1)) scale(calc(1 - var(--d) * .022));transform-origin:top left;
+  opacity:calc(1 - var(--d) * .1);z-index:calc(20 - var(--d));transition:transform 1.1s var(--ease),opacity 1.1s var(--ease),border-color .8s var(--ease),box-shadow 1.1s var(--ease)}
+.deck-card.front{box-shadow:0 30px 60px -30px rgba(0,0,0,.8);border-color:var(--accent-line)}
+.deck-card > *{transition:opacity .7s var(--ease)}
+.deck-card:not(.front) > *{opacity:0}
+.deck-card h3{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-size:16px}
+.deck-card h3 img{width:22px;height:22px}
+.deck-card h3 i{color:var(--accent);width:22px;text-align:center}
+.deck-card .kind{margin-left:auto;font-size:12px;font-weight:400;color:var(--dim)}
+
+/* ---------- Proyectos destacados ---------- */
+.feat-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;align-items:start}
+.feat .card-title{margin-bottom:12px}
+.feat .card-title .sub{display:block;font-size:13px;font-weight:400;color:var(--muted);margin-top:1px}
+.feat .card-title h3{font-size:18px}
+.feat > p{font-size:14px;color:#c6cedb;margin-bottom:14px}
+.pipe{display:flex;flex-wrap:wrap;align-items:center;gap:6px 0;font-size:12px;color:var(--muted);margin-bottom:16px}
+.pipe span{position:relative;padding:4px 9px;border-radius:6px;background:rgba(255,255,255,.045)}
+.pipe span + span{margin-left:22px}
+.pipe span + span::before{content:"";position:absolute;left:-17px;top:50%;width:12px;height:1px;background:var(--accent-line)}
+.models{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.model{border:1px solid var(--line);border-radius:10px;padding:12px}
+.model h4{font-size:13.5px;font-weight:500;margin-bottom:4px;display:flex;align-items:center;gap:8px}
+.model h4 i{color:var(--accent);font-size:12px}
+.model p{font-size:12.5px;color:var(--muted);line-height:1.5}
+.feat .note{font-size:12.5px;color:var(--dim);margin-bottom:14px}
+.feat ul.list{margin-bottom:16px}
+.tech{display:grid;grid-template-columns:repeat(auto-fit,minmax(50px,1fr));gap:2px;padding-top:12px;border-top:1px solid var(--line)}
+.tech .lt{padding:8px 2px 6px;font-size:10.5px}
 
 /* ---------- Habilidades ---------- */
 .skills-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
@@ -193,7 +257,7 @@ code{font-family:var(--mono);font-size:.86em;color:#c9d6ff;background:rgba(127,1
 .meter{height:4px;border-radius:2px;background:rgba(255,255,255,.06);overflow:hidden}
 .meter i{display:block;height:100%;width:var(--v);border-radius:inherit;background:linear-gradient(90deg,#5b7be0,var(--accent));transform:scaleX(0);transform-origin:left;transition:transform 2.4s var(--ease);transition-delay:var(--sd,0ms)}
 .is-visible .meter i{transform:scaleX(1)}
-.stack-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:18px}
+.stack-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
 .stack-grid h3{font-size:14px;margin-bottom:10px;display:flex;align-items:center;gap:8px}
 .stack-grid h3 i{color:var(--accent);font-size:13px}
 .logo-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
@@ -307,11 +371,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 /* ---------- Responsive ---------- */
 @media (max-width:1080px){
   .skills-grid,.stack-grid{grid-template-columns:1fr 1fr}
-  .std-grid,.backup-grid{grid-template-columns:1fr 1fr}
   .soft-grid{grid-template-columns:repeat(5,1fr)}
+  .feat-grid{grid-template-columns:1fr}
 }
 @media (max-width:900px){
-  .hero-grid,.proj-grid,.method-grid,.path-grid,.about,.contact-grid{grid-template-columns:1fr}
+  .hero-grid,.proj-grid,.method-grid,.path-grid,.about,.contact-grid,.deck-wrap{grid-template-columns:1fr}
+  .deck-index{display:none}
   .sec-head{grid-template-columns:1fr}
   .sec-note{text-align:left}
   .hero{padding-top:96px}
@@ -321,7 +386,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   .wrap{padding:0 16px}
   section{padding:44px 0 14px}
   .card{padding:18px}
-  .skills-grid,.stack-grid,.std-grid,.backup-grid,.trades,.inv-grid,.contact-cols,#about-details{grid-template-columns:1fr}
+  .skills-grid,.stack-grid,.trades,.inv-grid,.contact-cols,#about-details,.models,.rup-milestones{grid-template-columns:1fr}
+  .deck{--ox:6px;--oy:6px}
+  .deck-card{padding:18px}
+  .rup-head,.rup-row{grid-template-columns:96px 1fr;gap:8px}
+  .rup-row .lbl,.rup-phases-bar{font-size:11px}
   .soft-grid{grid-template-columns:repeat(3,1fr)}
   .lang-grid{grid-template-columns:repeat(4,1fr);gap:4px}
   .row{grid-template-columns:40px 1fr}
@@ -340,9 +409,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <a href="#inicio" class="brand">Rodolfo Martínez</a>
     <div class="nav-links" id="nav-links">
       <a href="#inicio">Inicio</a>
-      <a href="#metodo">Método</a>
       <a href="#habilidades">Habilidades</a>
-      <a href="#proyectos">Proyectos</a>
+      <a href="#destacados">Proyectos</a>
+      <a href="#metodo">Método</a>
       <a href="#trayectoria">Trayectoria</a>
       <a href="#sobre-mi">Sobre mí</a>
       <a href="#contacto">Contacto</a>
@@ -351,7 +420,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   </div>
 </nav>
 <div class="mobile-panel" id="mobile-panel">
-  <a href="#inicio">Inicio</a><a href="#metodo">Método</a><a href="#habilidades">Habilidades</a><a href="#proyectos">Proyectos</a><a href="#trayectoria">Trayectoria</a><a href="#sobre-mi">Sobre mí</a><a href="#contacto">Contacto</a>
+  <a href="#inicio">Inicio</a><a href="#habilidades">Habilidades</a><a href="#destacados">Proyectos</a><a href="#metodo">Método</a><a href="#trayectoria">Trayectoria</a><a href="#sobre-mi">Sobre mí</a><a href="#contacto">Contacto</a>
 </div>
 
 <main>
@@ -369,12 +438,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
           <span>Desarrollador Móvil</span>
           <span>Modelador 3D</span>
           <span>Ingeniero de Backend</span>
-          <span>Automatización con IA</span>
+          <span>Desarrollador de IA</span>
         </span>
       </div>
-      <p class="lead">Desarrollo sistemas completos de principio a fin: <strong>APIs REST con Python y FastAPI</strong>, bases de datos <strong>PostgreSQL</strong>, apps móviles con <strong>Expo / React Native</strong>, paneles web con <strong>Next.js</strong> y procesos de <strong>IA local</strong>. Trabajo por fases, con control de versiones, migraciones, pruebas automáticas y CI/CD, desplegando en Google Cloud.</p>
+      <p class="lead">Desarrollo sistemas completos de principio a fin y entreno <strong>modelos de IA propios</strong>: redes neuronales para pronóstico y clasificación, asistentes con búsqueda semántica, <strong>APIs REST con Python y FastAPI</strong>, bases de datos <strong>PostgreSQL</strong>, apps móviles con <strong>Expo / React Native</strong> y paneles web con <strong>Next.js</strong>. Trabajo con RUP, control de versiones, migraciones, pruebas automáticas y CI/CD.</p>
       <div class="hero-actions">
-        <a href="#habilidades" class="btn primary">Ver habilidades <i class="fas fa-arrow-down" style="font-size:11px"></i></a>
+        <a href="#destacados" class="btn primary">Ver proyectos <i class="fas fa-arrow-down" style="font-size:11px"></i></a>
         <button class="btn" onclick="openCV()"><i class="fas fa-file-lines"></i> Ver CV</button>
         <div class="socials">
           <a class="icon-btn" href="https://github.com/rolfiman45" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
@@ -399,142 +468,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
           <div class="lang" style="--ld:720ms"><img class="inv" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/bash/bash-original.svg" alt="">Bash</div>
           <div class="lang" style="--ld:800ms"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/docker/docker-original.svg" alt="">Docker</div>
           <div class="lang" style="--ld:880ms"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/html5/html5-original.svg" alt="">HTML / CSS</div>
+          <div class="lang" style="--ld:960ms"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/pytorch/pytorch-original.svg" alt="">PyTorch</div>
+          <div class="lang" style="--ld:1040ms"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/scikitlearn/scikitlearn-original.svg" alt="">scikit-learn</div>
+          <div class="lang" style="--ld:1120ms"><img src="https://cdn.simpleicons.org/pandas/ffffff" alt="">pandas</div>
+          <div class="lang" style="--ld:1200ms"><img src="https://cdn.simpleicons.org/expo/ffffff" alt="">Expo</div>
         </div>
       </div>
       <div class="hero-meta">
         <span><i class="fas fa-language"></i>Inglés C1</span>
         <span><i class="fas fa-network-wired"></i>Cisco CCNA v7</span>
         <span><i class="fas fa-location-dot"></i>Toluca, México</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ Método ============ -->
-<section id="metodo">
-  <div class="wrap">
-    <div class="sec-head" data-reveal>
-      <h2>Cómo trabajo</h2>
-      <p class="sec-note">Desarrollo por fases con entregables verificables, respaldos en cada nivel y automatización de lo repetible.</p>
-    </div>
-
-    <div class="method-grid">
-      <div class="card" data-reveal>
-        <div class="card-title"><span class="ico"><i class="fas fa-layer-group"></i></span><h3>Desarrollo por fases</h3></div>
-        <div class="phase-list">
-          <div class="phase"><span class="num">01</span><div><h4>Plan y roadmap versionado</h4><p>Alcance dividido en fases con criterios de terminado; el plan se revisa contra el código y se versiona, sin sobrescribir el original.</p></div></div>
-          <div class="phase"><span class="num">02</span><div><h4>Entorno reproducible</h4><p>Dependencias fijadas, contenedores Docker y una guía de instalación paso a paso para levantar el proyecto en cualquier equipo.</p></div></div>
-          <div class="phase"><span class="num">03</span><div><h4>Iteraciones con entregable</h4><p>Cada fase termina en algo funcional y probado de extremo a extremo, respaldado con un commit estable.</p></div></div>
-          <div class="phase"><span class="num">04</span><div><h4>Pruebas e integración continua</h4><p>Lint, tipado y pruebas automáticas en cada push y pull request antes de integrar.</p></div></div>
-          <div class="phase"><span class="num">05</span><div><h4>Checklist de pre-producción</h4><p>Revisión auditada de secretos, CORS, límites de peticiones, almacenamiento y respaldos.</p></div></div>
-          <div class="phase"><span class="num">06</span><div><h4>Despliegue y operación</h4><p>Despliegue en contenedores, smoke tests, respaldos programados y medición de rendimiento.</p></div></div>
-        </div>
-      </div>
-
-      <div class="card" data-reveal style="--d:150ms">
-        <div class="card-title"><span class="ico"><i class="fab fa-github"></i></span><h3>Flujos con GitHub Actions</h3></div>
-        <div class="wf">
-          <div class="wf-head"><h4><i class="fas fa-server"></i> CI de backend</h4><span class="trigger">push · pull_request</span></div>
-          <div class="steps"><span style="--sd:0ms">Python 3.12</span><span style="--sd:200ms">PostgreSQL service</span><span style="--sd:400ms">alembic upgrade head</span><span style="--sd:600ms">ruff</span><span style="--sd:800ms">mypy</span><span style="--sd:1000ms">pytest</span></div>
-          <div class="progress"><i style="--pd:200ms"></i></div>
-        </div>
-        <div class="wf">
-          <div class="wf-head"><h4><i class="fas fa-window-maximize"></i> CI de frontend</h4><span class="trigger">monorepo · turbo</span></div>
-          <div class="steps"><span style="--sd:300ms">Node 20 + caché</span><span style="--sd:500ms">lint</span><span style="--sd:700ms">typecheck</span><span style="--sd:900ms">build</span></div>
-          <div class="progress"><i style="--pd:500ms"></i></div>
-        </div>
-        <div class="wf">
-          <div class="wf-head"><h4><i class="fas fa-clock-rotate-left"></i> Respaldo programado</h4><span class="trigger">cron diario</span></div>
-          <div class="steps"><span style="--sd:600ms">pg_dump</span><span style="--sd:800ms">auth GCP</span><span style="--sd:1000ms">Cloud Storage</span></div>
-          <div class="progress"><i style="--pd:800ms"></i></div>
-        </div>
-        <div class="wf">
-          <div class="wf-head"><h4><i class="fas fa-vial-circle-check"></i> Pruebas E2E</h4><span class="trigger">push · manual</span></div>
-          <div class="steps"><span style="--sd:900ms">Playwright</span><span style="--sd:1100ms">escritorio + móvil</span><span style="--sd:1300ms">capturas y reporte</span></div>
-          <div class="progress"><i style="--pd:1100ms"></i></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="backup-grid">
-      <div class="card backup" data-reveal>
-        <h3><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/git/git-original.svg" alt=""> Respaldo con Git</h3>
-        <ul class="list">
-          <li>Un commit por cada estado estable y verificado.</li>
-          <li>CI en cada push y pull request antes de integrar.</li>
-          <li>Secretos y datos locales fuera del repositorio con <code>.gitignore</code>.</li>
-        </ul>
-      </div>
-      <div class="card backup" data-reveal style="--d:120ms">
-        <h3><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/sqlalchemy/sqlalchemy-original.svg" alt="" class="inv"> Migraciones con Alembic</h3>
-        <ul class="list">
-          <li>Cada cambio de esquema es una migración versionada y reversible.</li>
-          <li>CI aplica <code>upgrade head</code> sobre una base limpia.</li>
-          <li>Correcciones de datos también versionadas como migraciones.</li>
-        </ul>
-      </div>
-      <div class="card backup" data-reveal style="--d:240ms">
-        <h3><i class="fas fa-database"></i> Respaldo de datos</h3>
-        <ul class="list">
-          <li><code>pg_dump</code> diario automatizado hacia Cloud Storage.</li>
-          <li>Cuenta de servicio con mínimo privilegio: escribe respaldos nuevos, no puede leer ni borrar los anteriores.</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="std-grid">
-      <div class="card std" data-reveal>
-        <h3><i class="fas fa-sitemap"></i> Arquitectura y código</h3>
-        <ul class="list">
-          <li>API REST en capas: routers, esquemas, servicios y modelos.</li>
-          <li>Validación de entrada con Pydantic y tipado estricto en TypeScript.</li>
-          <li>Monorepo con paquetes compartidos: design system y cliente de API.</li>
-          <li>Contratos de datos explícitos entre etapas de un pipeline.</li>
-        </ul>
-      </div>
-      <div class="card std" data-reveal style="--d:100ms">
-        <h3><i class="fas fa-shield-halved"></i> Seguridad (OWASP)</h3>
-        <ul class="list">
-          <li>Contraseñas con bcrypt; JWT con sesiones de refresco por dispositivo.</li>
-          <li>CORS restringido, rate limiting y validación de firma en webhooks.</li>
-          <li>Tokens anti-replay, contenedores sin root y mínimo privilegio en IAM.</li>
-          <li>Secretos solo en variables de entorno y GitHub Secrets.</li>
-        </ul>
-      </div>
-      <div class="card std" data-reveal style="--d:200ms">
-        <h3><i class="fas fa-vial"></i> Calidad y pruebas</h3>
-        <ul class="list">
-          <li>Pruebas unitarias y de integración con pytest sobre una base de datos real.</li>
-          <li>Pruebas sin red con dobles de prueba para APIs externas.</li>
-          <li>E2E con Playwright, carga con Locust y smoke tests tras el despliegue.</li>
-          <li>Lint y tipado (ruff, ESLint, mypy, tsc) como requisito para integrar.</li>
-        </ul>
-      </div>
-      <div class="card std" data-reveal>
-        <h3><i class="fas fa-rotate"></i> Confiabilidad</h3>
-        <ul class="list">
-          <li>Webhooks idempotentes: un evento repetido no se procesa dos veces.</li>
-          <li>Reintentos con backoff exponencial y control de cuotas de APIs.</li>
-          <li>Escrituras atómicas y procesos reanudables.</li>
-          <li>Rutas de respaldo automáticas: GPU → CPU y NVENC → x264.</li>
-        </ul>
-      </div>
-      <div class="card std" data-reveal style="--d:100ms">
-        <h3><i class="fas fa-sliders"></i> Configuración y entornos</h3>
-        <ul class="list">
-          <li>Configuración por entorno (Twelve-Factor) con plantillas <code>.env.example</code>.</li>
-          <li>Entornos separados: desarrollo, preview y producción.</li>
-          <li>Dependencias fijadas e imágenes de producción sin herramientas de desarrollo.</li>
-        </ul>
-      </div>
-      <div class="card std" data-reveal style="--d:200ms">
-        <h3><i class="fas fa-book"></i> Documentación y privacidad</h3>
-        <ul class="list">
-          <li>Guías de instalación reproducibles y estado del proyecto actualizado.</li>
-          <li>Decisiones técnicas respaldadas por mediciones.</li>
-          <li>Privacidad por diseño: inventario de datos y eliminación de cuenta por el usuario.</li>
-          <li>Accesibilidad: respeto a la preferencia de movimiento reducido.</li>
-        </ul>
+        <span><i class="fas fa-briefcase"></i>Disponible para trabajar en CDMX</span>
       </div>
     </div>
   </div>
@@ -545,7 +489,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div class="wrap">
     <div class="sec-head" data-reveal>
       <h2>Tecnologías y dominio</h2>
-      <p class="sec-note">Nivel autoevaluado por área y, debajo, las herramientas que he aplicado en desarrollo real.</p>
+      <p class="sec-note">Nivel autoevaluado por área y, debajo, las herramientas que he aplicado en proyectos reales.</p>
     </div>
     <div class="skills-grid">
       <div class="card" data-reveal>
@@ -587,27 +531,47 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <div class="lt"><i class="fas fa-satellite-dish"></i>Webhooks</div>
         <div class="lt"><img src="https://cdn.simpleicons.org/openapiinitiative" alt="">REST / OpenAPI</div>
       </div></div>
-      <div class="card" data-reveal style="--d:100ms"><h3><i class="fas fa-brain"></i> IA y multimedia</h3><div class="logo-grid">
+      <div class="card" data-reveal style="--d:100ms"><h3><i class="fas fa-chart-line"></i> Machine learning</h3><div class="logo-grid">
+        <div class="lt"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/pytorch/pytorch-original.svg" alt="">PyTorch</div>
+        <div class="lt"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/scikitlearn/scikitlearn-original.svg" alt="">scikit-learn</div>
+        <div class="lt"><i class="fas fa-tree"></i>XGBoost</div>
+        <div class="lt"><img src="https://cdn.simpleicons.org/pandas/ffffff" alt="">pandas</div>
+        <div class="lt"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/numpy/numpy-original.svg" alt="">NumPy</div>
+        <div class="lt"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/jupyter/jupyter-original.svg" alt="">Jupyter</div>
+        <div class="lt"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/matplotlib/matplotlib-original.svg" alt="">Matplotlib</div>
+        <div class="lt"><i class="fas fa-chart-area"></i>Seaborn</div>
+      </div></div>
+      <div class="card" data-reveal style="--d:200ms"><h3><i class="fas fa-brain"></i> IA generativa y multimedia</h3><div class="logo-grid">
         <div class="lt"><img src="https://cdn.simpleicons.org/ollama/ffffff" alt="">Ollama</div>
-        <div class="lt"><img src="https://cdn.simpleicons.org/meta" alt="">Llama 3.1</div>
+        <div class="lt"><img src="https://cdn.simpleicons.org/modelcontextprotocol/ffffff" alt="">MCP</div>
+        <div class="lt"><i class="fas fa-magnifying-glass-chart"></i>RAG</div>
         <div class="lt"><i class="fas fa-wave-square"></i>Whisper</div>
         <div class="lt"><img src="https://cdn.simpleicons.org/mediapipe" alt="">MediaPipe</div>
         <div class="lt"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/opencv/opencv-original.svg" alt="">OpenCV</div>
         <div class="lt"><img src="https://cdn.simpleicons.org/ffmpeg" alt="">FFmpeg</div>
         <div class="lt"><img src="https://cdn.simpleicons.org/nvidia" alt="">CUDA</div>
-        <div class="lt"><i class="fas fa-vector-square"></i>Búsqueda vectorial</div>
       </div></div>
-      <div class="card" data-reveal style="--d:200ms"><h3><i class="fas fa-cloud"></i> Cloud y DevOps</h3><div class="logo-grid">
+      <div class="card" data-reveal><h3><i class="fas fa-mobile-screen"></i> Frontend y móvil</h3><div class="logo-grid">
+        <div class="lt"><img src="https://cdn.simpleicons.org/expo/ffffff" alt="">Expo Router</div>
+        <div class="lt"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/react/react-original.svg" alt="">React Native</div>
+        <div class="lt"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/nextjs/nextjs-original.svg" alt="" class="inv">Next.js</div>
+        <div class="lt"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/typescript/typescript-original.svg" alt="">TypeScript</div>
+        <div class="lt"><i class="fas fa-wand-magic-sparkles"></i>Reanimated</div>
+        <div class="lt"><i class="fas fa-chart-column"></i>Victory Native</div>
+        <div class="lt"><img src="https://cdn.simpleicons.org/turborepo/ffffff" alt="">Turborepo</div>
+        <div class="lt"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/eslint/eslint-original.svg" alt="">ESLint</div>
+      </div></div>
+      <div class="card" data-reveal style="--d:100ms"><h3><i class="fas fa-cloud"></i> Cloud y DevOps</h3><div class="logo-grid">
         <div class="lt"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/googlecloud/googlecloud-original.svg" alt="">Cloud Run</div>
         <div class="lt"><img src="https://cdn.simpleicons.org/googlecloudstorage" alt="">Cloud Storage</div>
         <div class="lt"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/docker/docker-original.svg" alt="">Docker</div>
         <div class="lt"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/githubactions/githubactions-original.svg" alt="">GitHub Actions</div>
-        <div class="lt"><img src="https://cdn.simpleicons.org/turborepo" alt="">Turborepo</div>
         <div class="lt"><img src="https://cdn.simpleicons.org/neon" alt="">Neon</div>
+        <div class="lt"><img src="https://cdn.simpleicons.org/uv" alt="">uv</div>
         <div class="lt"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/linux/linux-original.svg" alt="">Linux / WSL2</div>
-        <div class="lt"><img src="https://cdn.simpleicons.org/expo/ffffff" alt="">EAS Build</div>
+        <div class="lt"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/playwright/playwright-original.svg" alt="">Playwright</div>
       </div></div>
-      <div class="card" data-reveal style="--d:300ms"><h3><i class="fas fa-plug"></i> Integraciones</h3><div class="logo-grid">
+      <div class="card" data-reveal style="--d:200ms"><h3><i class="fas fa-plug"></i> Integraciones</h3><div class="logo-grid">
         <div class="lt"><img src="https://cdn.simpleicons.org/google" alt="">Google Sign-In</div>
         <div class="lt"><img src="https://cdn.simpleicons.org/apple/ffffff" alt="">Sign in with Apple</div>
         <div class="lt"><img src="https://cdn.simpleicons.org/resend/ffffff" alt="">Resend</div>
@@ -615,6 +579,43 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <div class="lt"><img src="https://cdn.simpleicons.org/tiktok/ffffff" alt="">TikTok API</div>
         <div class="lt"><img src="https://cdn.simpleicons.org/instagram" alt="">Instagram Graph API</div>
       </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Proyectos destacados ============ -->
+<section id="destacados">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <h2>Proyectos destacados</h2>
+      <p class="sec-note">Sistemas completos: de los datos y el modelo hasta la aplicación que los usa.</p>
+    </div>
+    <div class="feat-grid">
+      <article class="card feat" data-reveal>
+        <div class="card-title"><span class="ico"><i class="fas fa-chart-line"></i></span><h3>Predictive<span class="sub">Inventario predictivo con modelos de IA propios</span></h3></div>
+        <p>Sistema de apoyo a decisiones que anticipa quiebres de stock, pronostica la demanda y recomienda cuánto reordenar. Los tres modelos se diseñaron y entrenaron desde cero con el historial de ventas.</p>
+        <div class="pipe"><span>Historial</span><span>Exploración</span><span>Variables</span><span>Entrenamiento</span><span>API</span><span>App móvil</span></div>
+        <div class="models">
+          <div class="model"><h4><i class="fas fa-triangle-exclamation"></i> Riesgo de quiebre</h4><p>Red neuronal densa con 39 variables, normalización por lotes, dropout, pérdida ponderada para clases desbalanceadas y paro temprano.</p></div>
+          <div class="model"><h4><i class="fas fa-wave-square"></i> Demanda</h4><p>Red recurrente LSTM de dos capas que lee ventanas de 30 días de ventas.</p></div>
+          <div class="model"><h4><i class="fas fa-boxes-stacked"></i> Reorden</h4><p>Gradient boosting sobre árboles que estima la cantidad a pedir por producto.</p></div>
+        </div>
+        <p class="note">Variables derivadas: rezagos de 7, 14 y 30 días, medias móviles, días de cobertura de inventario y codificación de categoría, región, temporada y clima. Modelos serializados y servidos por la API con sus escaladores y metadatos.</p>
+        <div class="tech"><div class="lt"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/pytorch/pytorch-original.svg" alt="">PyTorch</div><div class="lt"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/scikitlearn/scikitlearn-original.svg" alt="">scikit-learn</div><div class="lt"><i class="fas fa-tree"></i>XGBoost</div><div class="lt"><img src="https://cdn.simpleicons.org/pandas/ffffff" alt="">pandas</div><div class="lt"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/jupyter/jupyter-original.svg" alt="">Jupyter</div><div class="lt"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/fastapi/fastapi-original.svg" alt="">FastAPI</div><div class="lt"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/postgresql/postgresql-original.svg" alt="">PostgreSQL</div><div class="lt"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/docker/docker-original.svg" alt="">Docker</div><div class="lt"><img src="https://cdn.simpleicons.org/expo/ffffff" alt="">Expo</div></div>
+      </article>
+      <article class="card feat" data-reveal style="--d:150ms">
+        <div class="card-title"><span class="ico"><i class="fas fa-scale-balanced"></i></span><h3>Agent Legal<span class="sub">Asistente legal con IA y búsqueda aumentada</span></h3></div>
+        <p>Responde consultas sobre códigos fiscales federales y estatales, cita los artículos exactos y abre el documento original en la página correspondiente.</p>
+        <div class="pipe"><span>PDF</span><span>Artículos</span><span>Embeddings</span><span>Búsqueda</span><span>Respuesta</span></div>
+        <ul class="list">
+          <li>Ingesta que extrae el texto, lo divide por artículo y conserva la página de origen.</li>
+          <li>Dos rutas de búsqueda: filtro exacto cuando se cita un artículo y similitud semántica para preguntas abiertas.</li>
+          <li>Los endpoints de la API también se exponen como herramientas para otros agentes de IA.</li>
+          <li>Modelos locales detrás de interfaces intercambiables; migración planeada a búsqueda híbrida (vectorial y de texto completo) sobre Postgres.</li>
+          <li>Monorepo con la web y la API, historial de conversaciones y visor de referencias.</li>
+        </ul>
+        <div class="tech"><div class="lt"><img src="https://cdn.simpleicons.org/ollama/ffffff" alt="">Ollama</div><div class="lt"><i class="fas fa-circle-nodes"></i>ChromaDB</div><div class="lt"><img src="https://cdn.simpleicons.org/modelcontextprotocol/ffffff" alt="">MCP</div><div class="lt"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/fastapi/fastapi-original.svg" alt="">FastAPI</div><div class="lt"><i class="fas fa-file-pdf"></i>PyMuPDF</div><div class="lt"><img src="https://cdn.simpleicons.org/expo/ffffff" alt="">Expo</div><div class="lt"><img src="https://cdn.simpleicons.org/turborepo/ffffff" alt="">Turborepo</div><div class="lt"><img src="https://cdn.simpleicons.org/uv" alt="">uv</div></div>
+      </article>
     </div>
   </div>
 </section>
@@ -663,6 +664,165 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <div class="sub-title">Componentes</div>
         <div class="chips"><span class="chip">Arduino</span><span class="chip">Módulo inalámbrico</span><span class="chip">Puente H</span><span class="chip">Motores DC</span><span class="chip">Chasis personalizado</span></div>
       </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Método ============ -->
+<section id="metodo">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <h2>Cómo trabajo</h2>
+      <p class="sec-note">Proceso Unificado Racional: iterativo, guiado por casos de uso y centrado en la arquitectura, con respaldos y automatización en cada fase.</p>
+    </div>
+
+    <div class="method-grid">
+      <div class="card rup" data-reveal>
+        <div class="card-title"><span class="ico"><i class="fas fa-diagram-project"></i></span><h3>Metodología RUP</h3></div>
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="rupFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fa3ff" stop-opacity=".55"/><stop offset="1" stop-color="#7fa3ff" stop-opacity=".06"/></linearGradient></defs></svg>
+        <div class="rup-head"><span></span><div class="rup-phases-bar"><span>Inicio</span><span>Elaboración</span><span>Construcción</span><span>Transición</span></div></div>
+        <div class="rup-chart" role="img" aria-label="Esfuerzo de cada disciplina a lo largo de las cuatro fases de RUP">
+          <div class="rup-row"><span class="lbl">Modelado de negocio</span><div class="lane" data-hump=".3,.9,.7,.45,.25,.15,.1,.08,.06,.05,.05" style="--sd:0ms"><i></i><i></i><i></i><i></i></div></div>
+          <div class="rup-row"><span class="lbl">Requisitos</span><div class="lane" data-hump=".2,.75,.95,.85,.5,.35,.25,.15,.1,.08,.05" style="--sd:140ms"><i></i><i></i><i></i><i></i></div></div>
+          <div class="rup-row"><span class="lbl">Análisis y diseño</span><div class="lane" data-hump=".05,.3,.6,.95,.8,.55,.4,.3,.15,.1,.05" style="--sd:280ms"><i></i><i></i><i></i><i></i></div></div>
+          <div class="rup-row"><span class="lbl">Implementación</span><div class="lane" data-hump=".02,.08,.2,.45,.75,.95,.9,.85,.5,.3,.15" style="--sd:420ms"><i></i><i></i><i></i><i></i></div></div>
+          <div class="rup-row"><span class="lbl">Pruebas</span><div class="lane" data-hump=".05,.12,.2,.35,.55,.7,.75,.85,.9,.6,.3" style="--sd:560ms"><i></i><i></i><i></i><i></i></div></div>
+          <div class="rup-row"><span class="lbl">Despliegue</span><div class="lane" data-hump="0,.02,.05,.08,.12,.2,.3,.45,.75,.95,.7" style="--sd:700ms"><i></i><i></i><i></i><i></i></div></div>
+          <div class="rup-row"><span class="lbl">Configuración y cambios</span><div class="lane" data-hump=".1,.15,.25,.35,.45,.55,.6,.6,.6,.55,.5" style="--sd:840ms"><i></i><i></i><i></i><i></i></div></div>
+        </div>
+        <div class="rup-head"><span></span><div class="rup-iters"><span>I1</span><span><b style="font-weight:400">E1</b><b style="font-weight:400">E2</b></span><span><b style="font-weight:400">C1</b><b style="font-weight:400">C2</b><b style="font-weight:400">C3</b></span><span>T1</span></div></div>
+        <div class="rup-milestones">
+          <div><h4><span>01</span> Inicio</h4><p>Visión, alcance, casos de uso principales y riesgos. Cierra con objetivos acordados.</p></div>
+          <div><h4><span>02</span> Elaboración</h4><p>Arquitectura base, modelo de datos y entorno reproducible. Cierra con una arquitectura estable.</p></div>
+          <div><h4><span>03</span> Construcción</h4><p>Iteraciones cortas, cada una con un entregable probado y un commit estable. Cierra con capacidad operativa.</p></div>
+          <div><h4><span>04</span> Transición</h4><p>Checklist de pre-producción, despliegue, smoke tests y respaldos programados. Cierra con la liberación.</p></div>
+        </div>
+      </div>
+
+      <div class="card flows" data-reveal style="--d:150ms">
+        <div class="card-title"><span class="ico"><i class="fab fa-github"></i></span><h3>Flujos con GitHub Actions</h3><span class="wf-logos" style="margin-left:auto"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/githubactions/githubactions-original.svg" alt=""><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/docker/docker-original.svg" alt=""><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/googlecloud/googlecloud-original.svg" alt=""></span></div>
+        <div class="wf">
+          <div class="wf-head"><h4><i class="fas fa-server"></i> CI de backend</h4><span class="trigger">push · pull_request</span></div>
+          <div class="steps"><span style="--sd:0ms"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/python/python-original.svg" alt="">Python 3.12</span><span style="--sd:200ms"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/postgresql/postgresql-original.svg" alt="">PostgreSQL service</span><span style="--sd:400ms"><i class="fas fa-code-branch"></i>alembic upgrade head</span><span style="--sd:600ms"><img src="https://cdn.simpleicons.org/ruff" alt="">ruff</span><span style="--sd:800ms"><i class="fas fa-check-double"></i>mypy</span><span style="--sd:1000ms"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/pytest/pytest-original.svg" alt="">pytest</span></div>
+          <div class="progress"><i style="--pd:200ms"></i></div>
+        </div>
+        <div class="wf">
+          <div class="wf-head"><h4><i class="fas fa-window-maximize"></i> CI de frontend</h4><span class="trigger">monorepo · turbo</span></div>
+          <div class="steps"><span style="--sd:300ms"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/nodejs/nodejs-original.svg" alt="">Node 20 + caché</span><span style="--sd:500ms"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/eslint/eslint-original.svg" alt="">lint</span><span style="--sd:700ms"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/typescript/typescript-original.svg" alt="">typecheck</span><span style="--sd:900ms"><img src="https://cdn.simpleicons.org/turborepo/ffffff" alt="">build</span></div>
+          <div class="progress"><i style="--pd:500ms"></i></div>
+        </div>
+        <div class="wf">
+          <div class="wf-head"><h4><i class="fas fa-clock-rotate-left"></i> Respaldo programado</h4><span class="trigger">cron diario</span></div>
+          <div class="steps"><span style="--sd:600ms"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/postgresql/postgresql-original.svg" alt="">pg_dump</span><span style="--sd:800ms"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/googlecloud/googlecloud-original.svg" alt="">auth GCP</span><span style="--sd:1000ms"><img src="https://cdn.simpleicons.org/googlecloudstorage" alt="">Cloud Storage</span></div>
+          <div class="progress"><i style="--pd:800ms"></i></div>
+        </div>
+        <div class="wf">
+          <div class="wf-head"><h4><i class="fas fa-vial-circle-check"></i> Pruebas E2E</h4><span class="trigger">push · manual</span></div>
+          <div class="steps"><span style="--sd:900ms"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/playwright/playwright-original.svg" alt="">Playwright</span><span style="--sd:1100ms"><i class="fas fa-display"></i>escritorio + móvil</span><span style="--sd:1300ms"><i class="fas fa-images"></i>capturas y reporte</span></div>
+          <div class="progress"><i style="--pd:1100ms"></i></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="deck-wrap" data-reveal>
+      <div class="deck-side">
+        <h3>Estándares y respaldos</h3>
+        <p>Prácticas que aplico en cada iteración.</p>
+        <div class="deck-index" id="deck-index">
+          <button type="button" data-i="0"><span>01</span>Respaldo con Git</button>
+          <button type="button" data-i="1"><span>02</span>Migraciones con Alembic</button>
+          <button type="button" data-i="2"><span>03</span>Respaldo de datos</button>
+          <button type="button" data-i="3"><span>04</span>Arquitectura y código</button>
+          <button type="button" data-i="4"><span>05</span>Seguridad (OWASP)</button>
+          <button type="button" data-i="5"><span>06</span>Calidad y pruebas</button>
+          <button type="button" data-i="6"><span>07</span>Confiabilidad</button>
+          <button type="button" data-i="7"><span>08</span>Configuración y entornos</button>
+          <button type="button" data-i="8"><span>09</span>Documentación y privacidad</button>
+        </div>
+        <div class="deck-ctrl">
+          <button class="icon-btn" id="deck-prev" aria-label="Anterior"><i class="fas fa-arrow-left"></i></button>
+          <span class="count" id="deck-count">1 / 9</span>
+          <button class="icon-btn" id="deck-next" aria-label="Siguiente"><i class="fas fa-arrow-right"></i></button>
+        </div>
+      </div>
+      <div class="deck" id="deck" tabindex="0" aria-roledescription="carrusel" aria-label="Estándares y respaldos">
+        <article class="deck-card" style="--d:0">
+          <h3><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/git/git-original.svg" alt=""> Respaldo con Git<span class="kind">Respaldo</span></h3>
+        <ul class="list">
+          <li>Un commit por cada estado estable y verificado.</li>
+          <li>CI en cada push y pull request antes de integrar.</li>
+          <li>Secretos y datos locales fuera del repositorio con <code>.gitignore</code>.</li>
+        </ul>
+        </article>
+        <article class="deck-card" style="--d:8">
+          <h3><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/sqlalchemy/sqlalchemy-original.svg" alt="" class="inv"> Migraciones con Alembic<span class="kind">Respaldo</span></h3>
+        <ul class="list">
+          <li>Cada cambio de esquema es una migración versionada y reversible.</li>
+          <li>CI aplica <code>upgrade head</code> sobre una base limpia.</li>
+          <li>Correcciones de datos también versionadas como migraciones.</li>
+        </ul>
+        </article>
+        <article class="deck-card" style="--d:7">
+          <h3><i class="fas fa-database"></i> Respaldo de datos<span class="kind">Respaldo</span></h3>
+        <ul class="list">
+          <li><code>pg_dump</code> diario automatizado hacia Cloud Storage.</li>
+          <li>Cuenta de servicio con mínimo privilegio: escribe respaldos nuevos, no puede leer ni borrar los anteriores.</li>
+        </ul>
+        </article>
+        <article class="deck-card" style="--d:6">
+          <h3><i class="fas fa-sitemap"></i> Arquitectura y código<span class="kind">Estándar</span></h3>
+        <ul class="list">
+          <li>API REST en capas: routers, esquemas, servicios y modelos.</li>
+          <li>Validación de entrada con Pydantic y tipado estricto en TypeScript.</li>
+          <li>Monorepo con paquetes compartidos: design system y cliente de API.</li>
+          <li>Contratos de datos explícitos entre etapas de un pipeline.</li>
+        </ul>
+        </article>
+        <article class="deck-card" style="--d:5">
+          <h3><i class="fas fa-shield-halved"></i> Seguridad (OWASP)<span class="kind">Estándar</span></h3>
+        <ul class="list">
+          <li>Contraseñas con bcrypt; JWT con sesiones de refresco por dispositivo.</li>
+          <li>CORS restringido, rate limiting y validación de firma en webhooks.</li>
+          <li>Tokens anti-replay, contenedores sin root y mínimo privilegio en IAM.</li>
+          <li>Secretos solo en variables de entorno y GitHub Secrets.</li>
+        </ul>
+        </article>
+        <article class="deck-card" style="--d:4">
+          <h3><i class="fas fa-vial"></i> Calidad y pruebas<span class="kind">Estándar</span></h3>
+        <ul class="list">
+          <li>Pruebas unitarias y de integración con pytest sobre una base de datos real.</li>
+          <li>Pruebas sin red con dobles de prueba para APIs externas.</li>
+          <li>E2E con Playwright, carga con Locust y smoke tests tras el despliegue.</li>
+          <li>Lint y tipado (ruff, ESLint, mypy, tsc) como requisito para integrar.</li>
+        </ul>
+        </article>
+        <article class="deck-card" style="--d:3">
+          <h3><i class="fas fa-rotate"></i> Confiabilidad<span class="kind">Estándar</span></h3>
+        <ul class="list">
+          <li>Webhooks idempotentes: un evento repetido no se procesa dos veces.</li>
+          <li>Reintentos con backoff exponencial y control de cuotas de APIs.</li>
+          <li>Escrituras atómicas y procesos reanudables.</li>
+          <li>Rutas de respaldo automáticas: GPU → CPU y NVENC → x264.</li>
+        </ul>
+        </article>
+        <article class="deck-card" style="--d:2">
+          <h3><i class="fas fa-sliders"></i> Configuración y entornos<span class="kind">Estándar</span></h3>
+        <ul class="list">
+          <li>Configuración por entorno (Twelve-Factor) con plantillas <code>.env.example</code>.</li>
+          <li>Entornos separados: desarrollo, preview y producción.</li>
+          <li>Dependencias fijadas e imágenes de producción sin herramientas de desarrollo.</li>
+        </ul>
+        </article>
+        <article class="deck-card" style="--d:1">
+          <h3><i class="fas fa-book"></i> Documentación y privacidad<span class="kind">Estándar</span></h3>
+        <ul class="list">
+          <li>Guías de instalación reproducibles y estado del proyecto actualizado.</li>
+          <li>Decisiones técnicas respaldadas por mediciones.</li>
+          <li>Privacidad por diseño: inventario de datos y eliminación de cuenta por el usuario.</li>
+          <li>Accesibilidad: respeto a la preferencia de movimiento reducido.</li>
+        </ul>
+        </article>
+      </div>
     </div>
   </div>
 </section>
@@ -793,7 +953,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div class="wrap">
     <div class="sec-head" data-reveal>
       <h2>Trabajemos juntos</h2>
-      <p class="sec-note">Disponible para proyectos independientes y posiciones profesionales.</p>
+      <p class="sec-note">Disponible para posiciones profesionales en CDMX y para proyectos independientes.</p>
     </div>
     <div class="contact-grid">
       <div class="card" data-reveal>
@@ -805,6 +965,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
               <a href="tel:+527205507936"><i class="fas fa-phone"></i> +52 720 550 7936</a>
               <a href="https://wa.me/5217205507936" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> WhatsApp</a>
               <div><i class="fas fa-location-dot"></i> Toluca, Estado de México</div>
+              <div><i class="fas fa-briefcase"></i> Disponible para trabajar en CDMX</div>
             </div>
           </div>
           <div>
@@ -949,6 +1110,54 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     kick();
   }
 
+  /* ---------- RUP: curva de esfuerzo de cada disciplina por fase ---------- */
+  const XS = [0, 7, 14, 25, 36, 48, 59, 70, 82, 91, 100];   // límites de fase: 14 · 36 · 82
+  $$('[data-hump]').forEach(lane => {
+    const pts = lane.dataset.hump.split(',').map((v, i) => [XS[i], 20 - parseFloat(v) * 19]);
+    let d = `M0 20 L${pts[0][0]} ${pts[0][1]}`;
+    for (let i = 0; i < pts.length - 1; i++) {               // Catmull-Rom → Bézier
+      const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+      d += ` C${p1[0] + (p2[0] - p0[0]) / 6} ${p1[1] + (p2[1] - p0[1]) / 6} ${p2[0] - (p3[0] - p1[0]) / 6} ${p2[1] - (p3[1] - p1[1]) / 6} ${p2[0]} ${p2[1]}`;
+    }
+    lane.insertAdjacentHTML('beforeend', `<svg viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><path d="${d} L100 20 Z" style="--sd:${lane.style.getPropertyValue('--sd')}"/></svg>`);
+  });
+
+  /* ---------- Estándares y respaldos: pila en ciclo ----------
+     Detrás de la tarjeta activa se asoman las anteriores, así que detrás de la primera aparece la última.
+     "Anterior" trae al frente la que está justo detrás; "Siguiente" trae la del fondo. */
+  const deck = $('#deck'), dcards = $$('.deck-card', deck), dn = dcards.length;
+  const dIndex = $$('#deck-index button');
+  let di = 0;
+  const deckLayout = () => {
+    dcards.forEach((c, k) => {
+      const depth = (di - k + dn) % dn;
+      c.style.setProperty('--d', depth);
+      c.classList.toggle('front', depth === 0);
+      c.setAttribute('aria-hidden', depth !== 0);
+      c.inert = depth !== 0;
+    });
+    dIndex.forEach((b, k) => b.classList.toggle('active', k === di));
+    $('#deck-count').textContent = `${di + 1} / ${dn}`;
+  };
+  const deckSize = () => {
+    const oy = parseFloat(getComputedStyle(deck).getPropertyValue('--oy')) || 9;
+    dcards.forEach(c => { c.style.height = 'auto'; });
+    const h = Math.max(...dcards.map(c => c.offsetHeight));
+    dcards.forEach(c => { c.style.height = h + 'px'; });
+    deck.style.height = (h + oy * 8) + 'px';
+  };
+  const deckGo = i => { di = (i + dn) % dn; deckLayout(); };
+  $('#deck-prev').addEventListener('click', () => deckGo(di - 1));
+  $('#deck-next').addEventListener('click', () => deckGo(di + 1));
+  dIndex.forEach((b, k) => b.addEventListener('click', () => deckGo(k)));
+  deck.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') deckGo(di - 1); if (e.key === 'ArrowRight') deckGo(di + 1); });
+  let sx = null;
+  deck.addEventListener('pointerdown', e => { sx = e.clientX; });
+  deck.addEventListener('pointerup', e => { if (sx !== null && Math.abs(e.clientX - sx) > 40) deckGo(di + (e.clientX < sx ? 1 : -1)); sx = null; });
+  deckLayout(); deckSize();
+  addEventListener('resize', deckSize);
+  document.fonts && document.fonts.ready.then(deckSize);
+
   /* ---------- Luz que sigue al cursor ---------- */
   $$('.card').forEach(c => c.addEventListener('pointermove', e => {
     const r = c.getBoundingClientRect();
@@ -995,7 +1204,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     'ss-umb': { title: 'Servicio Social', meta: 'Universidad Mexiquense del Bicentenario · 2024', pdf: 'pdfss/servumb.pdf', desc: 'Capacitación especializada para adultos mayores en el uso de dispositivos electrónicos.' },
     'tecnico': { title: 'Técnico en Programación', meta: 'CECyTEM Plantel Villa Victoria · 2022', pdf: 'pdfss/titulotec.pdf', desc: 'Formación técnica especializada en desarrollo de software y programación.' },
     'ss-ayu': { title: 'Servicio Social', meta: 'H. Ayuntamiento Constitucional de Villa Victoria · 2019', pdf: 'pdfss/servv.pdf', desc: 'Servicio social en el sector público municipal, Departamento de Desarrollo Social.' },
-    'fullstack': { title: 'Desarrollador Full Stack', meta: 'Freelance · 2022 — Presente', desc: 'Desarrollo de sistemas completos: APIs REST, aplicaciones móviles, paneles web, autenticación, despliegue en la nube, CI/CD y automatización con IA local.', chips: ['Python', 'FastAPI', 'PostgreSQL', 'React Native', 'Next.js', 'TypeScript', 'Google Cloud', 'Docker', 'GitHub Actions', 'PHP'] },
+    'fullstack': { title: 'Desarrollador Full Stack', meta: 'Freelance · 2022 — Presente', desc: 'Desarrollo de sistemas completos: APIs REST, aplicaciones móviles, paneles web, autenticación, despliegue en la nube, CI/CD y automatización con IA local.', chips: ['Python', 'FastAPI', 'PyTorch', 'PostgreSQL', 'React Native', 'Next.js', 'TypeScript', 'Google Cloud', 'Docker', 'GitHub Actions', 'PHP'] },
     'modelador': { title: 'Modelador 3D', meta: 'Pandita Studio · Desarrolladora de videojuegos · 2023 — 2024', desc: 'Creación de modelos y escenarios 3D complejos para diversos proyectos.', chips: ['Blender', 'Assets', 'Animación', 'Renderizado'] },
     'cv': { title: 'Curriculum Vitae', meta: 'Rodolfo Martínez · Actualizado en 2026', pdf: 'pdfss/CURRICULUM_JOSE_RODOLFO_MARTINEZ_CRUZ.pdf', desc: 'Versión completa de mi experiencia profesional, formación académica y habilidades.' }
   };

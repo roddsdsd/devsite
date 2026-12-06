@@ -68,7 +68,9 @@ test.describe('Portafolio', () => {
 
   test('no se mencionan proyectos privados', async ({ page }) => {
     const html = (await page.content()).toLowerCase();
-    for (const secret of ['clipbot', 'sgg', 'valzem', 'sport club', 'sportsworld', 'gimnasio', 'getsomeflowbro', 'shorts']) {
+    for (const secret of ['clipbot', 'sgg', 'valzem', 'sport club', 'sportsworld', 'gimnasio', 'getsomeflowbro', 'shorts',
+      // cliente del asistente legal
+      'dgf', 'fiscalización', 'fiscalizacion', 'dirección general']) {
       expect(html, `no debe contener "${secret}"`).not.toContain(secret);
     }
   });
@@ -137,10 +139,10 @@ test.describe('Portafolio', () => {
     for (const w of ['mercado pago', 'mercadopago', 'pagos', 'cobro', 'checkout']) expect(text).not.toContain(w);
   });
 
-  test('backend, IA, cloud e integraciones muestran logos', async ({ page }) => {
+  test('las tarjetas de tecnologías muestran logos', async ({ page }) => {
     const cards = page.locator('.stack-grid .card');
-    await expect(cards).toHaveCount(4);
-    for (let i = 0; i < 4; i++) {
+    await expect(cards).toHaveCount(6);
+    for (let i = 0; i < 6; i++) {
       const tiles = cards.nth(i).locator('.lt');
       expect(await tiles.count()).toBeGreaterThanOrEqual(6);
       expect(await tiles.locator('img, i').count()).toBe(await tiles.count());
@@ -148,7 +150,7 @@ test.describe('Portafolio', () => {
   });
 
   test('parallax responde al scroll hacia abajo y hacia arriba', async ({ page }, info) => {
-    const target = page.locator('.std-grid .card').first();
+    const target = page.locator('#destacados .sec-head');
     const ty = () => target.evaluate(e => parseFloat((getComputedStyle(e).translate.split(' ')[1]) || '0'));
     const scrollTo = async y => { await page.evaluate(v => window.scrollTo({ top: v, behavior: 'instant' }), y); await page.waitForTimeout(3500); }; // el suavizado es lento a propósito
     const top = await target.evaluate(e => e.getBoundingClientRect().top + scrollY);
@@ -271,5 +273,63 @@ test.describe('Portafolio', () => {
       return [...el.querySelectorAll("*")].some(c => c.textContent.trim() && getComputedStyle(c).color !== base);
     }).map(el => el.textContent.trim()));
     expect(mixed).toEqual([]);
+  });
+
+  test('orden de secciones: tecnologías, destacados, hardware y método', async ({ page }) => {
+    const ids = await page.locator('main > section').evaluateAll(els => els.map(e => e.id));
+    expect(ids).toEqual(['inicio', 'habilidades', 'destacados', 'proyectos', 'metodo', 'trayectoria', 'sobre-mi', 'contacto']);
+    await expect(page.locator('#habilidades h2')).toHaveText('Tecnologías y dominio');
+    await expect(page.locator('#destacados h2')).toHaveText('Proyectos destacados');
+    await expect(page.locator('#proyectos h2')).toHaveText('Proyectos de hardware');
+  });
+
+  test('proyectos destacados: Predictive y Agent Legal con sus tecnologías', async ({ page }) => {
+    const feats = page.locator('#destacados .feat');
+    await expect(feats).toHaveCount(2);
+    await expect(feats.nth(0)).toContainText('Predictive');
+    await expect(feats.nth(0)).toContainText('LSTM');
+    await expect(feats.nth(1)).toContainText('Agent Legal');
+    for (let i = 0; i < 2; i++) {
+      const tiles = feats.nth(i).locator('.tech .lt');
+      expect(await tiles.count()).toBeGreaterThanOrEqual(8);
+      expect(await tiles.locator('img, i').count()).toBe(await tiles.count());
+    }
+  });
+
+  test('método RUP con fases, disciplinas y flujos con logos', async ({ page }) => {
+    await expect(page.locator('.rup-phases-bar span')).toHaveText(['Inicio', 'Elaboración', 'Construcción', 'Transición']);
+    expect(await page.locator('.rup-row svg path').count()).toBeGreaterThanOrEqual(6);
+    const steps = page.locator('#metodo .steps span');
+    expect(await steps.locator('img, i').count()).toBe(await steps.count());
+  });
+
+  test('estándares y respaldos: una pila de 9 en ciclo, la última detrás de la primera', async ({ page }) => {
+    const deck = page.locator('#deck');
+    const cards = deck.locator('.deck-card');
+    await expect(cards).toHaveCount(9);
+    const depth = i => cards.nth(i).evaluate(e => +getComputedStyle(e).getPropertyValue('--d'));
+    await deck.scrollIntoViewIfNeeded();
+    await expect(cards.nth(0)).toHaveClass(/front/);
+    expect(await depth(8)).toBe(1);                       // la última asoma justo detrás de la primera
+    const visibleBehind = await cards.evaluateAll(cs => cs.filter(c => !c.classList.contains('front') && +getComputedStyle(c).opacity > 0.1).length);
+    expect(visibleBehind).toBe(8);
+    await page.locator('#deck-prev').click();             // anterior desde la primera → la última
+    await expect(cards.nth(8)).toHaveClass(/front/);
+    await expect(page.locator('#deck-count')).toHaveText('9 / 9');
+    await page.locator('#deck-next').click();             // y de vuelta a la primera
+    await page.locator('#deck-next').click();
+    await expect(cards.nth(1)).toHaveClass(/front/);
+    await expect(page.locator('#deck-count')).toHaveText('2 / 9');
+    // solo la tarjeta del frente es interactiva y legible
+    await expect(cards.nth(1)).not.toHaveAttribute('aria-hidden', 'true');
+    await expect(cards.nth(0)).toHaveAttribute('aria-hidden', 'true');
+    // la altura reservada alcanza para la tarjeta más alta
+    const fits = await deck.evaluate(d => [...d.children].every(c => c.offsetTop + c.offsetHeight <= d.offsetHeight + 1));
+    expect(fits).toBe(true);
+  });
+
+  test('disponibilidad para trabajar en CDMX', async ({ page }) => {
+    await expect(page.locator('.hero-meta')).toContainText('CDMX');
+    await expect(page.locator('#contacto')).toContainText('Disponible para trabajar en CDMX');
   });
 });
