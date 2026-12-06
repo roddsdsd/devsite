@@ -223,10 +223,10 @@ code{font-family:var(--mono);font-size:.86em;color:#c9d6ff;background:rgba(127,1
 .deck-index button.active span{color:var(--accent)}
 .deck-ctrl{display:flex;align-items:center;gap:8px;margin-top:14px}
 .deck-ctrl .count{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums;min-width:44px;text-align:center}
-.deck{--ox:11px;--oy:9px;position:relative;outline:none;touch-action:pan-y;transition:height .9s var(--ease)}
+.deck{--ox:11px;--oy:9px;position:relative;outline:none;touch-action:pan-y}
 .deck-card{position:absolute;left:0;top:calc(var(--oy) * 8);width:calc(100% - var(--ox) * 8);background:#0d1424;border:1px solid var(--line2);border-radius:var(--radius);padding:22px 24px;
   transform:translate(calc(var(--d) * var(--ox)),calc(var(--d) * var(--oy) * -1)) scale(calc(1 - var(--d) * .022));transform-origin:top left;
-  opacity:calc(1 - var(--d) * .1);z-index:calc(20 - var(--d));overflow:hidden;transition:transform 1.1s var(--ease),opacity 1.1s var(--ease),border-color .8s var(--ease),box-shadow 1.1s var(--ease),height .9s var(--ease)}
+  opacity:calc(1 - var(--d) * .1);z-index:calc(20 - var(--d));overflow:hidden;transition:transform 1.1s var(--ease),opacity 1.1s var(--ease),border-color .8s var(--ease),box-shadow 1.1s var(--ease)}
 .deck-card.front{box-shadow:0 30px 60px -30px rgba(0,0,0,.8);border-color:var(--accent-line)}
 .deck-card > *{transition:opacity .7s var(--ease)}
 .deck-card:not(.front) > *{opacity:0}
@@ -935,11 +935,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <article class="deck-card" style="--d:4">
           <h3><i class="fas fa-shield-halved"></i> Seguridad (OWASP)<span class="kind">Estándar</span></h3>
         <ul class="list">
-          <li>Contraseñas con Argon2id (parámetros de OWASP), migración transparente de hashes heredados y un tope de hashes simultáneos para cuidar la memoria.</li>
-          <li>JWT de vida corta y refresh tokens rotados por dispositivo, con detección de robo.</li>
-          <li>Autorización por rol y por dueño del recurso (IDOR), sin asignación masiva.</li>
-          <li>CORS restringido, límites por IP, CSP y encabezados de seguridad; documentación de la API apagada en producción.</li>
-          <li>Secretos solo en variables de entorno y GitHub Secrets; contenedores sin root y mínimo privilegio en IAM.</li>
+          <li>Contraseñas con Argon2id (parámetros de OWASP) y migración transparente de hashes.</li>
+          <li>JWT de vida corta y refresh tokens rotados, con detección de robo.</li>
+          <li>Autorización por rol y por dueño del recurso (IDOR).</li>
+          <li>CORS restringido, límites por IP y CSP; docs de la API apagadas en producción.</li>
+          <li>Secretos fuera del código, contenedores sin root y mínimo privilegio en IAM.</li>
         </ul>
         </article>
         <article class="deck-card" style="--d:5">
@@ -1247,24 +1247,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     dIndex.forEach((b, k) => b.classList.toggle('active', k === di));
     $('#deck-count').textContent = `${di + 1} / ${dn}`;
   };
-  /* En escritorio todas miden lo que la más alta. En una columna (teléfono) la diferencia es grande,
-     así que la pila toma la altura de la tarjeta del frente y la ajusta con una transición. */
-  const oneCol = matchMedia('(max-width:900px)');
-  let natural = [];
-  const deckFit = () => {
+  /* Todas las tarjetas miden lo que la más alta, también en teléfono: si la altura cambiara con cada
+     tarjeta, la pila saltaría a mitad del movimiento. Solo se recalcula al cambiar el ancho. */
+  const deckSize = () => {
     const oy = parseFloat(getComputedStyle(deck).getPropertyValue('--oy')) || 9;
-    const h = oneCol.matches ? natural[di] : Math.max(...natural);
+    dcards.forEach(c => { c.style.height = 'auto'; });
+    const h = Math.max(...dcards.map(c => c.offsetHeight));
     dcards.forEach(c => { c.style.height = h + 'px'; });
     deck.style.height = (h + oy * 8) + 'px';
   };
-  const deckSize = () => {
-    dcards.forEach(c => { c.style.transition = 'none'; c.style.height = 'auto'; });
-    natural = dcards.map(c => c.offsetHeight);
-    deckFit();
-    deck.offsetHeight;                                   // aplica sin animar antes de restaurar la transición
-    dcards.forEach(c => { c.style.transition = ''; });
-  };
-  const deckGo = i => { di = (i + dn) % dn; deckLayout(); deckFit(); };
+  const deckGo = i => { di = (i + dn) % dn; deckLayout(); };
   $('#deck-prev').addEventListener('click', () => deckGo(di - 1));
   $('#deck-next').addEventListener('click', () => deckGo(di + 1));
   dIndex.forEach((b, k) => b.addEventListener('click', () => deckGo(k)));

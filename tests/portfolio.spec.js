@@ -338,6 +338,12 @@ test.describe('Portafolio', () => {
     await expect(cards.nth(1)).toHaveClass(/front/);
     expect(await depth(0)).toBe(8);
     await expect(page.locator('#deck-count')).toHaveText('2 / 9');
+    const heights = await cards.evaluateAll(cs => [...new Set(cs.map(c => c.offsetHeight))]);
+    expect(heights.length, 'todas las tarjetas miden lo mismo').toBe(1);
+    const h0 = await deck.evaluate(d => d.offsetHeight);
+    for (let k = 0; k < 4; k++) await page.locator('#deck-next').click();
+    expect(await deck.evaluate(d => d.offsetHeight), 'la pila no cambia de altura al avanzar').toBe(h0);
+    for (let k = 0; k < 4; k++) await page.locator('#deck-prev').click();
     await page.locator('#deck-prev').click();             // ← la del fondo vuelve al frente
     await expect(cards.nth(0)).toHaveClass(/front/);
     await page.locator('#deck-prev').click();             // el ciclo continúa: la última
