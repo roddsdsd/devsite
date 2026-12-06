@@ -225,7 +225,9 @@ code{font-family:var(--mono);font-size:.86em;color:#c9d6ff;background:rgba(127,1
 .deck-card .kind{margin-left:auto;font-size:12px;font-weight:400;color:var(--dim)}
 
 /* ---------- Proyectos destacados ---------- */
-.feat-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;align-items:start}
+.feat-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:stretch}
+.feat{display:flex;flex-direction:column}
+.feat .tech{margin-top:auto}
 .feat .card-title{margin-bottom:12px}
 .feat .card-title .sub{display:block;font-size:13px;font-weight:400;color:var(--muted);margin-top:1px}
 .feat .card-title h3{font-size:18px}
@@ -234,15 +236,22 @@ code{font-family:var(--mono);font-size:.86em;color:#c9d6ff;background:rgba(127,1
 .pipe span{position:relative;padding:4px 9px;border-radius:6px;background:rgba(255,255,255,.045)}
 .pipe span + span{margin-left:22px}
 .pipe span + span::before{content:"";position:absolute;left:-17px;top:50%;width:12px;height:1px;background:var(--accent-line)}
-.models{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
-.model{border:1px solid var(--line);border-radius:10px;padding:12px}
-.model h4{font-size:13.5px;font-weight:500;margin-bottom:4px;display:flex;align-items:center;gap:8px}
-.model h4 i{color:var(--accent);font-size:12px}
-.model p{font-size:12.5px;color:var(--muted);line-height:1.5}
-.feat .note{font-size:12.5px;color:var(--dim);margin-bottom:14px}
+.archs{display:grid;gap:8px;margin-bottom:16px}
+.arch{display:grid;grid-template-columns:1fr 132px;gap:16px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-height:96px}
+.arch h4{font-size:13.5px;font-weight:500;margin-bottom:4px;display:flex;align-items:center;gap:8px}
+.arch h4 i{color:var(--accent);font-size:12px;width:14px;text-align:center}
+.arch h4 em{font-style:normal;font-weight:400;font-size:11.5px;color:var(--dim);margin-left:auto}
+.arch p{font-size:12.5px;color:var(--muted);line-height:1.5}
+.net{display:flex;align-items:flex-end;justify-content:space-between;height:52px;padding-bottom:16px;box-sizing:content-box}
+.net span{position:relative;flex:0 0 14px;height:calc(var(--h) * 100%);border-radius:3px;background:linear-gradient(180deg,var(--accent),rgba(127,163,255,.18));transform-origin:bottom;transform:scaleY(.08);transition:transform 1.6s var(--ease);transition-delay:var(--sd,0ms)}
+.is-visible .net span{transform:none}
+.net span b{position:absolute;top:calc(100% + 4px);left:50%;transform:translateX(-50%);font-size:10px;font-weight:400;color:var(--dim);font-variant-numeric:tabular-nums;white-space:nowrap}
+.figs{display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:center}
+.figs strong{display:block;font-size:21px;font-weight:300;letter-spacing:-.02em;color:var(--text);font-variant-numeric:tabular-nums}
+.figs span{display:block;font-size:10.5px;color:var(--dim);line-height:1.3}
 .feat ul.list{margin-bottom:16px}
 .tech{display:grid;grid-template-columns:repeat(auto-fit,minmax(50px,1fr));gap:2px;padding-top:12px;border-top:1px solid var(--line)}
-.tech .lt{padding:8px 2px 6px;font-size:10.5px}
+.tech .lt{padding:8px 2px 6px;font-size:10.5px;white-space:nowrap}
 
 /* ---------- Habilidades ---------- */
 .skills-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
@@ -386,7 +395,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   .wrap{padding:0 16px}
   section{padding:44px 0 14px}
   .card{padding:18px}
-  .skills-grid,.stack-grid,.trades,.inv-grid,.contact-cols,#about-details,.models,.rup-milestones{grid-template-columns:1fr}
+  .skills-grid,.stack-grid,.trades,.inv-grid,.contact-cols,#about-details,.rup-milestones{grid-template-columns:1fr}
+  .arch{grid-template-columns:1fr;gap:10px}
+  .arch .net,.arch .figs{max-width:220px}
+  .arch h4 em{white-space:nowrap}
+  .pipe{gap:6px}
+  .pipe span + span{margin-left:0}
+  .pipe span + span::before{display:none}
   .deck{--ox:6px;--oy:6px}
   .deck-card{padding:18px}
   .rup-head,.rup-row{grid-template-columns:96px 1fr;gap:8px}
@@ -528,7 +543,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <div class="lt"><img src="https://cdn.simpleicons.org/pydantic" alt="">Pydantic</div>
         <div class="lt"><img src="https://cdn.simpleicons.org/jsonwebtokens/ffffff" alt="">JWT</div>
         <div class="lt"><i class="fas fa-key"></i>OAuth 2.0</div>
-        <div class="lt"><i class="fas fa-satellite-dish"></i>Webhooks</div>
+        <div class="lt"><i class="fas fa-fingerprint"></i>Argon2id</div>
         <div class="lt"><img src="https://cdn.simpleicons.org/openapiinitiative" alt="">REST / OpenAPI</div>
       </div></div>
       <div class="card" data-reveal style="--d:100ms"><h3><i class="fas fa-chart-line"></i> Machine learning</h3><div class="logo-grid">
@@ -559,7 +574,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <div class="lt"><i class="fas fa-wand-magic-sparkles"></i>Reanimated</div>
         <div class="lt"><i class="fas fa-chart-column"></i>Victory Native</div>
         <div class="lt"><img src="https://cdn.simpleicons.org/turborepo/ffffff" alt="">Turborepo</div>
-        <div class="lt"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/eslint/eslint-original.svg" alt="">ESLint</div>
+        <div class="lt"><img src="https://cdn.simpleicons.org/reactquery" alt="">TanStack Query</div>
       </div></div>
       <div class="card" data-reveal style="--d:100ms"><h3><i class="fas fa-cloud"></i> Cloud y DevOps</h3><div class="logo-grid">
         <div class="lt"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/googlecloud/googlecloud-original.svg" alt="">Cloud Run</div>
@@ -592,29 +607,38 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     </div>
     <div class="feat-grid">
       <article class="card feat" data-reveal>
-        <div class="card-title"><span class="ico"><i class="fas fa-chart-line"></i></span><h3>Predictive<span class="sub">Inventario predictivo con modelos de IA propios</span></h3></div>
-        <p>Sistema de apoyo a decisiones que anticipa quiebres de stock, pronostica la demanda y recomienda cuánto reordenar. Los tres modelos se diseñaron y entrenaron desde cero con el historial de ventas.</p>
-        <div class="pipe"><span>Historial</span><span>Exploración</span><span>Variables</span><span>Entrenamiento</span><span>API</span><span>App móvil</span></div>
-        <div class="models">
-          <div class="model"><h4><i class="fas fa-triangle-exclamation"></i> Riesgo de quiebre</h4><p>Red neuronal densa con 39 variables, normalización por lotes, dropout, pérdida ponderada para clases desbalanceadas y paro temprano.</p></div>
-          <div class="model"><h4><i class="fas fa-wave-square"></i> Demanda</h4><p>Red recurrente LSTM de dos capas que lee ventanas de 30 días de ventas.</p></div>
-          <div class="model"><h4><i class="fas fa-boxes-stacked"></i> Reorden</h4><p>Gradient boosting sobre árboles que estima la cantidad a pedir por producto.</p></div>
+        <div class="card-title"><span class="ico"><i class="fas fa-chart-line"></i></span><h3>Inventario Predictivo<span class="sub">Tres modelos de IA propios, entrenados desde cero</span></h3></div>
+        <p>Sistema de apoyo a decisiones que anticipa quiebres de stock, pronostica la demanda y recomienda cuánto reordenar. Cada modelo se diseñó, entrenó y validó con el historial de ventas y se sirve desde una API.</p>
+        <div class="pipe"><span>Historial</span><span>Exploración</span><span>Variables</span><span>Entrenamiento</span><span>API</span><span>App</span></div>
+        <div class="archs">
+          <div class="arch"><div><h4><i class="fas fa-triangle-exclamation"></i> Riesgo de quiebre<em>clasificación</em></h4><p>Red densa (MLP): ReLU, normalización por lotes, dropout de 0.3 y pérdida binaria ponderada para compensar el desbalance de clases.</p></div><div class="net" role="img" aria-label="Capas de la red densa: 39, 128, 64 y 1 neuronas"><span style="--h:0.55;--sd:0ms"><b>39</b></span><span style="--h:1.00;--sd:120ms"><b>128</b></span><span style="--h:0.71;--sd:240ms"><b>64</b></span><span style="--h:0.10;--sd:360ms"><b>1</b></span></div></div>
+          <div class="arch"><div><h4><i class="fas fa-wave-square"></i> Pronóstico de demanda<em>serie de tiempo</em></h4><p>Red recurrente con dos capas LSTM apiladas y una capa densa; aprende la secuencia de ventas de los últimos 30 días.</p></div><div class="net" role="img" aria-label="Capas de la red recurrente: entrada de 30 días, LSTM de 64 y 32, densa de 16 y salida de 1"><span style="--h:0.68;--sd:0ms"><b>30d</b></span><span style="--h:1.00;--sd:120ms"><b>64</b></span><span style="--h:0.71;--sd:240ms"><b>32</b></span><span style="--h:0.50;--sd:360ms"><b>16</b></span><span style="--h:0.13;--sd:480ms"><b>1</b></span></div></div>
+          <div class="arch"><div><h4><i class="fas fa-boxes-stacked"></i> Cantidad de reorden<em>regresión</em></h4><p>Gradient boosting sobre árboles de decisión, con submuestreo de filas y columnas y paro temprano.</p></div><div class="figs"><div><strong>500</strong><span>árboles máx.</span></div><div><strong>6</strong><span>profundidad</span></div></div></div>
         </div>
-        <p class="note">Variables derivadas: rezagos de 7, 14 y 30 días, medias móviles, días de cobertura de inventario y codificación de categoría, región, temporada y clima. Modelos serializados y servidos por la API con sus escaladores y metadatos.</p>
+        <ul class="list">
+          <li>Ingeniería de variables: rezagos de 7, 14 y 30 días, medias móviles, días de cobertura y codificación one-hot.</li>
+          <li>Validación cronológica, sin mezclar fechas, para no filtrar información del futuro.</li>
+          <li>Optimizador Adam, reducción de la tasa de aprendizaje y paro temprano; evaluación con ROC-AUC, F1 y MAE.</li>
+          <li>Modelos serializados con sus escaladores y metadatos; la API los carga e infiere en CPU o GPU.</li>
+        </ul>
         <div class="tech"><div class="lt"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/pytorch/pytorch-original.svg" alt="">PyTorch</div><div class="lt"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/scikitlearn/scikitlearn-original.svg" alt="">scikit-learn</div><div class="lt"><i class="fas fa-tree"></i>XGBoost</div><div class="lt"><img src="https://cdn.simpleicons.org/pandas/ffffff" alt="">pandas</div><div class="lt"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/jupyter/jupyter-original.svg" alt="">Jupyter</div><div class="lt"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/fastapi/fastapi-original.svg" alt="">FastAPI</div><div class="lt"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/postgresql/postgresql-original.svg" alt="">PostgreSQL</div><div class="lt"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/docker/docker-original.svg" alt="">Docker</div><div class="lt"><img src="https://cdn.simpleicons.org/expo/ffffff" alt="">Expo</div></div>
       </article>
       <article class="card feat" data-reveal style="--d:150ms">
-        <div class="card-title"><span class="ico"><i class="fas fa-scale-balanced"></i></span><h3>Agent Legal<span class="sub">Asistente legal con IA y búsqueda aumentada</span></h3></div>
-        <p>Responde consultas sobre códigos fiscales federales y estatales, cita los artículos exactos y abre el documento original en la página correspondiente.</p>
-        <div class="pipe"><span>PDF</span><span>Artículos</span><span>Embeddings</span><span>Búsqueda</span><span>Respuesta</span></div>
+        <div class="card-title"><span class="ico"><i class="fas fa-scale-balanced"></i></span><h3>Agente Legal RAG<span class="sub">Generación aumentada por recuperación con modelos locales</span></h3></div>
+        <p>Responde consultas sobre códigos fiscales federales y estatales, cita los artículos exactos y abre el documento original en la página correspondiente. Todo el procesamiento corre en local, sin enviar datos a terceros.</p>
+        <div class="pipe"><span>PDF</span><span>Artículos</span><span>Embeddings</span><span>Índice</span><span>LLM</span><span>Cita</span></div>
+        <div class="archs">
+          <div class="arch"><div><h4><i class="fas fa-cubes"></i> Embeddings<em>representación</em></h4><p>Cada artículo se segmenta con su número y sus páginas de origen, y se convierte en un vector semántico.</p></div><div class="figs"><div><strong>1024</strong><span>dimensiones</span></div><div><strong>335M</strong><span>parámetros</span></div></div></div>
+          <div class="arch"><div><h4><i class="fas fa-magnifying-glass"></i> Recuperación<em>búsqueda vectorial</em></h4><p>Vecinos más cercanos en un índice HNSW, enrutado por código; un re-ranking por coincidencia de n-gramas prioriza los artículos citados.</p></div><div class="figs"><div><strong>HNSW</strong><span>índice</span></div><div><strong>2–5</strong><span>n-gramas</span></div></div></div>
+          <div class="arch"><div><h4><i class="fas fa-comment-dots"></i> Generación<em>LLM</em></h4><p>Modelo de lenguaje de mezcla de expertos (MoE) que responde solo con el contexto recuperado y devuelve las citas con artículo y página.</p></div><div class="figs"><div><strong>3B</strong><span>parámetros</span></div><div><strong>32k</strong><span>contexto</span></div></div></div>
+        </div>
         <ul class="list">
-          <li>Ingesta que extrae el texto, lo divide por artículo y conserva la página de origen.</li>
-          <li>Dos rutas de búsqueda: filtro exacto cuando se cita un artículo y similitud semántica para preguntas abiertas.</li>
-          <li>Los endpoints de la API también se exponen como herramientas para otros agentes de IA.</li>
-          <li>Modelos locales detrás de interfaces intercambiables; migración planeada a búsqueda híbrida (vectorial y de texto completo) sobre Postgres.</li>
-          <li>Monorepo con la web y la API, historial de conversaciones y visor de referencias.</li>
+          <li>Endpoints expuestos también como herramientas para otros agentes de IA.</li>
+          <li>Proveedores de embeddings y de lenguaje detrás de interfaces intercambiables.</li>
+          <li>Evolución planeada: búsqueda híbrida, vectorial y de texto completo en español, fusionada con Reciprocal Rank Fusion.</li>
+          <li>Monorepo con web y API, historial de conversaciones y visor de referencias sobre el PDF.</li>
         </ul>
-        <div class="tech"><div class="lt"><img src="https://cdn.simpleicons.org/ollama/ffffff" alt="">Ollama</div><div class="lt"><i class="fas fa-circle-nodes"></i>ChromaDB</div><div class="lt"><img src="https://cdn.simpleicons.org/modelcontextprotocol/ffffff" alt="">MCP</div><div class="lt"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/fastapi/fastapi-original.svg" alt="">FastAPI</div><div class="lt"><i class="fas fa-file-pdf"></i>PyMuPDF</div><div class="lt"><img src="https://cdn.simpleicons.org/expo/ffffff" alt="">Expo</div><div class="lt"><img src="https://cdn.simpleicons.org/turborepo/ffffff" alt="">Turborepo</div><div class="lt"><img src="https://cdn.simpleicons.org/uv" alt="">uv</div></div>
+        <div class="tech"><div class="lt"><img src="https://cdn.simpleicons.org/ollama/ffffff" alt="">Ollama</div><div class="lt"><i class="fas fa-circle-nodes"></i>ChromaDB</div><div class="lt"><img src="https://cdn.simpleicons.org/modelcontextprotocol/ffffff" alt="">MCP</div><div class="lt"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/fastapi/fastapi-original.svg" alt="">FastAPI</div><div class="lt"><i class="fas fa-file-pdf"></i>PyMuPDF</div><div class="lt"><img src="https://cdn.simpleicons.org/expo/ffffff" alt="">Expo</div><div class="lt"><img src="https://cdn.simpleicons.org/turborepo/ffffff" alt="">Turborepo</div><div class="lt"><img src="https://cdn.simpleicons.org/uv" alt="">uv</div><div class="lt"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/python/python-original.svg" alt="">Python</div></div>
       </article>
     </div>
   </div>
@@ -703,7 +727,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <div class="card-title"><span class="ico"><i class="fab fa-github"></i></span><h3>Flujos con GitHub Actions</h3><span class="wf-logos" style="margin-left:auto"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/githubactions/githubactions-original.svg" alt=""><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/docker/docker-original.svg" alt=""><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/googlecloud/googlecloud-original.svg" alt=""></span></div>
         <div class="wf">
           <div class="wf-head"><h4><i class="fas fa-server"></i> CI de backend</h4><span class="trigger">push · pull_request</span></div>
-          <div class="steps"><span style="--sd:0ms"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/python/python-original.svg" alt="">Python 3.12</span><span style="--sd:200ms"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/postgresql/postgresql-original.svg" alt="">PostgreSQL service</span><span style="--sd:400ms"><i class="fas fa-code-branch"></i>alembic upgrade head</span><span style="--sd:600ms"><img src="https://cdn.simpleicons.org/ruff" alt="">ruff</span><span style="--sd:800ms"><i class="fas fa-check-double"></i>mypy</span><span style="--sd:1000ms"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/pytest/pytest-original.svg" alt="">pytest</span></div>
+          <div class="steps"><span style="--sd:0ms"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/python/python-original.svg" alt="">Python 3.12</span><span style="--sd:200ms"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/postgresql/postgresql-original.svg" alt="">PostgreSQL service</span><span style="--sd:400ms"><i class="fas fa-code-branch"></i>alembic upgrade + check</span><span style="--sd:600ms"><img src="https://cdn.simpleicons.org/ruff" alt="">ruff</span><span style="--sd:800ms"><i class="fas fa-check-double"></i>mypy</span><span style="--sd:1000ms"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/pytest/pytest-original.svg" alt="">pytest</span></div>
           <div class="progress"><i style="--pd:200ms"></i></div>
         </div>
         <div class="wf">
@@ -758,7 +782,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
           <h3><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/sqlalchemy/sqlalchemy-original.svg" alt="" class="inv"> Migraciones con Alembic<span class="kind">Respaldo</span></h3>
         <ul class="list">
           <li>Cada cambio de esquema es una migración versionada y reversible.</li>
-          <li>CI aplica <code>upgrade head</code> sobre una base limpia.</li>
+          <li>CI aplica <code>upgrade head</code> sobre una base limpia y <code>alembic check</code> confirma que modelos y migraciones coinciden.</li>
           <li>Correcciones de datos también versionadas como migraciones.</li>
         </ul>
         </article>
@@ -781,10 +805,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <article class="deck-card" style="--d:5">
           <h3><i class="fas fa-shield-halved"></i> Seguridad (OWASP)<span class="kind">Estándar</span></h3>
         <ul class="list">
-          <li>Contraseñas con bcrypt; JWT con sesiones de refresco por dispositivo.</li>
-          <li>CORS restringido, rate limiting y validación de firma en webhooks.</li>
-          <li>Tokens anti-replay, contenedores sin root y mínimo privilegio en IAM.</li>
-          <li>Secretos solo en variables de entorno y GitHub Secrets.</li>
+          <li>Contraseñas con Argon2id (parámetros de OWASP), migración transparente de hashes heredados y un tope de hashes simultáneos para cuidar la memoria.</li>
+          <li>JWT de vida corta y refresh tokens rotados por dispositivo, con detección de robo.</li>
+          <li>Autorización por rol y por dueño del recurso (IDOR), sin asignación masiva.</li>
+          <li>CORS restringido, límites por IP, CSP y encabezados de seguridad; documentación de la API apagada en producción.</li>
+          <li>Secretos solo en variables de entorno y GitHub Secrets; contenedores sin root y mínimo privilegio en IAM.</li>
         </ul>
         </article>
         <article class="deck-card" style="--d:4">
@@ -1073,8 +1098,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   $$('[data-reveal]').forEach(el => {
     if (el.closest('.hero')) return addLayer(el, 0.09);
     if (el.classList.contains('sec-head')) return addLayer(el, 0.03);
-    const idx = [...el.parentElement.children].indexOf(el);
-    addLayer(el, 0.04 + (idx % 3) * 0.022);
+    const sec = [...document.querySelectorAll('main section')].indexOf(el.closest('section'));
+    addLayer(el, 0.04 + (sec % 3) * 0.018);   // misma profundidad dentro de cada sección: las filas no se desalinean
   });
   const auras = $$('.bg .aura').map((el, i) => ({ el, depth: i ? -0.08 : -0.14, cur: 0 }));
   const MAX = 38;

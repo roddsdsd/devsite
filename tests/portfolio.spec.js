@@ -54,11 +54,11 @@ test.describe('Portafolio', () => {
     const body = page.locator('body');
     await expect(page.locator('h1')).toHaveText(/Rodolfo\s+Martínez/);
     await expect(page.locator('img[src*="imgg4"]')).toHaveCount(0); // sin foto de perfil
-    const gone = ['Flutter', 'Android Studio', 'Bluetooth', 'MongoDB', 'Firebase',
+    const gone = ['bcrypt', 'Flutter', 'Android Studio', 'Bluetooth', 'MongoDB', 'Firebase',
       // habilidades blandas retiradas
       'Liderazgo', 'Trabajo en equipo', 'Comunicación efectiva', 'Gestión del tiempo', 'Habilidades blandas'];
     for (const g of gone) await expect(body, `no debe aparecer "${g}"`).not.toContainText(g);
-    for (const present of ['Google Cloud Platform', 'App Store Connect', 'ChromaDB', 'pgvector', 'Alembic', 'GitHub Actions']) {
+    for (const present of ['Argon2id', 'Google Cloud Platform', 'App Store Connect', 'ChromaDB', 'pgvector', 'Alembic', 'GitHub Actions']) {
       await expect(body).toContainText(present);
     }
     const pct = async name => page.locator('.skill-top', { hasText: name }).locator('.pct').first().textContent();
@@ -283,12 +283,18 @@ test.describe('Portafolio', () => {
     await expect(page.locator('#proyectos h2')).toHaveText('Proyectos de hardware');
   });
 
-  test('proyectos destacados: Predictive y Agent Legal con sus tecnologías', async ({ page }) => {
+  test('proyectos destacados: Inventario Predictivo y Agente Legal RAG, misma altura y con su arquitectura', async ({ page }) => {
     const feats = page.locator('#destacados .feat');
     await expect(feats).toHaveCount(2);
-    await expect(feats.nth(0)).toContainText('Predictive');
+    await expect(feats.nth(0)).toContainText('Inventario Predictivo');
     await expect(feats.nth(0)).toContainText('LSTM');
-    await expect(feats.nth(1)).toContainText('Agent Legal');
+    await expect(feats.nth(1)).toContainText('Agente Legal RAG');
+    await expect(feats.nth(1)).toContainText('Embeddings');
+    // las dos tarjetas miden lo mismo y ambas describen tres bloques de arquitectura
+    const hs = await feats.evaluateAll(els => els.map(e => e.offsetHeight));
+    if ((await page.viewportSize()).width > 1080) expect(Math.abs(hs[0] - hs[1])).toBeLessThanOrEqual(1);
+    for (let i = 0; i < 2; i++) await expect(feats.nth(i).locator('.arch')).toHaveCount(3);
+    expect(await feats.nth(0).locator('.net span').count()).toBe(9);   // capas de las dos redes
     for (let i = 0; i < 2; i++) {
       const tiles = feats.nth(i).locator('.tech .lt');
       expect(await tiles.count()).toBeGreaterThanOrEqual(8);
