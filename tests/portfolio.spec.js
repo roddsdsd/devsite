@@ -46,8 +46,7 @@ test.describe('Portafolio', () => {
     await scrollThrough(page);
     expect(jsErrors, 'errores de JavaScript').toEqual([]);
     expect(brokenExternal, 'CDN / fuentes / íconos rotos').toEqual([]);
-    const unique = [...new Set(missingLocal)];
-    if (unique.length) info.annotations.push({ type: 'recursos de despliegue ausentes en local', description: unique.join(', ') });
+    expect([...new Set(missingLocal)], 'imágenes o PDFs locales que no cargan').toEqual([]);
   });
 
   test('contenido solicitado', async ({ page }) => {
@@ -352,5 +351,53 @@ test.describe('Portafolio', () => {
   test('disponibilidad para trabajar en CDMX', async ({ page }) => {
     await expect(page.locator('.hero-meta')).toContainText('CDMX');
     await expect(page.locator('#contacto')).toContainText('Disponible para trabajar en CDMX');
+  });
+
+  test('todos los PDFs e imágenes locales existen y las fotos son ligeras', async ({ page, request }) => {
+    const html = await page.content();
+    const local = [...new Set([...html.matchAll(/["'](imgs|pdfss|invernadero|nx)\/[^"']+["']/g)].map(m => m[0].slice(1, -1)))];
+    expect(local.length).toBeGreaterThanOrEqual(15);
+    for (const p of local) {
+      const r = await request.get('/' + encodeURI(p));
+      expect(r.status(), p).toBe(200);
+      if (p.startsWith('invernadero/')) expect((await r.body()).length, p).toBeLessThan(700 * 1024);
+    }
+    // las imágenes visibles se decodifican de verdad (no solo responden 200)
+    await page.locator('#trayectoria').scrollIntoViewIfNeeded();
+    const broken = await page.evaluate(() => [...document.querySelectorAll('img')]
+      .filter(i => /\/(imgs|invernadero)\//.test(i.src) && i.complete && i.naturalWidth === 0).map(i => i.src));
+    expect(broken).toEqual([]);
+  });
+
+  test('el modal muestra el PDF real del documento', async ({ page, request }) => {
+    for (const key of ['ccna', 'tecnico', 'ingles-jul']) {
+      await page.evaluate(k => window.openDoc(k), key);
+      const src = await page.locator('#doc-frame').getAttribute('src');
+      const r = await request.get('/' + src.split('#')[0]);
+      expect(r.status(), src).toBe(200);
+      expect(r.headers()['content-type'], src).toContain('pdf');
+      await page.keyboard.press('Escape');
+    }
+  });
+
+  test('formación y experiencia: iguales al cargar; abrir un oficio no estira formación', async ({ page }, info) => {
+    test.skip(info.project.name !== 'desktop', 'en móvil van en una sola columna');
+    const cards = page.locator('.path-grid > .card');
+    await cards.first().scrollIntoViewIfNeeded();
+    const heights = () => cards.evaluateAll(els => els.map(e => Math.round(e.getBoundingClientRect().height)));
+    const [f0, e0] = await heights();
+    expect(Math.abs(f0 - e0)).toBeLessThanOrEqual(1);
+    await page.locator('#trades .trade').nth(0).locator('.info').click();
+    await page.waitForTimeout(1200);
+    const [f1, e1] = await heights();
+    expect(e1).toBeGreaterThan(e0 + 20);
+    expect(Math.abs(f1 - f0)).toBeLessThanOrEqual(1);
+  });
+
+  test('RUP se explica como proceso iterativo de mejora continua', async ({ page }) => {
+    const rup = page.locator('.rup');
+    await expect(rup.locator('.rup-intro')).toContainText('iteraciones');
+    await expect(rup.locator('.rup-intro')).toContainText('mejora de forma continua');
+    await expect(rup.locator('.rup-loop span')).toHaveText(['Planear', 'Diseñar', 'Implementar', 'Probar', 'Evaluar']);
   });
 });

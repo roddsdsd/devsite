@@ -181,6 +181,11 @@ code{font-family:var(--mono);font-size:.86em;color:#c9d6ff;background:rgba(127,1
 
 /* RUP: fases, disciplinas e iteraciones */
 .rup{--cols:14fr 22fr 46fr 18fr}
+.rup-intro{font-size:13px;color:var(--muted);line-height:1.6;margin:-4px 0 12px}
+.rup-loop{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:18px;font-size:12px;color:#c6cedb}
+.rup-loop span{padding:4px 9px;border-radius:6px;background:var(--accent-soft)}
+.rup-loop i{color:var(--accent);font-size:13px;margin-left:4px;animation:spin 9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
 .rup-head,.rup-row{display:grid;grid-template-columns:138px 1fr;gap:12px;align-items:center}
 .rup-phases-bar{display:grid;grid-template-columns:var(--cols);font-size:12px;color:#c6cedb;text-align:center}
 .rup-phases-bar span{padding:6px 2px;border-bottom:1px solid var(--accent-line)}
@@ -276,7 +281,7 @@ code{font-family:var(--mono);font-size:.86em;color:#c9d6ff;background:rgba(127,1
 .lt:hover{background:var(--surface2);color:var(--text);transform:translateY(-2px)}
 
 /* ---------- Trayectoria ---------- */
-.path-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.path-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
 .row{display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
 .row:first-of-type{border-top:0;padding-top:0}
 .row .lg{width:44px;height:44px;border-radius:9px;background:rgba(255,255,255,.93);display:grid;place-items:center;padding:5px;overflow:hidden}
@@ -697,15 +702,19 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div class="wrap">
     <div class="sec-head" data-reveal>
       <h2>Met6</h2>
-      <p class="sec-note">Proceso Unificado Racional: iterativo, guiado por casos de uso y centrado en la arquitectura, con respaldos y automatización en cada fase.</p>
+      <p class="sec-note">Proceso Unificado Racional (RUP): un ciclo de vida iterativo e incremental, guiado por casos de uso y centrado en la arquitectura.</p>
     </div>
 
     <div class="method-grid">
       <div class="card rup" data-reveal>
         <div class="card-title"><span class="ico"><i class="fas fa-diagram-project"></i></span><h3>Metodología RUP</h3></div>
+        <p class="rup-intro">El proyecto no avanza en una sola pasada: cada fase se divide en iteraciones cortas y cada iteración recorre todas las disciplinas para entregar una versión funcional. Lo que se aprende al evaluarla ajusta el plan de la siguiente, así que el sistema mejora de forma continua; al cerrar la transición puede empezar un nuevo ciclo sobre la versión liberada.</p>
+        <div class="rup-loop" aria-label="Ciclo de cada iteración">
+          <span>Planear</span><span>Diseñar</span><span>Implementar</span><span>Probar</span><span>Evaluar</span><i class="fas fa-rotate-right" title="Se repite en la siguiente iteración"></i>
+        </div>
         <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="rupFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fa3ff" stop-opacity=".55"/><stop offset="1" stop-color="#7fa3ff" stop-opacity=".06"/></linearGradient></defs></svg>
         <div class="rup-head"><span></span><div class="rup-phases-bar"><span>Inicio</span><span>Elaboración</span><span>Construcción</span><span>Transición</span></div></div>
-        <div class="rup-chart" role="img" aria-label="Esfuerzo de cada disciplina a lo largo de las cuatro fases de RUP">
+        <div class="rup-chart" role="img" aria-label="Esfuerzo de cada disciplina a lo largo de las cuatro fases de RUP: todas se repiten en cada iteración con distinta intensidad">
           <div class="rup-row"><span class="lbl">Modelado de negocio</span><div class="lane" data-hump=".3,.9,.7,.45,.25,.15,.1,.08,.06,.05,.05" style="--sd:0ms"><i></i><i></i><i></i><i></i></div></div>
           <div class="rup-row"><span class="lbl">Requisitos</span><div class="lane" data-hump=".2,.75,.95,.85,.5,.35,.25,.15,.1,.08,.05" style="--sd:140ms"><i></i><i></i><i></i><i></i></div></div>
           <div class="rup-row"><span class="lbl">Análisis y diseño</span><div class="lane" data-hump=".05,.3,.6,.95,.8,.55,.4,.3,.15,.1,.05" style="--sd:280ms"><i></i><i></i><i></i><i></i></div></div>
@@ -1190,6 +1199,22 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     c.style.setProperty('--my', (e.clientY - r.top) + 'px');
   }));
 
+  /* ---------- Formación y experiencia: misma altura al cargar ----------
+     Al abrir la página ambas tarjetas miden lo mismo. Si después se despliega un oficio, solo crece
+     Experiencia; Formación conserva su altura. Se recalcula al cambiar el ancho, con los oficios cerrados. */
+  const pathCards = $$('.path-grid > .card');
+  const equalizePath = () => {
+    if ($('#trades .trade.open')) return;                       // la igualación solo vale para el estado inicial
+    pathCards.forEach(c => { c.style.minHeight = ''; });
+    if (getComputedStyle($('.path-grid')).gridTemplateColumns.split(' ').length < 2) return;   // en una columna no aplica
+    const h = Math.max(...pathCards.map(c => c.offsetHeight));
+    pathCards.forEach(c => { c.style.minHeight = h + 'px'; });
+  };
+  equalizePath();
+  addEventListener('resize', equalizePath);
+  document.fonts && document.fonts.ready.then(equalizePath);
+  $$('.path-grid img').forEach(img => img.addEventListener('load', equalizePath));
+
   /* ---------- Oficios: detalles con el botón "i" ---------- */
   // Solo con clic (en la "i" o en el encabezado del oficio); el hover no despliega nada.
   $$('#trades .trade').forEach(t => {
@@ -1199,6 +1224,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       // solo un oficio abierto a la vez: abrir uno cierra los demás
       $$('#trades .trade.open').forEach(o => { if (o !== t) { o.classList.toggle('open', false); $('.info', o).setAttribute('aria-expanded', false); } });
       t.classList.toggle('open', open); b.setAttribute('aria-expanded', open);
+      if (!open) setTimeout(equalizePath, 850);                  // al cerrar todo, vuelve al estado inicial
     });
   });
 

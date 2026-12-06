@@ -61,7 +61,28 @@ npm run serve            # levanta un servidor local
 
 Abre <http://localhost:4173>. Para detenerlo, presiona `Ctrl + C` en la terminal.
 
-> Las carpetas `imgs/`, `pdfss/`, `invernadero/` y `nx/` (logos, PDFs y fotos) **no están en este repositorio**. Cópialas a la raíz del proyecto para que aparezcan imágenes y documentos. Mientras falten, el sitio funciona, pero esas imágenes no se muestran.
+> Abrir `index.html` con doble clic (`file://`) puede impedir que el navegador muestre los PDFs dentro del modal. Usa siempre el servidor local.
+
+### Dónde viven las imágenes y los PDFs
+
+| Carpeta | Contenido | Origen en tu equipo |
+|---|---|---|
+| `imgs/` | Logos de instituciones | `Documents\PROFESIONAL\PORTAFOLIO\portafolio02\resourcss` |
+| `pdfss/` | Certificados, constancias y CV | `...\portafolio02\pdfss` y `Documents\PROFESIONAL\CURRICULUM V2` |
+| `nx/` | Certificado EF SET de julio | `Documents\EF SET Certificate.pdf` |
+| `invernadero/` | Fotos del invernadero (optimizadas) | `...\portafolio02\*.jpg` |
+
+Para actualizar un documento, reemplaza el archivo **con el mismo nombre** y sube el cambio (sección 2). Si cambia el nombre, también hay que cambiar la ruta en `index.html`.
+
+### Agregar o reemplazar fotos
+
+Las fotos de celular pesan 10 MB o más. Antes de subirlas, redúcelas:
+
+```bash
+node tools/optimize-images.js invernadero     # ancho máximo 1600 px, JPEG de calidad web
+```
+
+Además de bajar el peso (de ~11 MB a ~300 KB), quita los metadatos EXIF, incluida la ubicación GPS de la foto.
 
 ## 5. Verificar el sitio con Playwright
 
@@ -118,7 +139,7 @@ curl -A "WhatsApp/2.23.20.0 A" https://joserodolfomartinezcruz.rf.gd/   # devuel
 1. En GitHub abre el repositorio → **Settings → Pages**.
 2. En *Build and deployment* elige **Deploy from a branch**, rama **main**, carpeta **/ (root)** y pulsa **Save**.
 3. Unos minutos después el sitio queda en <https://roddsdsd.github.io/devsite/>. Ese es el enlace que se comparte.
-4. Copia también las carpetas `imgs/`, `pdfss/`, `invernadero/` y `nx/` al repositorio para que se vean imágenes y PDFs (sección 4).
+4. Las imágenes y los PDFs ya están en el repositorio (sección 4), así que se publican junto con la página.
 
 Si cambias de dominio, sustituye `https://roddsdsd.github.io/devsite/` en las etiquetas `og:url`, `og:image`, `twitter:image` y `canonical` de `index.html`.
 
