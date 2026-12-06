@@ -414,6 +414,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media (max-width:900px){
   .hero-grid,.proj-grid,.method-grid,.path-grid,.about,.contact-grid,.deck-wrap{grid-template-columns:1fr}
   .deck-index{display:none}
+  /* en una columna, las flechas van centradas debajo de la pila */
+  .deck-wrap{gap:0}
+  .deck-side{display:contents}
+  .deck-side h3,.deck-side > p{order:0}
+  .deck{order:1;margin-top:6px}
+  .deck-ctrl{order:2;justify-content:center;margin-top:18px}
   .sec-head{grid-template-columns:1fr}
   .sec-note{text-align:left}
   .hero{padding-top:96px}
