@@ -260,19 +260,23 @@ test.describe('Portafolio', () => {
   });
   test("vista previa al compartir: etiquetas Open Graph e imagen", async ({ page, request }) => {
     const og = async (p) => page.locator(`meta[property="${p}"]`).getAttribute("content");
-    for (const p of ["og:title", "og:description", "og:url", "og:image", "og:type"]) {
+    for (const p of ["og:title", "og:url", "og:image", "og:type"]) {
       expect(await og(p), p).toBeTruthy();
     }
+    // sin descripción: la tarjeta muestra solo imagen, título y enlace
+    expect(await page.locator('meta[property="og:description"], meta[name="twitter:description"], meta[name="description"]').count()).toBe(0);
     const img = await og("og:image");
     expect(img).toMatch(/^https:\/\/.+\.jpg$/); // WhatsApp exige URL absoluta
     expect(await page.locator("meta[name=\"twitter:card\"]").getAttribute("content")).toBe("summary_large_image");
-    const res = await request.get("/og-card.jpg");
+    const res = await request.get("/og-preview.jpg");
     expect(res.ok()).toBeTruthy();
     expect((await res.body()).length).toBeLessThan(300 * 1024);
     const dims = await page.evaluate(() => new Promise(r => {
-      const i = new Image(); i.onload = () => r([i.naturalWidth, i.naturalHeight]); i.src = "/og-card.jpg";
+      const i = new Image(); i.onload = () => r([i.naturalWidth, i.naturalHeight]); i.src = "/og-preview.jpg";
     }));
-    expect(dims).toEqual([1200, 630]);
+    expect(dims).toEqual([2400, 1260]);   // al doble para que se vea nítida
+    expect(await og("og:image:width")).toBe("2400");
+    expect(await og("og:image:height")).toBe("1260");
   });
 
   test("sin palabras en dos colores en títulos y marca", async ({ page }) => {

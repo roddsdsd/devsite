@@ -136,7 +136,7 @@ Catálogos: [Devicon](https://devicon.dev) · [Simple Icons](https://simpleicons
 
 ## 8. Vista previa al compartir el enlace (WhatsApp, LinkedIn, Telegram)
 
-La tarjeta con imagen, título y descripción sale de las etiquetas `og:*` del `<head>` de `index.html` y de la imagen `og-card.jpg` (1200×630, menos de 300 KB).
+La tarjeta sale de las etiquetas `og:*` del `<head>` de `index.html` y de la imagen `og-preview.jpg` (2400×1260, menos de 300 KB). No lleva descripción a propósito: WhatsApp muestra solo la imagen, el título y el enlace. El título no se puede quitar: si falta `og:title`, WhatsApp usa el `<title>` de la pestaña.
 
 **Por qué no funciona con `joserodolfomartinezcruz.rf.gd`:** InfinityFree muestra primero una verificación en JavaScript (`aes.js`) a todo visitante. WhatsApp no ejecuta JavaScript y solo ve esa página vacía, así que no hay vista previa. El plan gratuito no permite desactivarla. Compruébalo así:
 
@@ -156,7 +156,7 @@ Si cambias de dominio, sustituye `https://roddsdsd.github.io/devsite/` en las et
 **Regenerar la imagen** después de editar `tools/og-image.html`:
 
 ```bash
-node tools/build-og.js          # crea og-card.jpg en la raíz e indica su peso
+node tools/build-og.js          # crea og-preview.jpg (2400×1260) en la raíz e indica su peso
 ```
 
 **Comprobar la vista previa:**
@@ -164,4 +164,4 @@ node tools/build-og.js          # crea og-card.jpg en la raíz e indica su peso
 - Pega el enlace en <https://developers.facebook.com/tools/debug/> (WhatsApp usa el mismo lector) y pulsa *Scrape Again* para forzar la lectura actual.
 - WhatsApp guarda la vista previa en caché. Si cambiaste la imagen, comparte el enlace con un parámetro nuevo, por ejemplo `https://roddsdsd.github.io/devsite/?v=3`. Usa un número distinto cada vez que cambies el título o la imagen: si WhatsApp leyó el enlace cuando el repositorio era privado (404), recuerda ese resultado vacío durante días.
 
-**Tarjeta grande o miniatura cuadrada:** la decide WhatsApp, no las etiquetas. La app del teléfono suele generar la tarjeta horizontal grande; WhatsApp de escritorio o web genera casi siempre una miniatura cuadrada con el centro de la imagen. Por eso el diseño de `tools/og-image.html` mantiene todo dentro del cuadrado central (x 285–915) y se lee en ambos formatos. Si cambias el diseño, también cambia el nombre del archivo (`og-card.jpg` → otro) para que WhatsApp no reutilice la imagen anterior.
+**Tarjeta grande o miniatura cuadrada:** la decide WhatsApp, no las etiquetas. La app del teléfono suele generar la tarjeta horizontal grande; WhatsApp de escritorio o web genera casi siempre una miniatura cuadrada con el centro de la imagen. El diseño está pensado para la tarjeta horizontal: solo nombre, rol y logos grandes, exportado al doble de resolución para que no se pixele al reducirse. Si cambias el diseño, también cambia el nombre del archivo (`og-preview.jpg` → otro) para que WhatsApp no reutilice la imagen anterior.
