@@ -299,6 +299,8 @@ test.describe('Portafolio', () => {
     const feats = page.locator('#destacados .feat');
     await expect(feats).toHaveCount(2);
     await expect(feats.nth(0)).toContainText('Inventario Predictivo');
+    await expect(feats.nth(0)).toContainText('Sistema de Soporte de Decisiones (DSS) para gestión de inventario');
+    await expect(feats.nth(1)).toContainText('sistema experto RAG');
     await expect(feats.nth(0)).toContainText('LSTM');
     await expect(feats.nth(1)).toContainText('Agente Legal RAG');
     await expect(feats.nth(1)).toContainText('Embeddings');
@@ -388,6 +390,10 @@ test.describe('Portafolio', () => {
     await expect(page.locator('#about-title')).toContainText('Producción musical y composición');
     await expect(page.locator('#about-title img')).toHaveAttribute('src', 'imgs/fl-studio.png');
     await expect(page.locator('#about-panel')).toContainText('FL Studio');
+    await expect(page.locator('#about-panel')).not.toContainText(/mezcla|masterizaci/i);
+    // las tres opciones van en una lista vertical
+    const xs = await page.locator('#hobbies .hobby').evaluateAll(bs => bs.map(b => Math.round(b.getBoundingClientRect().left)));
+    expect(new Set(xs).size).toBe(1);
     await expect(page.locator('#books')).toBeHidden();
 
     await page.locator('.hobby[data-tab="reading"]').click();

@@ -319,7 +319,7 @@ code{font-family:var(--mono);font-size:.86em;color:#c9d6ff;background:rgba(127,1
 
 /* ---------- Sobre mí ---------- */
 .about{display:grid;grid-template-columns:320px 1fr;gap:18px}
-.hobbies{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-content:start}
+.hobbies{display:grid;grid-template-columns:1fr;gap:8px;align-content:start}
 .hobby{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:10px;border:1px solid var(--line);font-size:13.5px;color:var(--muted);text-align:left;transition:all .7s var(--ease)}
 .hobby i{width:16px;text-align:center;color:var(--dim);transition:color .7s var(--ease)}
 .hobby:hover{border-color:var(--line2);color:var(--text)}
@@ -734,7 +734,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div class="feat-grid">
       <article class="card feat" data-reveal>
         <div class="card-title"><span class="ico"><i class="fas fa-chart-line"></i></span><h3>Inventario Predictivo<span class="sub">Tres modelos de IA propios, entrenados desde cero</span></h3></div>
-        <p>Sistema de apoyo a decisiones que anticipa quiebres de stock, pronostica la demanda y recomienda cuánto reordenar. Cada modelo se diseñó, entrenó y validó con el historial de ventas y se sirve desde una API.</p>
+        <p>Sistema de Soporte de Decisiones (DSS) para gestión de inventario mediante análisis de datos históricos de ventas, que genera predicciones de demanda futura, riesgo de quiebre de stock y recomendación en niveles de reabastecimiento. Cada modelo se diseñó, entrenó y validó con el historial de ventas y se sirve desde una API.</p>
         <div class="pipe"><span>Historial</span><span>Exploración</span><span>Variables</span><span>Entrenamiento</span><span>API</span><span>App</span></div>
         <div class="archs">
           <div class="arch"><div><h4><i class="fas fa-triangle-exclamation"></i> Riesgo de quiebre<em>clasificación</em></h4><p>Red densa (MLP): ReLU, normalización por lotes, dropout de 0.3 y pérdida binaria ponderada para compensar el desbalance de clases.</p></div><div class="net" role="img" aria-label="Capas de la red densa: 39, 128, 64 y 1 neuronas"><span style="--h:0.55;--sd:0ms"><b>39</b></span><span style="--h:1.00;--sd:120ms"><b>128</b></span><span style="--h:0.71;--sd:240ms"><b>64</b></span><span style="--h:0.10;--sd:360ms"><b>1</b></span></div></div>
@@ -751,7 +751,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       </article>
       <article class="card feat" data-reveal style="--d:150ms">
         <div class="card-title"><span class="ico"><i class="fas fa-scale-balanced"></i></span><h3>Agente Legal RAG<span class="sub">Generación aumentada por recuperación con modelos locales</span></h3></div>
-        <p>Responde consultas sobre códigos fiscales federales y estatales, cita los artículos exactos y abre el documento original en la página correspondiente. Todo el procesamiento corre en local, sin enviar datos a terceros.</p>
+        <p>Agente de Inteligencia Artificial (sistema experto RAG) para el análisis e interpretación de grandes volúmenes de información documental y marcos legales establecidos, dirigido a auditores fiscales y analistas, para predicción y apoyo en decisiones legales (Sistema DSS). Usa modelos de Lenguaje Natural (NLP) y bases de datos vectoriales, implementados en un servidor local sin dependencia de internet ni de servicios empresariales de terceros.</p>
         <div class="pipe"><span>PDF</span><span>Artículos</span><span>Embeddings</span><span>Índice</span><span>LLM</span><span>Cita</span></div>
         <div class="archs">
           <div class="arch"><div><h4><i class="fas fa-cubes"></i> Embeddings<em>representación</em></h4><p>Cada artículo se segmenta con su número y sus páginas de origen, y se convierte en un vector semántico.</p></div><div class="figs"><div><strong>1024</strong><span>dimensiones</span></div><div><strong>335M</strong><span>parámetros</span></div></div></div>
@@ -1366,7 +1366,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
   /* ---------- Sobre mí ---------- */
   const about = {
-    music: { title: 'Producción musical y composición', logo: 'imgs/fl-studio.png', description: 'Compongo y produzco mis propias pistas en FL Studio, desde la melodía y la armonía hasta el arreglo, la mezcla y la masterización.', details: ['Composición de melodías y armonías', 'Piano Roll y programación de baterías', 'Diseño de sonido con sintetizadores y samples', 'Arreglo de pistas en el Playlist', 'Mezcla y masterización en el Mixer', 'Música para proyectos audiovisuales'] },
+    music: { title: 'Producción musical y composición', logo: 'imgs/fl-studio.png', description: 'Compongo y produzco mis propias pistas en FL Studio, desde la melodía y la armonía hasta el arreglo de cada pista.', details: ['Composición de melodías y armonías', 'Piano Roll y programación de baterías', 'Diseño de sonido con sintetizadores y samples', 'Arreglo de pistas en el Playlist', 'Música para proyectos audiovisuales'] },
     boxing: { title: 'Boxeo y acondicionamiento', description: 'El boxeo me mantiene en forma y me enseña perseverancia, estrategia y autocontrol: el complemento físico de mi trabajo mental.', details: ['Reflejos y tiempo de reacción', 'Resistencia y fuerza', 'Lectura de movimientos del oponente', 'Esquiva y contragolpe'] },
     reading: { title: 'Lectura y desarrollo intelectual', description: 'Leo obras sobre conciencia, filosofía, ciencia e historia para entender mejor el mundo y la condición humana.', books: true, details: [] }
   };
