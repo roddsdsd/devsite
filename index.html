@@ -311,11 +311,6 @@ code{font-family:var(--mono);font-size:.86em;color:#c9d6ff;background:rgba(127,1
 .trade.open .info::after{animation:none}
 .trade-top{cursor:pointer}
 .trade:not(.open):hover{border-color:var(--line2)}
-.soft-grid{display:grid;grid-template-columns:repeat(9,1fr);gap:8px}
-.soft{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 4px 10px;border-radius:10px;font-size:12px;color:var(--muted);text-align:center;transition:all .7s var(--ease)}
-.soft img{width:32px;height:32px;object-fit:contain}
-.soft i{font-size:28px;line-height:32px;height:32px;color:#f25022}
-.soft:hover{background:var(--surface2);color:var(--text);transform:translateY(-3px)}
 
 /* ---------- Sobre mí ---------- */
 .about{display:grid;grid-template-columns:320px 1fr;gap:18px}
@@ -409,7 +404,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 /* ---------- Responsive ---------- */
 @media (max-width:1080px){
   .skills-grid,.stack-grid{grid-template-columns:1fr 1fr}
-  .soft-grid{grid-template-columns:repeat(5,1fr)}
   .feat-grid{grid-template-columns:1fr}
 }
 @media (max-width:900px){
@@ -435,7 +429,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   .deck-card{padding:18px}
   .rup-head,.rup-row{grid-template-columns:96px 1fr;gap:8px}
   .rup-row .lbl,.rup-phases-bar{font-size:11px}
-  .soft-grid{grid-template-columns:repeat(3,1fr)}
   .lang-grid{grid-template-columns:repeat(4,1fr);gap:4px}
   .row{grid-template-columns:40px 1fr}
   .row .side{grid-column:1/-1;flex-direction:row;justify-content:space-between;align-items:center}
@@ -539,14 +532,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <div class="card" data-reveal>
         <div class="card-title"><span class="ico"><i class="fas fa-graduation-cap"></i></span><h3>Formación y certificaciones</h3></div>
         <div class="row">
-          <div class="lg"><img src="imgs/mcer.png" alt="MCER"></div>
-          <div><h4>Certificación de Inglés C1</h4><div class="inst">EF SET · Marco Común Europeo de Referencia</div></div>
-          <div class="side"><span class="yr">2025</span><div class="btns"><button class="view-btn" onclick="openDoc('ingles-ene')"><i class="fas fa-eye"></i> Ene</button><button class="view-btn" onclick="openDoc('ingles-jul')"><i class="fas fa-eye"></i> Jul</button></div></div>
-        </div>
-        <div class="row">
           <div class="lg"><img src="imgs/UMBPNG.png" alt="UMB"></div>
           <div><h4>Ingeniero en Sistemas Computacionales</h4><div class="inst">Universidad Mexiquense del Bicentenario</div></div>
           <div class="side"><span class="yr">2026</span></div>
+        </div>
+        <div class="row">
+          <div class="lg"><img src="imgs/mcer.png" alt="MCER"></div>
+          <div><h4>Certificación de Inglés C1</h4><div class="inst">EF SET · Marco Común Europeo de Referencia</div></div>
+          <div class="side"><span class="yr">2025</span><div class="btns"><button class="view-btn" onclick="openDoc('ingles-ene')"><i class="fas fa-eye"></i> Ene</button><button class="view-btn" onclick="openDoc('ingles-jul')"><i class="fas fa-eye"></i> Jul</button></div></div>
         </div>
         <div class="row">
           <div class="lg"><img src="imgs/cisco-2.svg" alt="Cisco"></div>
@@ -574,18 +567,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <div class="card-title"><span class="ico"><i class="fas fa-briefcase"></i></span><h3>Experiencia</h3></div>
         <div class="row">
           <div class="lg dark"><i class="fas fa-landmark"></i></div>
-          <div><h4>Software Developer Engineer</h4><div class="inst">Dirección General de Fiscalización</div></div>
+          <div><h4>Software Developer Engineer</h4><div class="inst">Dirección General de Fiscalización del Gobierno del Estado de México</div></div>
           <div class="side"><span class="yr">Jul 2026 — Presente</span></div>
-        </div>
-        <div class="row">
-          <div class="lg dark"><i class="fas fa-code"></i></div>
-          <div><h4>Desarrollador Full Stack</h4><div class="inst">Freelance</div></div>
-          <div class="side"><span class="yr">2022 — Presente</span><button class="view-btn" onclick="openDoc('fullstack')"><i class="fas fa-eye"></i> Ver</button></div>
         </div>
         <div class="row">
           <div class="lg dark"><i class="fas fa-cube"></i></div>
           <div><h4>Modelador 3D</h4><div class="inst">Pandita Studio · Videojuegos</div></div>
           <div class="side"><span class="yr">2023 — 2024</span><button class="view-btn" onclick="openDoc('modelador')"><i class="fas fa-eye"></i> Ver</button></div>
+        </div>
+        <div class="row">
+          <div class="lg dark"><i class="fas fa-code"></i></div>
+          <div><h4>Desarrollador Full Stack</h4><div class="inst">Freelance</div></div>
+          <div class="side"><span class="yr">2022 — Presente</span><button class="view-btn" onclick="openDoc('fullstack')"><i class="fas fa-eye"></i> Ver</button></div>
         </div>
 
         <div class="sub-title">Oficios y trabajo de campo</div>
@@ -615,20 +608,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       </div>
     </div>
 
-    <div class="card" data-reveal style="margin-top:18px">
-      <div class="card-title"><span class="ico"><i class="fas fa-laptop-code"></i></span><h3>Software especializado</h3></div>
-      <div class="soft-grid">
-        <div class="soft"><img src="https://cdn.simpleicons.org/autocad" alt="">AutoCAD</div>
-        <div class="soft"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/blender/blender-original.svg" alt="">Blender</div>
-        <div class="soft"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/figma/figma-original.svg" alt="">Figma</div>
-        <div class="soft"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/vscode/vscode-original.svg" alt="">VS Code</div>
-        <div class="soft"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/docker/docker-original.svg" alt="">Docker</div>
-        <div class="soft"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/git/git-original.svg" alt="">Git</div>
-        <div class="soft"><img class="inv" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/github/github-original.svg" alt="">GitHub</div>
-        <div class="soft"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/arduino/arduino-original.svg" alt="">Arduino IDE</div>
-        <div class="soft"><i class="fab fa-microsoft"></i>Office</div>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -1047,7 +1026,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div class="wrap">
     <div class="sec-head" data-reveal>
       <h2>Trabajemos juntos</h2>
-      <p class="sec-note">Disponible para posiciones profesionales en CDMX y para proyectos independientes.</p>
     </div>
     <div class="contact-grid">
       <div class="card" data-reveal>

@@ -170,10 +170,9 @@ test.describe('Portafolio', () => {
     expect(aura).not.toBe('none');
   });
 
-  test('software especializado se muestra con logos', async ({ page }) => {
-    const items = page.locator('.soft-grid .soft');
-    await expect(items).toHaveCount(9);
-    expect(await page.locator('.soft-grid .soft img, .soft-grid .soft i').count()).toBe(9);
+  test('sin software especializado ni nota de posiciones en contacto', async ({ page }) => {
+    await expect(page.locator('body')).not.toContainText('Software especializado');
+    await expect(page.locator('body')).not.toContainText('posiciones profesionales');
   });
 
   test('"Ver" abre el modal con el PDF y solo descargar/cerrar', async ({ page }) => {
@@ -358,11 +357,16 @@ test.describe('Portafolio', () => {
     expect(gh.length).toBeGreaterThan(0);
     for (const h of gh) expect(h).toContain('github.com/roddsdsd');
     const rows = page.locator('#trayectoria .card').first().locator('.row h4');
-    await expect(rows.nth(0)).toHaveText('Certificación de Inglés C1');
-    await expect(rows.nth(1)).toHaveText('Ingeniero en Sistemas Computacionales');
+    await expect(rows.nth(0)).toHaveText('Ingeniero en Sistemas Computacionales');
+    await expect(rows.nth(1)).toHaveText('Certificación de Inglés C1');
+    // orden descendente: lo más reciente primero
+    const years = await page.locator('#trayectoria .card').first().locator('.row .yr').allTextContents();
+    expect(years.map(Number)).toEqual([...years.map(Number)].sort((x, y) => y - x));
+    await expect(page.locator('#trayectoria .card').nth(1).locator('.row h4'))
+      .toHaveText(['Software Developer Engineer', 'Modelador 3D', 'Desarrollador Full Stack']);
     const exp = page.locator('#trayectoria .card').nth(1).locator('.row').first();
     await expect(exp).toContainText('Software Developer Engineer');
-    await expect(exp).toContainText('Dirección General de Fiscalización');
+    await expect(exp).toContainText('Dirección General de Fiscalización del Gobierno del Estado de México');
     await expect(exp).toContainText('Jul 2026 — Presente');
   });
 
