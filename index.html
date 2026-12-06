@@ -696,7 +696,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <section id="metodo">
   <div class="wrap">
     <div class="sec-head" data-reveal>
-      <h2>Cómo trabajo</h2>
+      <h2>Met6</h2>
       <p class="sec-note">Proceso Unificado Racional: iterativo, guiado por casos de uso y centrado en la arquitectura, con respaldos y automatización en cada fase.</p>
     </div>
 
@@ -778,7 +778,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
           <li>Secretos y datos locales fuera del repositorio con <code>.gitignore</code>.</li>
         </ul>
         </article>
-        <article class="deck-card" style="--d:8">
+        <article class="deck-card" style="--d:1">
           <h3><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/sqlalchemy/sqlalchemy-original.svg" alt="" class="inv"> Migraciones con Alembic<span class="kind">Respaldo</span></h3>
         <ul class="list">
           <li>Cada cambio de esquema es una migración versionada y reversible.</li>
@@ -786,14 +786,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
           <li>Correcciones de datos también versionadas como migraciones.</li>
         </ul>
         </article>
-        <article class="deck-card" style="--d:7">
+        <article class="deck-card" style="--d:2">
           <h3><i class="fas fa-database"></i> Respaldo de datos<span class="kind">Respaldo</span></h3>
         <ul class="list">
           <li><code>pg_dump</code> diario automatizado hacia Cloud Storage.</li>
           <li>Cuenta de servicio con mínimo privilegio: escribe respaldos nuevos, no puede leer ni borrar los anteriores.</li>
         </ul>
         </article>
-        <article class="deck-card" style="--d:6">
+        <article class="deck-card" style="--d:3">
           <h3><i class="fas fa-sitemap"></i> Arquitectura y código<span class="kind">Estándar</span></h3>
         <ul class="list">
           <li>API REST en capas: routers, esquemas, servicios y modelos.</li>
@@ -802,7 +802,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
           <li>Contratos de datos explícitos entre etapas de un pipeline.</li>
         </ul>
         </article>
-        <article class="deck-card" style="--d:5">
+        <article class="deck-card" style="--d:4">
           <h3><i class="fas fa-shield-halved"></i> Seguridad (OWASP)<span class="kind">Estándar</span></h3>
         <ul class="list">
           <li>Contraseñas con Argon2id (parámetros de OWASP), migración transparente de hashes heredados y un tope de hashes simultáneos para cuidar la memoria.</li>
@@ -812,7 +812,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
           <li>Secretos solo en variables de entorno y GitHub Secrets; contenedores sin root y mínimo privilegio en IAM.</li>
         </ul>
         </article>
-        <article class="deck-card" style="--d:4">
+        <article class="deck-card" style="--d:5">
           <h3><i class="fas fa-vial"></i> Calidad y pruebas<span class="kind">Estándar</span></h3>
         <ul class="list">
           <li>Pruebas unitarias y de integración con pytest sobre una base de datos real.</li>
@@ -821,7 +821,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
           <li>Lint y tipado (ruff, ESLint, mypy, tsc) como requisito para integrar.</li>
         </ul>
         </article>
-        <article class="deck-card" style="--d:3">
+        <article class="deck-card" style="--d:6">
           <h3><i class="fas fa-rotate"></i> Confiabilidad<span class="kind">Estándar</span></h3>
         <ul class="list">
           <li>Webhooks idempotentes: un evento repetido no se procesa dos veces.</li>
@@ -830,7 +830,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
           <li>Rutas de respaldo automáticas: GPU → CPU y NVENC → x264.</li>
         </ul>
         </article>
-        <article class="deck-card" style="--d:2">
+        <article class="deck-card" style="--d:7">
           <h3><i class="fas fa-sliders"></i> Configuración y entornos<span class="kind">Estándar</span></h3>
         <ul class="list">
           <li>Configuración por entorno (Twelve-Factor) con plantillas <code>.env.example</code>.</li>
@@ -838,7 +838,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
           <li>Dependencias fijadas e imágenes de producción sin herramientas de desarrollo.</li>
         </ul>
         </article>
-        <article class="deck-card" style="--d:1">
+        <article class="deck-card" style="--d:8">
           <h3><i class="fas fa-book"></i> Documentación y privacidad<span class="kind">Estándar</span></h3>
         <ul class="list">
           <li>Guías de instalación reproducibles y estado del proyecto actualizado.</li>
@@ -1148,14 +1148,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   });
 
   /* ---------- Estándares y respaldos: pila en ciclo ----------
-     Detrás de la tarjeta activa se asoman las anteriores, así que detrás de la primera aparece la última.
-     "Anterior" trae al frente la que está justo detrás; "Siguiente" trae la del fondo. */
+     Detrás de la tarjeta activa se asoman las siguientes, en orden.
+     "Siguiente" (→) manda la actual al fondo de la pila; "Anterior" (←) trae al frente la del fondo. */
   const deck = $('#deck'), dcards = $$('.deck-card', deck), dn = dcards.length;
   const dIndex = $$('#deck-index button');
   let di = 0;
   const deckLayout = () => {
     dcards.forEach((c, k) => {
-      const depth = (di - k + dn) % dn;
+      const depth = (k - di + dn) % dn;
       c.style.setProperty('--d', depth);
       c.classList.toggle('front', depth === 0);
       c.setAttribute('aria-hidden', depth !== 0);
@@ -1194,7 +1194,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   // Solo con clic (en la "i" o en el encabezado del oficio); el hover no despliega nada.
   $$('#trades .trade').forEach(t => {
     const b = $('.info', t);
-    $('.trade-top', t).addEventListener('click', () => { const open = !t.classList.contains('open'); t.classList.toggle('open', open); b.setAttribute('aria-expanded', open); });
+    $('.trade-top', t).addEventListener('click', () => {
+      const open = !t.classList.contains('open');
+      // solo un oficio abierto a la vez: abrir uno cierra los demás
+      $$('#trades .trade.open').forEach(o => { if (o !== t) { o.classList.toggle('open', false); $('.info', o).setAttribute('aria-expanded', false); } });
+      t.classList.toggle('open', open); b.setAttribute('aria-expanded', open);
+    });
   });
 
   /* ---------- Galería ---------- */

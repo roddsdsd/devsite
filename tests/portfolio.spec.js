@@ -309,29 +309,44 @@ test.describe('Portafolio', () => {
     expect(await steps.locator('img, i').count()).toBe(await steps.count());
   });
 
-  test('estándares y respaldos: una pila de 9 en ciclo, la última detrás de la primera', async ({ page }) => {
+  test('estándares y respaldos: pila de 9 en ciclo; → manda la actual al fondo y ← trae la del fondo', async ({ page }) => {
     const deck = page.locator('#deck');
     const cards = deck.locator('.deck-card');
     await expect(cards).toHaveCount(9);
     const depth = i => cards.nth(i).evaluate(e => +getComputedStyle(e).getPropertyValue('--d'));
     await deck.scrollIntoViewIfNeeded();
     await expect(cards.nth(0)).toHaveClass(/front/);
-    expect(await depth(8)).toBe(1);                       // la última asoma justo detrás de la primera
+    expect(await depth(1)).toBe(1);                       // detrás de la primera asoma la segunda
+    expect(await depth(8)).toBe(8);                       // la última queda al fondo
     const visibleBehind = await cards.evaluateAll(cs => cs.filter(c => !c.classList.contains('front') && +getComputedStyle(c).opacity > 0.1).length);
     expect(visibleBehind).toBe(8);
-    await page.locator('#deck-prev').click();             // anterior desde la primera → la última
+    await page.locator('#deck-next').click();             // → la primera se va al fondo
+    await expect(cards.nth(1)).toHaveClass(/front/);
+    expect(await depth(0)).toBe(8);
+    await expect(page.locator('#deck-count')).toHaveText('2 / 9');
+    await page.locator('#deck-prev').click();             // ← la del fondo vuelve al frente
+    await expect(cards.nth(0)).toHaveClass(/front/);
+    await page.locator('#deck-prev').click();             // el ciclo continúa: la última
     await expect(cards.nth(8)).toHaveClass(/front/);
     await expect(page.locator('#deck-count')).toHaveText('9 / 9');
-    await page.locator('#deck-next').click();             // y de vuelta a la primera
-    await page.locator('#deck-next').click();
-    await expect(cards.nth(1)).toHaveClass(/front/);
-    await expect(page.locator('#deck-count')).toHaveText('2 / 9');
-    // solo la tarjeta del frente es interactiva y legible
-    await expect(cards.nth(1)).not.toHaveAttribute('aria-hidden', 'true');
     await expect(cards.nth(0)).toHaveAttribute('aria-hidden', 'true');
-    // la altura reservada alcanza para la tarjeta más alta
     const fits = await deck.evaluate(d => [...d.children].every(c => c.offsetTop + c.offsetHeight <= d.offsetHeight + 1));
     expect(fits).toBe(true);
+  });
+
+  test('oficios: solo uno abierto a la vez', async ({ page }) => {
+    const trades = page.locator('#trades .trade');
+    await trades.nth(0).locator('.info').scrollIntoViewIfNeeded();
+    await trades.nth(0).locator('.info').click();
+    await trades.nth(1).locator('.info').click();
+    await trades.nth(2).locator('.info').click();
+    await expect(page.locator('#trades .trade.open')).toHaveCount(1);
+    await expect(trades.nth(2)).toHaveClass(/open/);
+  });
+
+  test('la sección de método se titula Met6', async ({ page }) => {
+    await expect(page.locator('#metodo h2')).toHaveText('Met6');
+    await expect(page.locator('body')).not.toContainText('Cómo trabajo');
   });
 
   test('disponibilidad para trabajar en CDMX', async ({ page }) => {
